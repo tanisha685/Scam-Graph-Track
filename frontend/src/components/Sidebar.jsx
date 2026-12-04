@@ -1,9 +1,3 @@
-const COMING_SOON_ITEMS = [
-  { id: "evidence", label: "Evidence" },
-  { id: "timeline", label: "Timeline" },
-  { id: "assistant", label: "Assistant" },
-];
-
 export default function Sidebar({
   onCaseFilesClick,
   onInvestigateClick,
@@ -66,20 +60,6 @@ export default function Sidebar({
           </span>
         </button>
 
-        {COMING_SOON_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-500 bg-slate-900/40 border border-transparent text-sm text-left cursor-not-allowed"
-          >
-            <span>{item.label}</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
-              Coming soon
-            </span>
-          </button>
-        ))}
       </nav>
 
       <div className="p-3.5 border-t border-slate-800 text-xs text-slate-400 space-y-1">
