@@ -235,6 +235,81 @@ class TestPivotEngine(unittest.TestCase):
             self.assertFalse(stats.is_bridge)
             self.assertEqual(stats.flags, ())
 
+    def test_display_confidence_capped_at_095_and_bands_valid(self) -> None:
+        for seed_type in ("domain", "upi", "phone"):
+            seed_id = next(
+                iid for iid, ind in self.world.indicators_by_id.items() if ind["type"] == seed_type
+            )
+            res = self.engine.pivot(seed_id)
+            for item in res["indicators"]:
+                self.assertIn("display_confidence", item)
+                self.assertIn("confidence_band", item)
+                self.assertLessEqual(item["display_confidence"], 0.95)
+                self.assertIn(item["confidence_band"], {"High", "Medium", "Low"})
+            for lnk in res["links"]:
+                self.assertIn("display_confidence", lnk)
+                self.assertIn("confidence_band", lnk)
+                self.assertLessEqual(lnk["display_confidence"], 0.95)
+                self.assertLessEqual(lnk["confidence"], 0.95)
+                self.assertIn(lnk["confidence_band"], {"High", "Medium", "Low"})
+                self.assertTrue(
+                    lnk["reason"].endswith(f"Confidence: {lnk['confidence_band']}.")
+                )
+
+    def test_bridge_flags_match_contributing_signals_on_200_links(self) -> None:
+        sampled_links: list[dict[str, object]] = []
+        for iid, ind in self.world.indicators_by_id.items():
+            if ind["type"] == "domain":
+                res = self.engine.pivot(iid)
+                for lnk in res["links"]:
+                    sampled_links.append(lnk)
+                    if len(sampled_links) >= 200:
+                        break
+            if len(sampled_links) >= 200:
+                break
+
+        self.assertGreaterEqual(len(sampled_links), 200)
+        for lnk in sampled_links[:200]:
+            contrib_vals = {
+                str(sig["value"]) for sig in lnk.get("contributing_signals", [])
+            }
+            for flag in lnk["flags"]:
+                if flag.startswith("bridge_fingerprint:"):
+                    self.assertTrue(
+                        any(val in flag for val in contrib_vals),
+                        f"Bridge flag {flag!r} does not name any contributing signal {contrib_vals}",
+                    )
+
+    def test_phone_link_between_campaign_domains_has_no_bridge_flag(self) -> None:
+        phones_f5 = [
+            iid
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "phone" and len(self.world.fingerprint_domains.get(iid, set())) == 5
+        ]
+        self.assertGreater(len(phones_f5), 0)
+        phn_id = phones_f5[0]
+        phn_doms = sorted(self.world.fingerprint_domains[phn_id])
+        res = self.engine.pivot(phn_doms[0])
+
+        # Find domain-to-domain link with displays_phone whose primary signal is not a bridge
+        phone_dom_links = [
+            lnk
+            for lnk in res["links"]
+            if lnk["relationship"] == "displays_phone"
+            and self.world.indicators_by_id[lnk["target"]]["type"] == "domain"
+            and any(sig["id"] == phn_id for sig in lnk.get("contributing_signals", []))
+            and not any(
+                self.engine.scorer.fp_stats[sig["id"]].is_bridge
+                for sig in lnk.get("contributing_signals", [])
+            )
+        ]
+        self.assertGreater(len(phone_dom_links), 0)
+        for lnk in phone_dom_links:
+            self.assertFalse(
+                any("bridge_fingerprint" in fl for fl in lnk["flags"]),
+                f"Unexpected bridge flag on phone link {lnk}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

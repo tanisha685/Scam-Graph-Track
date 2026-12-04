@@ -35,7 +35,7 @@ def format_text_report(result: dict[str, object]) -> str:
     for ind in indicators[:25]:
         path_str = " -> ".join(ind["path"])
         lines.append(
-            f"  [{ind['path_confidence']:.3f}] hop={ind['hop']} {ind['id']} "
+            f"  [{ind['display_confidence']:.3f} {ind['confidence_band']}] hop={ind['hop']} {ind['id']} "
             f"({ind['type']}: {ind['value']}) | path: {path_str}"
         )
     if len(indicators) > 25:
@@ -43,11 +43,13 @@ def format_text_report(result: dict[str, object]) -> str:
 
     lines.append("")
     lines.append("Sample Active Links:")
-    for lnk in sorted(links, key=lambda x: (-float(x["confidence"]), str(x["source"])))[:15]:
+    for lnk in sorted(links, key=lambda x: (-float(x["display_confidence"]), str(x["source"])))[:15]:
         flag_str = f" flags={lnk['flags']}" if lnk["flags"] else ""
+        ignored = lnk.get("ignored_signals", [])
+        ignored_str = f" ignored={len(ignored)}" if ignored else ""
         lines.append(
-            f"  [{lnk['confidence']:.3f}] {lnk['source']} --{lnk['relationship']}--> "
-            f"{lnk['target']} (ev={len(lnk['evidence_ids'])}){flag_str}"
+            f"  [{lnk['display_confidence']:.3f} {lnk['confidence_band']}] {lnk['source']} --{lnk['relationship']}--> "
+            f"{lnk['target']} (ev={len(lnk['evidence_ids'])}{ignored_str}){flag_str}"
         )
         lines.append(f"          {lnk['reason']}")
 

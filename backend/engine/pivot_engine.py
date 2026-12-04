@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from . import config
-from .confidence import ConfidenceScorer
+from .confidence import ConfidenceScorer, confidence_band, display_confidence
 from .graph_builder import WorldGraph, load_world
 
 
@@ -127,18 +127,23 @@ class PivotEngine:
 
         # Attach strong fingerprints for all reached domains (within depth and min_conf)
         discovered: dict[str, dict[str, object]] = {}
+        raw_discovered_conf: dict[str, float] = {}
         domain_fp_links_to_emit: set[tuple[str, str]] = set(seed_fp_domain_edges)
 
         for dom_id, dom_conf in best_domain_conf.items():
             dom_hop, dom_path = best_domain_info[dom_id]
             if dom_id != seed_id and dom_conf >= threshold:
                 ind = self.world.indicators_by_id[dom_id]
+                disp_conf = display_confidence(dom_conf)
+                raw_discovered_conf[dom_id] = dom_conf
                 discovered[dom_id] = {
                     "id": dom_id,
                     "type": ind["type"],
                     "value": ind["value"],
                     "hop": dom_hop,
-                    "path_confidence": round(dom_conf, 6),
+                    "path_confidence": disp_conf,
+                    "display_confidence": disp_conf,
+                    "confidence_band": confidence_band(dom_conf),
                     "path": list(dom_path),
                 }
 
@@ -155,15 +160,19 @@ class PivotEngine:
                 domain_fp_links_to_emit.add((dom_id, fp_id))
                 if fp_id == seed_id:
                     continue
-                existing = discovered.get(fp_id)
-                if existing is None or fp_conf > float(existing["path_confidence"]):
+                prev_raw = raw_discovered_conf.get(fp_id)
+                if prev_raw is None or fp_conf > prev_raw:
                     fp_ind = self.world.indicators_by_id[fp_id]
+                    disp_fp = display_confidence(fp_conf)
+                    raw_discovered_conf[fp_id] = fp_conf
                     discovered[fp_id] = {
                         "id": fp_id,
                         "type": fp_ind["type"],
                         "value": fp_ind["value"],
                         "hop": dom_hop + 1,
-                        "path_confidence": round(fp_conf, 6),
+                        "path_confidence": disp_fp,
+                        "display_confidence": disp_fp,
+                        "confidence_band": confidence_band(fp_conf),
                         "path": list(dom_path) + [fp_id],
                     }
 
@@ -174,36 +183,55 @@ class PivotEngine:
         for d1, d2 in sorted(traversed_corrob_edges):
             if d1 in returned_ids and d2 in returned_ids:
                 corrob = self.scorer.corroborated_adj[d1][d2]
+                disp_link = display_confidence(corrob.confidence)
                 links.append(
                     {
                         "source": d1,
                         "target": d2,
                         "relationship": corrob.primary_rel_type,
                         "evidence_ids": list(corrob.evidence_ids),
-                        "confidence": round(corrob.confidence, 6),
+                        "confidence": disp_link,
+                        "display_confidence": disp_link,
+                        "confidence_band": confidence_band(corrob.confidence),
                         "reason": corrob.reason,
                         "flags": list(corrob.flags),
+                        "contributing_signals": [dict(s) for s in corrob.contributing_signals],
+                        "ignored_signals": [dict(s) for s in corrob.ignored_signals],
                     }
                 )
 
         for dom_id, fp_id in sorted(domain_fp_links_to_emit):
             if dom_id in returned_ids and fp_id in returned_ids:
                 edge = self.scorer.domain_fp_scores[(dom_id, fp_id)]
+                fp_stats = self.scorer.fp_stats[fp_id]
+                fp_ind = self.world.indicators_by_id[fp_id]
+                disp_edge = display_confidence(edge.strength)
                 links.append(
                     {
                         "source": dom_id,
                         "target": fp_id,
                         "relationship": edge.rel_type,
                         "evidence_ids": list(edge.evidence_ids),
-                        "confidence": round(edge.strength, 6),
+                        "confidence": disp_edge,
+                        "display_confidence": disp_edge,
+                        "confidence_band": confidence_band(edge.strength),
                         "reason": edge.reason,
                         "flags": list(edge.flags),
+                        "contributing_signals": [
+                            {
+                                "id": fp_id,
+                                "type": fp_stats.fp_type,
+                                "value": fp_ind["value"],
+                                "fanout": fp_stats.fanout,
+                            }
+                        ],
+                        "ignored_signals": [],
                     }
                 )
 
         indicators_out = sorted(
             discovered.values(),
-            key=lambda item: (-float(item["path_confidence"]), int(item["hop"]), str(item["id"])),
+            key=lambda item: (-raw_discovered_conf[str(item["id"])], int(item["hop"]), str(item["id"])),
         )
         suppressed_out = sorted(
             suppressed_seen.values(),

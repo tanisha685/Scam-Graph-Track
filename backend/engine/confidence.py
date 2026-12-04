@@ -74,17 +74,29 @@ class CorroboratedDomainLink:
     primary_rel_type: str
     primary_fp_id: str
     shared_fp_ids: tuple[str, ...]
+    contributing_signals: tuple[dict[str, object], ...]
+    ignored_signals: tuple[dict[str, object], ...]
     evidence_ids: tuple[str, ...]
     flags: tuple[str, ...]
     reason: str
 
 
+def confidence_band(score: float) -> str:
+    """Return qualitative confidence band for a confidence score."""
+    if score >= 0.75:
+        return "High"
+    if score >= 0.50:
+        return "Medium"
+    return "Low"
+
+
+def display_confidence(score: float) -> float:
+    """Cap displayed confidence at 0.95 while keeping raw scores internal."""
+    return round(min(score, 0.95), 6)
+
+
 def _signal_label(score: float) -> str:
-    if score >= 0.70:
-        return "Strong signal."
-    if score >= 0.35:
-        return "Moderate signal."
-    return "Weak signal."
+    return f"Confidence: {confidence_band(score)}."
 
 
 class ConfidenceScorer:
@@ -210,10 +222,17 @@ class ConfidenceScorer:
                     groups_desc = f"{sizes[0]} and {sizes[1]}"
                 else:
                     groups_desc = ", ".join(str(s) for s in sizes[:-1]) + f", and {sizes[-1]}"
-                flags.append(
-                    f"bridge_fingerprint: Only link between groups of {groups_desc} domains; "
-                    "no other independent evidence connects them."
-                )
+                fp_val = ind["value"]
+                if strength < config.MIN_EDGE_STRENGTH:
+                    flags.append(
+                        f"bridge_fingerprint: {ind_type} {fp_val} (shared by {fanout} domains) "
+                        f"is the only link between unconnected groups ({groups_desc} domains); ignored as evidence"
+                    )
+                else:
+                    flags.append(
+                        f"bridge_fingerprint: {ind_type} {fp_val} (shared by {fanout} domains) "
+                        f"is the only link between unconnected groups ({groups_desc} domains); confidence penalised"
+                    )
 
             self.fp_stats[ind_id] = FingerprintStats(
                 fp_id=ind_id,
@@ -247,7 +266,10 @@ class ConfidenceScorer:
                     f"(strength {edge_strength:.2f})."
                 )
                 if stats.is_bridge:
-                    reason += " Bridge fingerprint joins unconnected groups."
+                    reason += (
+                        f" Bridge {stats.fp_type} ({fp_val}, fanout {stats.fanout}) "
+                        "joins unconnected groups."
+                    )
                 if suppressed:
                     reason += f" Suppressed below {config.MIN_EDGE_STRENGTH:.2f} threshold."
                 else:
@@ -375,6 +397,36 @@ class ConfidenceScorer:
             if len(active_fps) > 1:
                 flags.append(f"corroborated_by_{len(active_fps)}_signals")
 
+            contributing_signals = tuple(
+                {
+                    "id": fp_id,
+                    "type": self.fp_stats[fp_id].fp_type,
+                    "value": self.world.indicators_by_id[fp_id]["value"],
+                    "fanout": self.fp_stats[fp_id].fanout,
+                }
+                for fp_id, _, _, _ in active_fps
+            )
+            ignored_signals = tuple(
+                {
+                    "id": fp_id,
+                    "type": self.fp_stats[fp_id].fp_type,
+                    "value": self.world.indicators_by_id[fp_id]["value"],
+                    "fanout": self.fp_stats[fp_id].fanout,
+                    "reason": (
+                        f"{self.fp_stats[fp_id].fp_type} "
+                        f"{self.world.indicators_by_id[fp_id]['value']} "
+                        f"(shared by {self.fp_stats[fp_id].fanout} domains) "
+                        "ignored as evidence"
+                        + (
+                            " (only link between unconnected groups)"
+                            if self.fp_stats[fp_id].is_bridge
+                            else f" (strength {min(e1.strength, e2.strength):.2f} < {config.MIN_EDGE_STRENGTH:.2f})"
+                        )
+                    ),
+                }
+                for fp_id, e1, e2 in suppressed_fps
+            )
+
             ev_ids: list[str] = []
             for _, e1, e2, _ in active_fps:
                 ev_ids.extend(e1.evidence_ids)
@@ -393,8 +445,7 @@ class ConfidenceScorer:
                 reason += f" Single high-fanout link capped at {config.SINGLE_HIGH_FANOUT_CAP:.2f}."
             elif primary_stats.is_bridge:
                 reason += " Bridge fingerprint penalty applied."
-            else:
-                reason += f" {_signal_label(conf)}"
+            reason += f" {_signal_label(conf)}"
 
             link_ab = CorroboratedDomainLink(
                 domain_a=d1,
@@ -403,6 +454,8 @@ class ConfidenceScorer:
                 primary_rel_type=primary_e1.rel_type,
                 primary_fp_id=primary_fp_id,
                 shared_fp_ids=tuple(item[0] for item in active_fps),
+                contributing_signals=contributing_signals,
+                ignored_signals=ignored_signals,
                 evidence_ids=unique_ev,
                 flags=tuple(flags),
                 reason=reason,
@@ -414,6 +467,8 @@ class ConfidenceScorer:
                 primary_rel_type=primary_e1.rel_type,
                 primary_fp_id=primary_fp_id,
                 shared_fp_ids=link_ab.shared_fp_ids,
+                contributing_signals=contributing_signals,
+                ignored_signals=ignored_signals,
                 evidence_ids=unique_ev,
                 flags=tuple(flags),
                 reason=reason,
