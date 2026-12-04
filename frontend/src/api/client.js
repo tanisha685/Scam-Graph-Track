@@ -49,6 +49,16 @@ export async function fetchReplay({ seed, depth = 4, min_conf = 0.35 }) {
   return res.json();
 }
 
+export async function fetchTakedownDrafts({ seed, depth = 4, min_conf = 0.35 }) {
+  const res = await fetch("/api/takedown-drafts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ seed, depth, min_conf }),
+  });
+  if (!res.ok) throw new Error(await parseError(res));
+  return res.json();
+}
+
 export async function fetchIndicatorDetail(indicatorId) {
   const res = await fetch(`/api/indicator/${encodeURIComponent(indicatorId)}`);
   if (!res.ok) throw new Error(await parseError(res));

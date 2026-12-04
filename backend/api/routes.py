@@ -16,6 +16,7 @@ from backend.engine.pivot_engine import PivotEngine
 from backend.reports.case_builder import build_case
 from backend.reports.json_exporter import export_case_json
 from backend.reports.pdf_generator import export_case_pdf
+from backend.reports.takedown_drafts import build_takedown_drafts
 
 
 router = APIRouter(prefix="/api")
@@ -262,6 +263,17 @@ def campaigns(request: Request) -> dict[str, object]:
         "total_campaigns": len(detected["campaigns"]),
         "unclustered_count": len(detected["unclustered_ids"]),
     }
+
+
+@router.post("/takedown-drafts")
+def takedown_drafts(request: Request, body: InvestigateRequest) -> dict[str, object]:
+    eng = get_engine(request)
+    try:
+        case = build_case(eng, body.seed, depth=body.depth, min_conf=body.min_conf)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    drafts = build_takedown_drafts(case)
+    return {"drafts": drafts}
 
 
 @router.post("/casefile")

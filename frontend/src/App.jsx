@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { downloadCasefile, fetchReplay, fetchStats, investigateSeed } from "./api/client";
+import { downloadCasefile, fetchReplay, fetchStats, fetchTakedownDrafts, investigateSeed } from "./api/client";
 import GraphCanvas from "./components/GraphCanvas";
 import Header from "./components/Header";
 import InspectorPanel from "./components/InspectorPanel";
 import SeedBar from "./components/SeedBar";
 import Sidebar from "./components/Sidebar";
 import CampaignsPage from "./components/CampaignsPage";
+import TakedownModal from "./components/TakedownModal";
 
 export default function App() {
   const [stats, setStats] = useState(null);
@@ -21,6 +22,10 @@ export default function App() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [highlightCaseButtons, setHighlightCaseButtons] = useState(false);
   const [view, setView] = useState("graph");
+  const [takedownOpen, setTakedownOpen] = useState(false);
+  const [takedownLoading, setTakedownLoading] = useState(false);
+  const [takedownDrafts, setTakedownDrafts] = useState([]);
+  const [takedownError, setTakedownError] = useState("");
 
   const [replayState, setReplayState] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(() =>
@@ -142,6 +147,25 @@ export default function App() {
     }
   };
 
+  const handleDraftTakedown = async () => {
+    if (!result?.seed?.value) return;
+    setTakedownOpen(true);
+    setTakedownLoading(true);
+    setTakedownError("");
+    try {
+      const data = await fetchTakedownDrafts({
+        seed: result.seed.value,
+        depth: result.params.depth,
+        min_conf: result.params.min_conf,
+      });
+      setTakedownDrafts(data.drafts || []);
+    } catch (err) {
+      setTakedownError(err.message || "Unable to prepare takedown drafts.");
+    } finally {
+      setTakedownLoading(false);
+    }
+  };
+
   const handleCaseFilesSidebarClick = () => {
     caseButtonsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     setHighlightCaseButtons(true);
@@ -188,9 +212,11 @@ export default function App() {
           onInvestigate={handleInvestigate}
           onReplay={handleStartReplay}
           onDownloadCasefile={handleDownloadCasefile}
+          onDraftTakedown={handleDraftTakedown}
           loading={loading}
           replayLoading={replayLoading}
           downloadingFormat={downloadingFormat}
+          draftLoading={takedownLoading}
           hasResult={Boolean(result)}
           highlightCaseButtons={highlightCaseButtons}
           caseButtonsRef={caseButtonsRef}
@@ -316,6 +342,14 @@ export default function App() {
           )}
         </main>
       </div>
+      {takedownOpen && (
+        <TakedownModal
+          drafts={takedownDrafts}
+          loading={takedownLoading}
+          error={takedownError}
+          onClose={() => setTakedownOpen(false)}
+        />
+      )}
     </div>
   );
 }

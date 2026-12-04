@@ -12,9 +12,11 @@ export default function SeedBar({
   onInvestigate,
   onReplay,
   onDownloadCasefile,
+  onDraftTakedown,
   loading,
   replayLoading,
   downloadingFormat,
+  draftLoading,
   hasResult,
   highlightCaseButtons,
   caseButtonsRef,
@@ -182,6 +184,14 @@ export default function SeedBar({
             className="px-2.5 py-1.5 rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 text-xs font-medium cursor-pointer"
           >
             {downloadingFormat === "json" ? "..." : "(JSON)"}
+          </button>
+          <button
+            type="button"
+            disabled={!hasResult || draftLoading}
+            onClick={onDraftTakedown}
+            className="px-2.5 py-1.5 rounded-lg border border-amber-600/60 bg-amber-950/60 hover:bg-amber-900/70 disabled:opacity-40 text-amber-100 text-xs font-medium cursor-pointer"
+          >
+            {draftLoading ? "Preparing..." : "Draft takedown emails"}
           </button>
         </div>
       </form>
