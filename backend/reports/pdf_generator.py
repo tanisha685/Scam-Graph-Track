@@ -194,15 +194,15 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
         ],
     ]
     story.append(_make_table(meta_rows, [26 * mm, 66 * mm, 38 * mm, content_width - 130 * mm]))
-    story.append(_p(f"<i>{escape(str(hdr['notice']))}</i>", body_style))
+    story.append(Paragraph(f"<i>{escape(str(hdr['notice']))}</i>", body_style))
 
     # HIGH / MEDIUM / LOW counts strip (works in B&W and colour)
     counts_row = [
         [
-            _p(f"<b>HIGH (Verified): {band_counts['High']}</b>", cell_style),
-            _p(f"<b>MEDIUM (Probable): {band_counts['Medium']}</b>", cell_style),
-            _p(f"<b>LOW (Hypothesis): {band_counts['Low']}</b>", cell_style),
-            _p(f"<b>IGNORED / SUPPRESSED: {band_counts['Suppressed']}</b>", cell_style),
+            Paragraph(f"<b>HIGH (Verified): {band_counts['High']}</b>", cell_style),
+            Paragraph(f"<b>MEDIUM (Probable): {band_counts['Medium']}</b>", cell_style),
+            Paragraph(f"<b>LOW (Hypothesis): {band_counts['Low']}</b>", cell_style),
+            Paragraph(f"<b>IGNORED / SUPPRESSED: {band_counts['Suppressed']}</b>", cell_style),
         ]
     ]
     counts_tbl = Table(counts_row, colWidths=[content_width / 4.0] * 4)
@@ -263,7 +263,7 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
             _p("Band", hdr_cell_style),
             _p("Recipient", hdr_cell_style),
             _p("Count", hdr_cell_style),
-            _p("Items to Review", hdr_cell_style),
+            _p("Top 3 Examples", hdr_cell_style),
             _p("Annex", hdr_cell_style),
         ]
     ]
@@ -273,9 +273,9 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
         rec_rows.append(
             [
                 _band_badge("High", cell_style),
-                _p(row["recipient"], cell_style),
+                _p(f"{row['recipient']} ({row['target_summary']})", cell_style),
                 _p(row["count"], cell_style),
-                _p(row["target_summary"], cell_style),
+                _p(", ".join(row.get("top_examples", [])[:3]), cell_style),
                 _p(row["annex"], cell_style),
             ]
         )
@@ -284,9 +284,9 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
         rec_rows.append(
             [
                 _band_badge("Medium", cell_style),
-                _p(row["recipient"], cell_style),
+                _p(f"{row['recipient']} (review before acting: {row['target_summary']})", cell_style),
                 _p(row["count"], cell_style),
-                _p(f"Review before acting: {row['target_summary']}", cell_style),
+                _p(", ".join(row.get("top_examples", [])[:3]), cell_style),
                 _p(row["annex"], cell_style),
             ]
         )
@@ -294,7 +294,7 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
         story.append(
             _make_table(
                 rec_rows,
-                [18 * mm, 50 * mm, 14 * mm, content_width - 100 * mm, 18 * mm],
+                [17 * mm, 52 * mm, 13 * mm, content_width - 98 * mm, 16 * mm],
                 band_col=0,
                 band_values=rec_bands,
             )
@@ -305,8 +305,8 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
         excl_counts = Counter(str(x["type"]) for x in excl_acts)
         excl_desc = ", ".join(f"{cnt} {t}" for t, cnt in sorted(excl_counts.items()))
         story.append(
-            _p(
-                f"<b>Excluded from automated action ({excl_desc}):</b> Shared hosting IPs, wildcard certificates, "
+            Paragraph(
+                f"<b>Excluded from automated action ({escape(excl_desc)}):</b> Shared hosting IPs, wildcard certificates, "
                 "and bridge-flagged fingerprints are excluded so unrelated legitimate infrastructure is not affected (see Annex C).",
                 body_style,
             )
@@ -394,7 +394,7 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
     story.append(_p("5. Limitations and Uncertainty", h2_style))
     for lim in case["limitations"]:
         story.append(
-            _p(
+            Paragraph(
                 f"<b>{escape(str(lim['topic']))}:</b> {escape(str(lim['detail']))} "
                 f"(Evidence: {escape(_fmt_ev_ids(lim['evidence_ids'], 3))})",
                 body_style,
@@ -405,7 +405,8 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
     story.append(PageBreak())
     findings = case["findings"]
 
-    # Annex A: High Confidence
+    # Annex A: High Confidence (truncated to top 50)
+    annex_limit = 50
     story.append(_p("Annex A: Verified Indicators & Recommended Actions (HIGH Confidence)", h2_style))
     high_items = findings["verified_high"]
     if not high_items:
@@ -423,7 +424,7 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
             ]
         ]
         a_bands: list[str] = []
-        for it in high_items:
+        for it in high_items[:annex_limit]:
             a_bands.append("High")
             rec = action_by_id.get(str(it["id"]), {}).get("recipient", "Investigators")
             a_rows.append(
@@ -444,8 +445,10 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
                 band_values=a_bands,
             )
         )
+        if len(high_items) > annex_limit:
+            story.append(_p(f"{len(high_items) - annex_limit} more in the JSON.", body_style))
 
-    # Annex B: Medium Confidence
+    # Annex B: Medium Confidence (truncated to top 50)
     story.append(_p("Annex B: Probable Indicators — Review Before Acting (MEDIUM Confidence)", h2_style))
     med_items = findings["probable_medium"]
     if not med_items:
@@ -462,7 +465,7 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
             ]
         ]
         b_bands: list[str] = []
-        for it in med_items:
+        for it in med_items[:annex_limit]:
             b_bands.append("Medium")
             b_rows.append(
                 [
@@ -482,6 +485,8 @@ def export_case_pdf(case: dict[str, object]) -> bytes:
                 band_values=b_bands,
             )
         )
+        if len(med_items) > annex_limit:
+            story.append(_p(f"{len(med_items) - annex_limit} more in the JSON.", body_style))
 
     # Annex C: Weak Hypotheses & Ignored Signals
     story.append(_p("Annex C: Weak Hypotheses (LOW) & Ignored Signals", h2_style))

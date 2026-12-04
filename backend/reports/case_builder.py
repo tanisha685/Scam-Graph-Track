@@ -89,50 +89,48 @@ def _collect_pair_evidence(
 
 
 def format_display_path(raw_path: list[str], engine: PivotEngine) -> str:
-    """Format a path showing each node once, with shared fingerprints labelled on the edge."""
+    """Format a hop path as seed -> fingerprint -> indicator with zero repeated nodes."""
     if not raw_path:
         return ""
     by_id = engine.world.indicators_by_id
     if len(raw_path) == 1:
         return by_id[raw_path[0]]["value"]
 
-    segments: list[str] = []
-    seen_nodes: set[str] = set()
-    i = 0
-
-    # Handle fingerprint seed at index 0
-    first = raw_path[0]
-    if by_id[first]["type"] != "domain" and len(raw_path) >= 2:
-        second = raw_path[1]
-        seen_nodes.add(first)
-        seen_nodes.add(second)
-        segments.append(
-            f"{by_id[first]['value']} ({by_id[first]['type']}) --> {by_id[second]['value']}"
-        )
-        i = 1
-    else:
-        seen_nodes.add(first)
-        segments.append(by_id[first]["value"])
+    # Collapse consecutive hops that reuse the same pivot fingerprint
+    # e.g. [dom_a, fp, dom_b, fp, dom_c] -> [dom_a, fp, dom_c]
+    collapsed: list[str] = list(raw_path)
+    changed = True
+    while changed:
+        changed = False
         i = 0
-
-    while i < len(raw_path) - 1:
-        nxt = raw_path[i + 1]
-        nxt_type = by_id[nxt]["type"]
-        if nxt_type != "domain" and i + 2 < len(raw_path):
-            dom_after = raw_path[i + 2]
-            if dom_after not in seen_nodes:
-                seen_nodes.add(dom_after)
-                segments.append(
-                    f"--[{nxt_type}: {by_id[nxt]['value']}]--> {by_id[dom_after]['value']}"
-                )
-            i += 2
-        else:
-            if nxt not in seen_nodes:
-                seen_nodes.add(nxt)
-                segments.append(f"--> {by_id[nxt]['value']}")
+        while i + 4 < len(collapsed):
+            if (
+                by_id[collapsed[i + 1]]["type"] != "domain"
+                and collapsed[i + 1] == collapsed[i + 3]
+            ):
+                collapsed = collapsed[: i + 2] + collapsed[i + 4 :]
+                changed = True
+                break
             i += 1
 
-    return " ".join(segments)
+    # Remove any remaining duplicate node IDs while preserving order
+    unique_nodes: list[str] = []
+    seen: set[str] = set()
+    for nid in collapsed:
+        if nid not in seen:
+            seen.add(nid)
+            unique_nodes.append(nid)
+
+    parts: list[str] = []
+    for idx, nid in enumerate(unique_nodes):
+        ind = by_id[nid]
+        if idx > 0 and ind["type"] != "domain":
+            parts.append(f"{ind['value']} ({ind['type']})")
+        elif idx == 0 and ind["type"] != "domain":
+            parts.append(f"{ind['value']} ({ind['type']})")
+        else:
+            parts.append(ind["value"])
+    return " -> ".join(parts)
 
 
 def _lookup_edge_score(engine: PivotEngine, src: str, tgt: str, rel_type: str):
@@ -160,11 +158,16 @@ def _group_actions_by_recipient(
                 "count": 0,
                 "annex": annex_label,
                 "action_base": str(item["action"]),
+                "top_examples": [],
                 "evidence_ids": [],
             }
         g = grouped[rec]
         g["types"][itype] += 1
         g["count"] += 1
+        if len(g["top_examples"]) < 3:
+            val = str(item["indicator_value"])
+            if val not in g["top_examples"]:
+                g["top_examples"].append(val)
         g["evidence_ids"].extend(item["evidence_ids"])
 
     out: list[dict[str, object]] = []
@@ -180,6 +183,7 @@ def _group_actions_by_recipient(
                 "recipient": rec,
                 "count": g["count"],
                 "target_summary": target_desc,
+                "top_examples": list(g["top_examples"]),
                 "annex": annex_label,
                 "summary_line": summary_line,
                 "evidence_ids": list(dict.fromkeys(g["evidence_ids"]))[:25],
@@ -495,13 +499,14 @@ def build_case(
         review_before_acting, "Annex B", prefix="Probable (review before acting) — "
     )
 
-    # Executive summary (<= 120 words, plain language, correct grammar, no link counts)
+    # Executive summary (4-6 natural prose sentences, <= 120 words, no raw link counts)
+    total_found = len(result["indicators"])
+    approx_phrase = (
+        f"more than {(total_found // 10) * 10} likely related indicators"
+        if total_found >= 20
+        else _plural(total_found, "likely related indicator")
+    )
     type_counts = Counter(str(ind["type"]) for ind in result["indicators"])
-    count_bits = [
-        _plural(cnt, *_CASE_TYPE_NOUNS.get(t, (t, f"{t}s")))
-        for t, cnt in sorted(type_counts.items())
-    ]
-    counts_phrase = ", ".join(count_bits) or "0 indicators"
 
     rel_freq = Counter(str(rel["relationship"]) for rel in original_relationships)
     tie_list = [
@@ -509,7 +514,11 @@ def build_case(
         for r, _ in rel_freq.most_common()
         if r in _TIE_PHRASES
     ][:3]
-    tie_text = ", ".join(tie_list[:-1]) + f", and {tie_list[-1]}" if len(tie_list) > 1 else (tie_list[0] if tie_list else "shared infrastructure")
+    tie_text = (
+        ", ".join(tie_list[:-1]) + f", and {tie_list[-1]}"
+        if len(tie_list) > 1
+        else (tie_list[0] if tie_list else "shared infrastructure")
+    )
 
     ignored_types: list[str] = []
     if any(ig["target_type"] == "ip" for ig in ignored_records):
@@ -517,37 +526,55 @@ def build_case(
     if any(ig["relationship"] == "uses_cert" for ig in ignored_records):
         ignored_types.append("a certificate used by many unrelated sites")
     if any(ig["relationship"] in {"similar_name", "same_registrar", "hosted_on_same_asn"} for ig in ignored_records):
-        ignored_types.append("weak name or registrar clues")
+        ignored_types.append("weak name clues")
     ignored_phrase = (
         ", ".join(ignored_types[:-1]) + f", and {ignored_types[-1]}"
         if len(ignored_types) > 1
-        else (ignored_types[0] if ignored_types else "weak signals")
+        else (ignored_types[0] if ignored_types else "unverified signals")
     )
 
-    # 3 numbered next steps with counts & Annex references
+    # 3 numbered next steps with counts & Annex references (prefer distinct recipients)
     step_candidates: list[str] = []
+    seen_recipients: set[str] = set()
     for row in summary_by_recipient:
+        rec = str(row["recipient"])
+        seen_recipients.add(rec)
         step_candidates.append(
-            f"Ask {row['recipient'].lower()} to review {row['target_summary']} ({row['annex']})"
+            f"Ask {rec.lower()} to review {row['target_summary']} ({row['annex']})"
         )
     if len(step_candidates) < 3:
         for row in review_summary_by_recipient:
+            rec = str(row["recipient"])
+            if rec in seen_recipients:
+                continue
+            seen_recipients.add(rec)
             step_candidates.append(
-                f"Ask {row['recipient'].lower()} to review {row['target_summary']} (probable, {row['annex']})"
+                f"Ask {rec.lower()} to review {row['target_summary']} before acting ({row['annex']})"
             )
             if len(step_candidates) == 3:
                 break
+    if len(step_candidates) < 3:
+        for row in review_summary_by_recipient:
+            line = f"Ask {row['recipient'].lower()} to review {row['target_summary']} before acting ({row['annex']})"
+            if line not in step_candidates:
+                step_candidates.append(line)
+                if len(step_candidates) == 3:
+                    break
     next_steps_items = step_candidates[:3]
-    next_steps_text = " ".join(
-        f"({idx + 1}) {item}." for idx, item in enumerate(next_steps_items)
-    )
+    if next_steps_items:
+        next_steps_sentence = "Recommended next steps: " + "; ".join(
+            f"({idx + 1}) {item[0].lower() + item[1:]}"
+            for idx, item in enumerate(next_steps_items)
+        ) + "."
+    else:
+        next_steps_sentence = "Recommended next step: review unverified leads in Annex B."
 
     summary_text = (
-        f"Starting from {seed_info['value']}, this synthetic investigation found "
-        f"{_plural(len(result['indicators']), 'likely related indicator')}: {counts_phrase}. "
-        f"They are tied together by {tie_text}. "
-        f"Weak signals ({ignored_phrase}) were set aside because they do not prove a common operator. "
-        f"{next_steps_text}"
+        f"Starting from {seed_info['value']}, this synthetic review identified {approx_phrase}. "
+        f"These indicators are likely connected through {tie_text}, rather than coincidence. "
+        f"We set aside {ignored_phrase} as unverified signals so unrelated sites are not affected. "
+        f"Overall, {len(verified_high)} indicators are High confidence, {len(probable_medium)} are Medium confidence needing review, and {len(low_hypotheses)} remain unverified leads. "
+        f"{next_steps_sentence}"
     )
     words = summary_text.split()
     if len(words) > 120:
