@@ -10,8 +10,10 @@ export default function SeedBar({
   minConf,
   onMinConfChange,
   onInvestigate,
+  onReplay,
   onDownloadCasefile,
   loading,
+  replayLoading,
   downloadingFormat,
   hasResult,
   highlightCaseButtons,
@@ -142,10 +144,19 @@ export default function SeedBar({
 
         <button
           type="submit"
-          disabled={loading || !seedInput.trim()}
+          disabled={loading || replayLoading || !seedInput.trim()}
           className="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
         >
           {loading ? "Investigating..." : "Investigate"}
+        </button>
+
+        <button
+          type="button"
+          disabled={loading || replayLoading || !seedInput.trim()}
+          onClick={() => onReplay(seedInput.trim())}
+          className="px-3.5 py-1.5 rounded-lg border border-cyan-500/60 bg-cyan-950/70 hover:bg-cyan-900/80 disabled:opacity-40 text-cyan-200 font-semibold text-xs transition-colors cursor-pointer"
+        >
+          {replayLoading ? "Preparing replay..." : "Replay investigation"}
         </button>
 
         <div

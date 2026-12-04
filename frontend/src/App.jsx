@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { downloadCasefile, fetchStats, investigateSeed } from "./api/client";
+import { downloadCasefile, fetchReplay, fetchStats, investigateSeed } from "./api/client";
 import GraphCanvas from "./components/GraphCanvas";
 import Header from "./components/Header";
 import InspectorPanel from "./components/InspectorPanel";
@@ -14,10 +14,18 @@ export default function App() {
 
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [replayLoading, setReplayLoading] = useState(false);
   const [error, setError] = useState("");
   const [downloadingFormat, setDownloadingFormat] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
   const [highlightCaseButtons, setHighlightCaseButtons] = useState(false);
+
+  const [replayState, setReplayState] = useState(null);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
   const caseButtonsRef = useRef(null);
 
@@ -29,12 +37,43 @@ export default function App() {
       });
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Auto-advance timer during replay playback
+  useEffect(() => {
+    if (!replayState?.playing) return undefined;
+    const lastIdx = replayState.steps.length - 1;
+    if (replayState.stepIndex >= lastIdx) {
+      setReplayState((prev) => (prev ? { ...prev, playing: false } : null));
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      setReplayState((prev) => {
+        if (!prev || !prev.playing) return prev;
+        const nextIdx = Math.min(prev.stepIndex + 1, prev.steps.length - 1);
+        return {
+          ...prev,
+          stepIndex: nextIdx,
+          playing: nextIdx < prev.steps.length - 1 ? prev.playing : false,
+        };
+      });
+    }, replayState.speedMs);
+    return () => clearTimeout(timer);
+  }, [replayState]);
+
   const handleInvestigate = async (seedOverride) => {
     const targetSeed = (seedOverride ?? seedInput).trim();
     if (!targetSeed) return;
     setLoading(true);
     setError("");
     setSelectedItem(null);
+    setReplayState(null);
     try {
       const data = await investigateSeed({
         seed: targetSeed,
@@ -46,6 +85,40 @@ export default function App() {
       setError(err.message || "Investigation request failed.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleStartReplay = async (seedOverride) => {
+    const targetSeed = (seedOverride ?? seedInput).trim();
+    if (!targetSeed) return;
+    setReplayLoading(true);
+    setError("");
+    setSelectedItem(null);
+    try {
+      const needsInvestigate =
+        !result ||
+        (result.seed.value.toLowerCase() !== targetSeed.toLowerCase() &&
+          result.seed.id.toLowerCase() !== targetSeed.toLowerCase()) ||
+        result.params.depth !== depth ||
+        result.params.min_conf !== minConf;
+
+      const [invData, repData] = await Promise.all([
+        needsInvestigate
+          ? investigateSeed({ seed: targetSeed, depth, min_conf: minConf })
+          : Promise.resolve(result),
+        fetchReplay({ seed: targetSeed, depth, min_conf: minConf }),
+      ]);
+      setResult(invData);
+      setReplayState({
+        steps: repData.steps || [],
+        stepIndex: 0,
+        playing: false,
+        speedMs: 1600,
+      });
+    } catch (err) {
+      setError(err.message || "Failed to prepare investigation replay.");
+    } finally {
+      setReplayLoading(false);
     }
   };
 
@@ -102,8 +175,10 @@ export default function App() {
           minConf={minConf}
           onMinConfChange={setMinConf}
           onInvestigate={handleInvestigate}
+          onReplay={handleStartReplay}
           onDownloadCasefile={handleDownloadCasefile}
           loading={loading}
+          replayLoading={replayLoading}
           downloadingFormat={downloadingFormat}
           hasResult={Boolean(result)}
           highlightCaseButtons={highlightCaseButtons}
@@ -162,7 +237,7 @@ export default function App() {
         )}
 
         <main className="flex-1 flex min-h-0 overflow-hidden">
-          {loading && !result ? (
+          {(loading || replayLoading) && !result ? (
             <div className="flex-1 flex items-center justify-center text-slate-300 text-sm">
               Running graph pivot investigation...
             </div>
@@ -184,6 +259,44 @@ export default function App() {
                 selectedItem={selectedItem}
                 onSelectNode={(nodeData) => setSelectedItem({ kind: "node", data: nodeData })}
                 onSelectEdge={(edgeData) => setSelectedItem({ kind: "edge", data: edgeData })}
+                replayState={replayState}
+                reducedMotion={reducedMotion}
+                onReplayPlayToggle={() =>
+                  setReplayState((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          stepIndex:
+                            !prev.playing && prev.stepIndex >= prev.steps.length - 1
+                              ? 0
+                              : prev.stepIndex,
+                          playing: !prev.playing,
+                        }
+                      : null
+                  )
+                }
+                onReplayPrev={() =>
+                  setReplayState((prev) =>
+                    prev
+                      ? { ...prev, playing: false, stepIndex: Math.max(0, prev.stepIndex - 1) }
+                      : null
+                  )
+                }
+                onReplayNext={() =>
+                  setReplayState((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          playing: false,
+                          stepIndex: Math.min(prev.steps.length - 1, prev.stepIndex + 1),
+                        }
+                      : null
+                  )
+                }
+                onReplaySpeedChange={(speedMs) =>
+                  setReplayState((prev) => (prev ? { ...prev, speedMs } : null))
+                }
+                onExitReplay={() => setReplayState(null)}
               />
               <InspectorPanel selectedItem={selectedItem} investigationData={result} />
             </>

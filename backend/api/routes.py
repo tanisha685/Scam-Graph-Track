@@ -8,6 +8,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
+from backend.ai.narrator import build_replay
 from backend.engine import config
 from backend.engine.confidence import confidence_band, display_confidence
 from backend.engine.pivot_engine import PivotEngine
@@ -229,6 +230,22 @@ def investigate(request: Request, body: InvestigateRequest) -> dict[str, object]
     return {
         **result,
         "graph": graph_obj,
+    }
+
+
+@router.post("/replay")
+def replay(request: Request, body: InvestigateRequest) -> dict[str, object]:
+    eng = get_engine(request)
+    try:
+        result = eng.pivot(body.seed, depth=body.depth, min_conf=body.min_conf)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    graph_obj = _build_ui_graph(eng, result)
+    steps = build_replay({**result, "graph": graph_obj})
+    return {
+        "seed": result["seed"],
+        "steps": steps,
     }
 
 

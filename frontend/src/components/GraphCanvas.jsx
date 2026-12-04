@@ -53,6 +53,13 @@ export default function GraphCanvas({
   selectedItem,
   onSelectNode,
   onSelectEdge,
+  replayState,
+  reducedMotion,
+  onReplayPlayToggle,
+  onReplayPrev,
+  onReplayNext,
+  onReplaySpeedChange,
+  onExitReplay,
 }) {
   const containerRef = useRef(null);
   const cyRef = useRef(null);
@@ -67,6 +74,8 @@ export default function GraphCanvas({
   const [showLegend, setShowLegend] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [edgeTooltip, setEdgeTooltip] = useState(null);
+
+  const effectiveShowSuppressed = showSuppressed || Boolean(replayState);
 
   const activeFilterCount =
     (bandFilter !== "All" ? 1 : 0) +
@@ -165,7 +174,7 @@ export default function GraphCanvas({
       });
     }
 
-    if (showSuppressed) {
+    if (effectiveShowSuppressed) {
       const stubIds = new Set();
       for (const se of suppressedEdges) {
         for (const endId of [se.source, se.target]) {
@@ -339,9 +348,28 @@ export default function GraphCanvas({
           },
         },
         {
-          selector: ".filtered-out",
+          selector: ".filtered-out, .replay-hidden",
           style: {
             display: "none",
+          },
+        },
+        {
+          selector: "node.replay-new",
+          style: {
+            "border-width": 4,
+            "border-color": "#22d3ee",
+            "outline-width": 3,
+            "outline-color": "#a5f3fc",
+            "z-index": 25,
+          },
+        },
+        {
+          selector: "edge.replay-new",
+          style: {
+            width: 4,
+            "line-color": "#22d3ee",
+            opacity: 1,
+            "z-index": 25,
           },
         },
       ],
@@ -402,37 +430,101 @@ export default function GraphCanvas({
       cy.destroy();
       cyRef.current = null;
     };
-  }, [data, showSuppressed]);
+  }, [data, effectiveShowSuppressed]);
 
-  // Apply filters, search highlights, focus neighbourhood, and seed-to-node path highlight
+  // Apply filters, search highlights, focus neighbourhood, replay visibility, and path highlight
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
 
+    const newlyRevealed = [];
+
     cy.batch(() => {
-      cy.elements().removeClass("filtered-out dimmed path-highlight search-match");
+      cy.elements().removeClass(
+        "filtered-out dimmed path-highlight search-match replay-hidden replay-new"
+      );
+      cy.elements().stop(true, true);
+      cy.elements().removeStyle("opacity");
 
-      cy.nodes().forEach((node) => {
-        const d = node.data();
-        if (d.is_seed) return;
-        const typeAllowed = enabledTypes.has(d.type);
-        const bandAllowed =
-          d.isSuppressedHub || bandFilter === "All" || d.confidence_band === bandFilter;
-        if (!typeAllowed || !bandAllowed) {
-          node.addClass("filtered-out");
-        }
-      });
+      if (replayState && replayState.steps?.length > 0) {
+        const idx = Math.min(replayState.stepIndex, replayState.steps.length - 1);
+        const cumNodes = new Set();
+        const cumEdges = new Set();
+        const cumSuppressed = new Set();
 
-      cy.edges().forEach((edge) => {
-        const d = edge.data();
-        if (edge.source().hasClass("filtered-out") || edge.target().hasClass("filtered-out")) {
-          edge.addClass("filtered-out");
-          return;
+        for (let i = 0; i <= idx; i += 1) {
+          const st = replayState.steps[i];
+          for (const nid of st.node_ids || []) cumNodes.add(nid);
+          for (const eid of st.edge_ids || []) cumEdges.add(eid);
+          for (const seid of st.suppressed_edge_ids || []) cumSuppressed.add(`supp_${seid}`);
         }
-        if (hideWeakEdges && !d.isSuppressed && d.confidence_band === "Low") {
-          edge.addClass("filtered-out");
+
+        const curStep = replayState.steps[idx];
+        const newNodes = new Set(curStep.node_ids || []);
+        const newEdges = new Set(curStep.edge_ids || []);
+        const newSuppressed = new Set(
+          (curStep.suppressed_edge_ids || []).map((seid) => `supp_${seid}`)
+        );
+
+        // Allow suppressed hub endpoint nodes when their suppressed edge is revealed
+        const visibleSuppressedHubs = new Set();
+        if (cumSuppressed.size > 0) {
+          cy.edges().forEach((edge) => {
+            if (cumSuppressed.has(edge.id())) {
+              visibleSuppressedHubs.add(edge.source().id());
+              visibleSuppressedHubs.add(edge.target().id());
+            }
+          });
         }
-      });
+
+        cy.nodes().forEach((node) => {
+          const nid = node.id();
+          if (!cumNodes.has(nid) && !visibleSuppressedHubs.has(nid)) {
+            node.addClass("replay-hidden");
+            return;
+          }
+          if (newNodes.has(nid)) {
+            node.addClass("replay-new");
+            newlyRevealed.push(node);
+          }
+        });
+
+        cy.edges().forEach((edge) => {
+          const eid = edge.id();
+          const isSupp = Boolean(edge.data("isSuppressed"));
+          const allowed = isSupp ? cumSuppressed.has(eid) : cumEdges.has(eid);
+          if (!allowed) {
+            edge.addClass("replay-hidden");
+            return;
+          }
+          if (newEdges.has(eid) || newSuppressed.has(eid)) {
+            edge.addClass("replay-new");
+            newlyRevealed.push(edge);
+          }
+        });
+      } else {
+        cy.nodes().forEach((node) => {
+          const d = node.data();
+          if (d.is_seed) return;
+          const typeAllowed = enabledTypes.has(d.type);
+          const bandAllowed =
+            d.isSuppressedHub || bandFilter === "All" || d.confidence_band === bandFilter;
+          if (!typeAllowed || !bandAllowed) {
+            node.addClass("filtered-out");
+          }
+        });
+
+        cy.edges().forEach((edge) => {
+          const d = edge.data();
+          if (edge.source().hasClass("filtered-out") || edge.target().hasClass("filtered-out")) {
+            edge.addClass("filtered-out");
+            return;
+          }
+          if (hideWeakEdges && !d.isSuppressed && d.confidence_band === "Low") {
+            edge.addClass("filtered-out");
+          }
+        });
+      }
 
       if (focusNodeId) {
         const targetNode = cy.getElementById(focusNodeId);
@@ -479,6 +571,20 @@ export default function GraphCanvas({
         }
       }
     });
+
+    if (replayState && !reducedMotion && newlyRevealed.length > 0) {
+      for (const el of newlyRevealed) {
+        const targetOpacity = el.isEdge() && el.data("isSuppressed") ? 0.65 : 1;
+        el.style("opacity", 0.05);
+        el.animate(
+          { style: { opacity: targetOpacity } },
+          {
+            duration: 280,
+            complete: () => el.removeStyle("opacity"),
+          }
+        );
+      }
+    }
   }, [
     enabledTypes,
     bandFilter,
@@ -487,7 +593,9 @@ export default function GraphCanvas({
     focusNodeId,
     selectedItem,
     indicatorPathMap,
-    showSuppressed,
+    effectiveShowSuppressed,
+    replayState,
+    reducedMotion,
     data,
   ]);
 
@@ -669,6 +777,81 @@ export default function GraphCanvas({
       {/* Graph Canvas & Floating Overlays */}
       <div className="relative flex-1 min-h-0">
         <div ref={containerRef} className="w-full h-full" />
+
+        {/* Replay controls & narration card overlaid on the graph */}
+        {replayState && replayState.steps?.length > 0 && (() => {
+          const total = replayState.steps.length;
+          const idx = Math.min(replayState.stepIndex, total - 1);
+          const cur = replayState.steps[idx];
+          return (
+            <div className="absolute top-2.5 right-2.5 z-20 w-[430px] max-w-[calc(100%-1.5rem)] rounded-lg border border-cyan-500/60 bg-slate-900/95 backdrop-blur p-3 shadow-2xl space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={onReplayPrev}
+                    disabled={idx === 0}
+                    className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-xs text-slate-200 cursor-pointer"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onReplayPlayToggle}
+                    className="px-2.5 py-1 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs cursor-pointer"
+                  >
+                    {replayState.playing ? "Pause" : "Play"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onReplayNext}
+                    disabled={idx >= total - 1}
+                    className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-xs text-slate-200 cursor-pointer"
+                  >
+                    Next
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="font-semibold text-cyan-200">
+                    Step {idx + 1} of {total}
+                  </span>
+                  <select
+                    aria-label="Replay speed"
+                    value={replayState.speedMs}
+                    onChange={(e) => onReplaySpeedChange(Number(e.target.value))}
+                    className="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-xs text-slate-200"
+                  >
+                    <option value={2400}>0.5x</option>
+                    <option value={1600}>1x</option>
+                    <option value={800}>2x</option>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={onExitReplay}
+                    className="px-2 py-1 rounded bg-rose-950/70 hover:bg-rose-900 border border-rose-700 text-rose-200 text-xs font-medium cursor-pointer"
+                  >
+                    Exit replay
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-slate-100">{cur.title}</h3>
+                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    {cur.node_ids.length > 0 && <span>+{cur.node_ids.length} nodes</span>}
+                    {cur.edge_ids.length > 0 && <span>+{cur.edge_ids.length} edges</span>}
+                    {cur.suppressed_edge_ids.length > 0 && (
+                      <span>{cur.suppressed_edge_ids.length} suppressed</span>
+                    )}
+                  </div>
+                </div>
+                <p className="text-xs text-slate-200 leading-relaxed">{cur.narrative}</p>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Seed-to-node path floating overlay */}
         {selectedPath.length > 1 && (

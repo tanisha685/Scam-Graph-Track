@@ -33,6 +33,16 @@ export async function investigateSeed({ seed, depth = 4, min_conf = 0.35 }) {
   return res.json();
 }
 
+export async function fetchReplay({ seed, depth = 4, min_conf = 0.35 }) {
+  const res = await fetch("/api/replay", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ seed, depth, min_conf }),
+  });
+  if (!res.ok) throw new Error(await parseError(res));
+  return res.json();
+}
+
 export async function fetchIndicatorDetail(indicatorId) {
   const res = await fetch(`/api/indicator/${encodeURIComponent(indicatorId)}`);
   if (!res.ok) throw new Error(await parseError(res));
