@@ -1,0 +1,568 @@
+{
+  "campaigns": {
+    "alpha": {
+      "name": "Traffic Fine Portal Cluster",
+      "scenario": "Fake e-challan payment portals impersonating automated road penalty notices.",
+      "indicator_ids": [
+        "ip_0004",
+        "ip_0005",
+        "ip_0006",
+        "ip_0007",
+        "ip_0008",
+        "cert_0002",
+        "cert_0003",
+        "cert_0004",
+        "kit_0002",
+        "trk_0002",
+        "trk_0003",
+        "upi_0001",
+        "upi_0002",
+        "upi_0003",
+        "phn_0001",
+        "phn_0002",
+        "phn_0003",
+        "phn_0004",
+        "eml_0001",
+        "eml_0002",
+        "eml_0003",
+        "dom_0001",
+        "dom_0002",
+        "dom_0003",
+        "dom_0004",
+        "dom_0005",
+        "dom_0006",
+        "dom_0007",
+        "dom_0008",
+        "dom_0009",
+        "dom_0010",
+        "dom_0011",
+        "dom_0012",
+        "dom_0013",
+        "dom_0014",
+        "dom_0015",
+        "dom_0016",
+        "dom_0017",
+        "dom_0018",
+        "dom_0019",
+        "dom_0020",
+        "dom_0021",
+        "dom_0022",
+        "dom_0023",
+        "dom_0024",
+        "dom_0025",
+        "dom_0026",
+        "dom_0027",
+        "dom_0028",
+        "dom_0029",
+        "dom_0030",
+        "dom_0031",
+        "dom_0032",
+        "dom_0033",
+        "dom_0034",
+        "dom_0035",
+        "dom_0036",
+        "dom_0037",
+        "dom_0038",
+        "dom_0039",
+        "dom_0040",
+        "dom_0041",
+        "dom_0042",
+        "dom_0043",
+        "dom_0044",
+        "dom_0045",
+        "dom_0046",
+        "dom_0047",
+        "dom_0048",
+        "dom_0049",
+        "dom_0050",
+        "dom_0051",
+        "dom_0052"
+      ]
+    },
+    "beta": {
+      "name": "Parcel Customs Fee Cluster",
+      "scenario": "Fake courier delivery alerts requesting redelivery or customs clearance fees.",
+      "indicator_ids": [
+        "ip_0009",
+        "ip_0010",
+        "ip_0011",
+        "ip_0012",
+        "ip_0013",
+        "cert_0005",
+        "cert_0006",
+        "cert_0007",
+        "kit_0003",
+        "trk_0004",
+        "trk_0005",
+        "upi_0004",
+        "upi_0005",
+        "upi_0006",
+        "phn_0005",
+        "phn_0006",
+        "phn_0007",
+        "phn_0008",
+        "eml_0004",
+        "eml_0005",
+        "eml_0006",
+        "kit_0004",
+        "dom_0053",
+        "dom_0054",
+        "dom_0055",
+        "dom_0056",
+        "dom_0057",
+        "dom_0058",
+        "dom_0059",
+        "dom_0060",
+        "dom_0061",
+        "dom_0062",
+        "dom_0063",
+        "dom_0064",
+        "dom_0065",
+        "dom_0066",
+        "dom_0067",
+        "dom_0068",
+        "dom_0069",
+        "dom_0070",
+        "dom_0071",
+        "dom_0072",
+        "dom_0073",
+        "dom_0074",
+        "dom_0075",
+        "dom_0076",
+        "dom_0077",
+        "dom_0078",
+        "dom_0079",
+        "dom_0080",
+        "dom_0081",
+        "dom_0082",
+        "dom_0083",
+        "dom_0084",
+        "dom_0085",
+        "dom_0086",
+        "dom_0087",
+        "dom_0088",
+        "dom_0089",
+        "dom_0090",
+        "dom_0091",
+        "dom_0092",
+        "dom_0093",
+        "dom_0094",
+        "dom_0095",
+        "dom_0096",
+        "dom_0097",
+        "dom_0098",
+        "dom_0099",
+        "dom_0100",
+        "dom_0101",
+        "dom_0102",
+        "dom_0103",
+        "dom_0104"
+      ]
+    },
+    "gamma": {
+      "name": "Account Verification Portal Cluster",
+      "scenario": "Fake KYC update warnings urging immediate identity and wallet verification.",
+      "indicator_ids": [
+        "ip_0014",
+        "ip_0015",
+        "ip_0016",
+        "ip_0017",
+        "ip_0018",
+        "cert_0008",
+        "cert_0009",
+        "cert_0010",
+        "kit_0005",
+        "trk_0006",
+        "trk_0007",
+        "upi_0007",
+        "upi_0008",
+        "upi_0009",
+        "phn_0009",
+        "phn_0010",
+        "phn_0011",
+        "phn_0012",
+        "eml_0007",
+        "eml_0008",
+        "eml_0009",
+        "dom_0105",
+        "dom_0106",
+        "dom_0107",
+        "dom_0108",
+        "dom_0109",
+        "dom_0110",
+        "dom_0111",
+        "dom_0112",
+        "dom_0113",
+        "dom_0114",
+        "dom_0115",
+        "dom_0116",
+        "dom_0117",
+        "dom_0118",
+        "dom_0119",
+        "dom_0120",
+        "dom_0121",
+        "dom_0122",
+        "dom_0123",
+        "dom_0124",
+        "dom_0125",
+        "dom_0126",
+        "dom_0127",
+        "dom_0128",
+        "dom_0129",
+        "dom_0130",
+        "dom_0131",
+        "dom_0132",
+        "dom_0133",
+        "dom_0134",
+        "dom_0135",
+        "dom_0136",
+        "dom_0137",
+        "dom_0138",
+        "dom_0139",
+        "dom_0140",
+        "dom_0141",
+        "dom_0142",
+        "dom_0143",
+        "dom_0144",
+        "dom_0145",
+        "dom_0146",
+        "dom_0147",
+        "dom_0148",
+        "dom_0149",
+        "dom_0150",
+        "dom_0151",
+        "dom_0152",
+        "dom_0153",
+        "dom_0154",
+        "dom_0155",
+        "dom_0156"
+      ]
+    },
+    "delta": {
+      "name": "Remote Task Payout Cluster",
+      "scenario": "Fake task and remote job portals collecting registration and task-unlock deposits.",
+      "indicator_ids": [
+        "ip_0019",
+        "ip_0020",
+        "ip_0021",
+        "ip_0022",
+        "ip_0023",
+        "cert_0011",
+        "cert_0012",
+        "cert_0013",
+        "kit_0006",
+        "trk_0008",
+        "trk_0009",
+        "upi_0010",
+        "upi_0011",
+        "upi_0012",
+        "phn_0013",
+        "phn_0014",
+        "phn_0015",
+        "phn_0016",
+        "eml_0010",
+        "eml_0011",
+        "eml_0012",
+        "kit_0007",
+        "dom_0157",
+        "dom_0158",
+        "dom_0159",
+        "dom_0160",
+        "dom_0161",
+        "dom_0162",
+        "dom_0163",
+        "dom_0164",
+        "dom_0165",
+        "dom_0166",
+        "dom_0167",
+        "dom_0168",
+        "dom_0169",
+        "dom_0170",
+        "dom_0171",
+        "dom_0172",
+        "dom_0173",
+        "dom_0174",
+        "dom_0175",
+        "dom_0176",
+        "dom_0177",
+        "dom_0178",
+        "dom_0179",
+        "dom_0180",
+        "dom_0181",
+        "dom_0182",
+        "dom_0183",
+        "dom_0184",
+        "dom_0185",
+        "dom_0186",
+        "dom_0187",
+        "dom_0188",
+        "dom_0189",
+        "dom_0190",
+        "dom_0191",
+        "dom_0192",
+        "dom_0193",
+        "dom_0194",
+        "dom_0195",
+        "dom_0196",
+        "dom_0197",
+        "dom_0198",
+        "dom_0199",
+        "dom_0200",
+        "dom_0201",
+        "dom_0202",
+        "dom_0203",
+        "dom_0204",
+        "dom_0205",
+        "dom_0206",
+        "dom_0207",
+        "dom_0208"
+      ]
+    }
+  },
+  "decoys": [
+    {
+      "kind": "shared_hosting",
+      "indicator_ids": [
+        "ip_0001",
+        "ip_0002",
+        "ip_0003"
+      ],
+      "why_it_is_a_decoy": "Three shared hosting IPs each serve 40 unrelated benign sites alongside domains from all four scam clusters, so resolving_to these IPs is a false bridge."
+    },
+    {
+      "kind": "shared_phishing_kit",
+      "indicator_ids": [
+        "kit_0001"
+      ],
+      "why_it_is_a_decoy": "KIT-901 is reused by both Alpha and Gamma domains, while each keeps separate UPI IDs, certificates, phones, and tracking IDs."
+    },
+    {
+      "kind": "legit_lookalike",
+      "indicator_ids": [
+        "dom_0361",
+        "dom_0362",
+        "dom_0363",
+        "dom_0364",
+        "dom_0365",
+        "dom_0366",
+        "dom_0367",
+        "dom_0368",
+        "dom_0369",
+        "dom_0370"
+      ],
+      "why_it_is_a_decoy": "Ten benign informational domains resemble scam domain names and share a registrar and ASN with campaign domains, but share no kit, UPI, cert, or tracking infrastructure."
+    },
+    {
+      "kind": "wildcard_cdn_cert",
+      "indicator_ids": [
+        "cert_0001"
+      ],
+      "why_it_is_a_decoy": "A single wildcard CDN certificate is presented by 48 domains spanning benign sites and all four scam clusters."
+    },
+    {
+      "kind": "generic_analytics_tracking_id",
+      "indicator_ids": [
+        "trk_0001"
+      ],
+      "why_it_is_a_decoy": "TRK-0001 is embedded by a benign web agency across 18 legitimate sites and also appears on one Beta domain and one Delta domain."
+    }
+  ],
+  "test_seeds": [
+    {
+      "seed_value": "traffic-check-01.example",
+      "must_include": [
+        "dom_0002",
+        "dom_0008",
+        "dom_0013",
+        "upi_0002",
+        "upi_0003",
+        "phn_0004"
+      ],
+      "must_exclude": [
+        "dom_0105",
+        "dom_0107",
+        "dom_0361",
+        "dom_0209",
+        "dom_0329"
+      ]
+    },
+    {
+      "seed_value": "road-fine-03.example",
+      "must_include": [
+        "dom_0001",
+        "dom_0009",
+        "dom_0014",
+        "upi_0003"
+      ],
+      "must_exclude": [
+        "dom_0107",
+        "dom_0055",
+        "dom_0159",
+        "dom_0210",
+        "dom_0330"
+      ]
+    },
+    {
+      "seed_value": "trafficdues@examplebank",
+      "must_include": [
+        "dom_0001",
+        "dom_0002",
+        "dom_0008",
+        "dom_0013"
+      ],
+      "must_exclude": [
+        "upi_0007",
+        "dom_0362",
+        "dom_0211"
+      ]
+    },
+    {
+      "seed_value": "+91-00000-42742",
+      "must_include": [
+        "dom_0001",
+        "dom_0011",
+        "dom_0016",
+        "upi_0003"
+      ],
+      "must_exclude": [
+        "phn_0005",
+        "dom_0108",
+        "dom_0212"
+      ]
+    },
+    {
+      "seed_value": "parcel-track-01.example",
+      "must_include": [
+        "dom_0054",
+        "dom_0060",
+        "dom_0065",
+        "upi_0005",
+        "upi_0006"
+      ],
+      "must_exclude": [
+        "dom_0179",
+        "dom_0364",
+        "dom_0343",
+        "dom_0249"
+      ]
+    },
+    {
+      "seed_value": "transit-parcel-13.example",
+      "must_include": [
+        "dom_0053",
+        "dom_0062",
+        "dom_0067",
+        "upi_0006"
+      ],
+      "must_exclude": [
+        "dom_0179",
+        "dom_0344",
+        "dom_0348",
+        "dom_0250"
+      ]
+    },
+    {
+      "seed_value": "dispatchfee@examplebank",
+      "must_include": [
+        "dom_0053",
+        "dom_0054",
+        "dom_0060",
+        "dom_0065"
+      ],
+      "must_exclude": [
+        "upi_0011",
+        "dom_0365",
+        "dom_0345"
+      ]
+    },
+    {
+      "seed_value": "kyc-verify-01.example",
+      "must_include": [
+        "dom_0106",
+        "dom_0112",
+        "dom_0117",
+        "upi_0008",
+        "upi_0009"
+      ],
+      "must_exclude": [
+        "dom_0001",
+        "dom_0004",
+        "dom_0367",
+        "dom_0331"
+      ]
+    },
+    {
+      "seed_value": "compliance-desk-19.example",
+      "must_include": [
+        "dom_0105",
+        "dom_0116",
+        "dom_0121",
+        "upi_0009"
+      ],
+      "must_exclude": [
+        "dom_0019",
+        "dom_0071",
+        "dom_0332",
+        "dom_0289"
+      ]
+    },
+    {
+      "seed_value": "+91-00000-44803",
+      "must_include": [
+        "dom_0105",
+        "dom_0114",
+        "dom_0119",
+        "upi_0009"
+      ],
+      "must_exclude": [
+        "dom_0003",
+        "dom_0368",
+        "dom_0290"
+      ]
+    },
+    {
+      "seed_value": "daily-tasks-01.example",
+      "must_include": [
+        "dom_0158",
+        "dom_0164",
+        "dom_0169",
+        "upi_0011",
+        "upi_0012"
+      ],
+      "must_exclude": [
+        "dom_0075",
+        "dom_0369",
+        "dom_0346",
+        "dom_0291"
+      ]
+    },
+    {
+      "seed_value": "gigregfee@examplebank",
+      "must_include": [
+        "dom_0157",
+        "dom_0158",
+        "dom_0164",
+        "dom_0169"
+      ],
+      "must_exclude": [
+        "upi_0005",
+        "dom_0370",
+        "dom_0347"
+      ]
+    },
+    {
+      "seed_value": "+91-00000-90760",
+      "must_include": [
+        "dom_0157",
+        "dom_0167",
+        "dom_0172",
+        "upi_0012"
+      ],
+      "must_exclude": [
+        "phn_0003",
+        "dom_0349",
+        "dom_0333"
+      ]
+    }
+  ]
+}

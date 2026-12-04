@@ -1,0 +1,3348 @@
+[
+  {
+    "id": "ip_0001",
+    "type": "ip",
+    "value": "198.51.100.173",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0002",
+    "type": "ip",
+    "value": "203.0.113.38",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0003",
+    "type": "ip",
+    "value": "192.0.2.16",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "kit_0001",
+    "type": "kit_id",
+    "value": "KIT-901",
+    "first_seen": "2026-06-03T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "cert_0001",
+    "type": "cert_fingerprint",
+    "value": "sha256:877432d1026706d7e805da846a32c3bb81e3c29b62179273c8eb5bb682575ec8",
+    "first_seen": "2026-06-01T04:48:00Z",
+    "last_seen": "2026-08-29T19:12:00Z"
+  },
+  {
+    "id": "trk_0001",
+    "type": "tracking_id",
+    "value": "TRK-0001",
+    "first_seen": "2026-06-01T07:12:00Z",
+    "last_seen": "2026-08-29T16:48:00Z"
+  },
+  {
+    "id": "ip_0004",
+    "type": "ip",
+    "value": "192.0.2.246",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "cert_0002",
+    "type": "cert_fingerprint",
+    "value": "sha256:7a171ac826a6fce48478dcb74f21345d2cce8038a39d5e0853964b50af03b971",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "kit_0002",
+    "type": "kit_id",
+    "value": "KIT-101",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T12:00:00Z"
+  },
+  {
+    "id": "trk_0002",
+    "type": "tracking_id",
+    "value": "TRK-1101",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "upi_0001",
+    "type": "upi",
+    "value": "challandesk1@examplebank",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-29T00:00:00Z"
+  },
+  {
+    "id": "phn_0001",
+    "type": "phone",
+    "value": "+91-00000-41571",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-31T00:00:00Z"
+  },
+  {
+    "id": "eml_0001",
+    "type": "email",
+    "value": "ops-alpha1@mail.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-26T00:00:00Z"
+  },
+  {
+    "id": "ip_0005",
+    "type": "ip",
+    "value": "198.51.100.234",
+    "first_seen": "2026-06-13T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "ip_0006",
+    "type": "ip",
+    "value": "192.0.2.155",
+    "first_seen": "2026-06-25T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "cert_0003",
+    "type": "cert_fingerprint",
+    "value": "sha256:22f244f58d669cbee3772a077021721a278f64f7fd633dbdde131ca3766e4d58",
+    "first_seen": "2026-06-19T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "trk_0003",
+    "type": "tracking_id",
+    "value": "TRK-1102",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "upi_0002",
+    "type": "upi",
+    "value": "trafficdues@examplebank",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-27T00:00:00Z"
+  },
+  {
+    "id": "phn_0002",
+    "type": "phone",
+    "value": "+91-00000-70637",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-15T00:00:00Z"
+  },
+  {
+    "id": "phn_0003",
+    "type": "phone",
+    "value": "+91-00000-42742",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "eml_0002",
+    "type": "email",
+    "value": "dns-alpha2@mail.example",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-25T00:00:00Z"
+  },
+  {
+    "id": "ip_0007",
+    "type": "ip",
+    "value": "198.51.100.233",
+    "first_seen": "2026-07-06T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0008",
+    "type": "ip",
+    "value": "192.0.2.29",
+    "first_seen": "2026-07-21T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0004",
+    "type": "cert_fingerprint",
+    "value": "sha256:e310275dff6c15c0c8e9df469611a11f5125227c3712da86a78c49ea20e32684",
+    "first_seen": "2026-07-11T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "upi_0003",
+    "type": "upi",
+    "value": "roadpay03@examplebank",
+    "first_seen": "2026-07-13T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "phn_0004",
+    "type": "phone",
+    "value": "+91-00000-55745",
+    "first_seen": "2026-07-19T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0003",
+    "type": "email",
+    "value": "billing-alpha3@mail.example",
+    "first_seen": "2026-07-16T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "dom_0001",
+    "type": "domain",
+    "value": "traffic-check-01.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-06-29T01:07:33Z"
+  },
+  {
+    "id": "dom_0002",
+    "type": "domain",
+    "value": "echallan-pay-02.example",
+    "first_seen": "2026-06-02T16:48:00Z",
+    "last_seen": "2026-06-29T17:37:11Z"
+  },
+  {
+    "id": "dom_0003",
+    "type": "domain",
+    "value": "road-fine-03.example",
+    "first_seen": "2026-06-03T09:36:00Z",
+    "last_seen": "2026-06-26T08:32:57Z"
+  },
+  {
+    "id": "dom_0004",
+    "type": "domain",
+    "value": "speed-notice-04.example",
+    "first_seen": "2026-06-04T02:23:59Z",
+    "last_seen": "2026-06-25T08:41:14Z"
+  },
+  {
+    "id": "dom_0005",
+    "type": "domain",
+    "value": "signal-dues-05.example",
+    "first_seen": "2026-06-04T19:12:00Z",
+    "last_seen": "2026-07-01T11:16:44Z"
+  },
+  {
+    "id": "dom_0006",
+    "type": "domain",
+    "value": "highway-toll-06.example",
+    "first_seen": "2026-06-05T12:00:00Z",
+    "last_seen": "2026-07-01T03:04:46Z"
+  },
+  {
+    "id": "dom_0007",
+    "type": "domain",
+    "value": "ticket-clear-07.example",
+    "first_seen": "2026-06-06T04:47:59Z",
+    "last_seen": "2026-07-01T02:14:31Z"
+  },
+  {
+    "id": "dom_0008",
+    "type": "domain",
+    "value": "vehicle-fine-08.example",
+    "first_seen": "2026-06-06T21:35:59Z",
+    "last_seen": "2026-07-04T19:08:55Z"
+  },
+  {
+    "id": "dom_0009",
+    "type": "domain",
+    "value": "lane-penalty-09.example",
+    "first_seen": "2026-06-07T14:24:00Z",
+    "last_seen": "2026-07-02T19:57:48Z"
+  },
+  {
+    "id": "dom_0010",
+    "type": "domain",
+    "value": "urban-challan-10.example",
+    "first_seen": "2026-06-08T07:12:00Z",
+    "last_seen": "2026-06-28T08:42:07Z"
+  },
+  {
+    "id": "dom_0011",
+    "type": "domain",
+    "value": "metro-fine-01.example",
+    "first_seen": "2026-06-09T00:00:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0012",
+    "type": "domain",
+    "value": "road-dues-02.example",
+    "first_seen": "2026-06-09T16:47:59Z",
+    "last_seen": "2026-07-02T02:16:50Z"
+  },
+  {
+    "id": "dom_0013",
+    "type": "domain",
+    "value": "transit-penalty-03.example",
+    "first_seen": "2026-06-10T09:35:59Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0014",
+    "type": "domain",
+    "value": "traffic-check-14.example",
+    "first_seen": "2026-06-11T02:24:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0015",
+    "type": "domain",
+    "value": "echallan-pay-15.example",
+    "first_seen": "2026-06-11T19:11:59Z",
+    "last_seen": "2026-07-02T20:59:02Z"
+  },
+  {
+    "id": "dom_0016",
+    "type": "domain",
+    "value": "road-fine-16.example",
+    "first_seen": "2026-06-12T12:00:00Z",
+    "last_seen": "2026-07-03T10:09:44Z"
+  },
+  {
+    "id": "dom_0017",
+    "type": "domain",
+    "value": "speed-notice-17.example",
+    "first_seen": "2026-06-13T04:48:00Z",
+    "last_seen": "2026-07-04T01:21:03Z"
+  },
+  {
+    "id": "dom_0018",
+    "type": "domain",
+    "value": "signal-dues-18.example",
+    "first_seen": "2026-06-27T00:00:00Z",
+    "last_seen": "2026-07-24T23:29:46Z"
+  },
+  {
+    "id": "dom_0019",
+    "type": "domain",
+    "value": "highway-toll-19.example",
+    "first_seen": "2026-06-27T19:12:00Z",
+    "last_seen": "2026-07-23T06:01:37Z"
+  },
+  {
+    "id": "dom_0020",
+    "type": "domain",
+    "value": "ticket-clear-20.example",
+    "first_seen": "2026-06-28T14:24:00Z",
+    "last_seen": "2026-07-27T01:02:35Z"
+  },
+  {
+    "id": "dom_0021",
+    "type": "domain",
+    "value": "vehicle-fine-11.example",
+    "first_seen": "2026-06-29T09:36:00Z",
+    "last_seen": "2026-07-28T20:36:15Z"
+  },
+  {
+    "id": "dom_0022",
+    "type": "domain",
+    "value": "lane-penalty-12.example",
+    "first_seen": "2026-06-30T04:48:00Z",
+    "last_seen": "2026-07-25T00:46:37Z"
+  },
+  {
+    "id": "dom_0023",
+    "type": "domain",
+    "value": "urban-challan-13.example",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-07-29T16:59:43Z"
+  },
+  {
+    "id": "dom_0024",
+    "type": "domain",
+    "value": "metro-fine-14.example",
+    "first_seen": "2026-07-01T19:12:00Z",
+    "last_seen": "2026-07-27T04:13:13Z"
+  },
+  {
+    "id": "dom_0025",
+    "type": "domain",
+    "value": "road-dues-15.example",
+    "first_seen": "2026-07-02T14:24:00Z",
+    "last_seen": "2026-07-29T23:55:22Z"
+  },
+  {
+    "id": "dom_0026",
+    "type": "domain",
+    "value": "transit-penalty-16.example",
+    "first_seen": "2026-07-03T09:36:00Z",
+    "last_seen": "2026-08-03T13:09:09Z"
+  },
+  {
+    "id": "dom_0027",
+    "type": "domain",
+    "value": "traffic-check-27.example",
+    "first_seen": "2026-07-04T04:48:00Z",
+    "last_seen": "2026-08-03T19:33:30Z"
+  },
+  {
+    "id": "dom_0028",
+    "type": "domain",
+    "value": "echallan-pay-28.example",
+    "first_seen": "2026-07-05T00:00:00Z",
+    "last_seen": "2026-07-28T19:56:11Z"
+  },
+  {
+    "id": "dom_0029",
+    "type": "domain",
+    "value": "road-fine-29.example",
+    "first_seen": "2026-07-05T19:11:59Z",
+    "last_seen": "2026-08-01T14:41:32Z"
+  },
+  {
+    "id": "dom_0030",
+    "type": "domain",
+    "value": "speed-notice-30.example",
+    "first_seen": "2026-07-06T14:24:00Z",
+    "last_seen": "2026-08-01T02:09:46Z"
+  },
+  {
+    "id": "dom_0031",
+    "type": "domain",
+    "value": "signal-dues-21.example",
+    "first_seen": "2026-07-07T09:36:00Z",
+    "last_seen": "2026-07-30T10:21:57Z"
+  },
+  {
+    "id": "dom_0032",
+    "type": "domain",
+    "value": "highway-toll-22.example",
+    "first_seen": "2026-07-08T04:48:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0033",
+    "type": "domain",
+    "value": "ticket-clear-23.example",
+    "first_seen": "2026-07-09T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0034",
+    "type": "domain",
+    "value": "vehicle-fine-24.example",
+    "first_seen": "2026-07-09T19:11:59Z",
+    "last_seen": "2026-08-04T03:46:56Z"
+  },
+  {
+    "id": "dom_0035",
+    "type": "domain",
+    "value": "lane-penalty-25.example",
+    "first_seen": "2026-07-27T00:00:00Z",
+    "last_seen": "2026-08-28T14:15:48Z"
+  },
+  {
+    "id": "dom_0036",
+    "type": "domain",
+    "value": "urban-challan-26.example",
+    "first_seen": "2026-07-27T14:24:00Z",
+    "last_seen": "2026-08-27T22:20:28Z"
+  },
+  {
+    "id": "dom_0037",
+    "type": "domain",
+    "value": "metro-fine-27.example",
+    "first_seen": "2026-07-28T04:48:00Z",
+    "last_seen": "2026-08-27T11:55:32Z"
+  },
+  {
+    "id": "dom_0038",
+    "type": "domain",
+    "value": "road-dues-28.example",
+    "first_seen": "2026-07-28T19:12:00Z",
+    "last_seen": "2026-08-26T00:48:44Z"
+  },
+  {
+    "id": "dom_0039",
+    "type": "domain",
+    "value": "transit-penalty-29.example",
+    "first_seen": "2026-07-29T09:36:00Z",
+    "last_seen": "2026-08-26T06:19:13Z"
+  },
+  {
+    "id": "dom_0040",
+    "type": "domain",
+    "value": "traffic-check-40.example",
+    "first_seen": "2026-07-30T00:00:00Z",
+    "last_seen": "2026-08-29T02:10:51Z"
+  },
+  {
+    "id": "dom_0041",
+    "type": "domain",
+    "value": "echallan-pay-31.example",
+    "first_seen": "2026-07-30T14:24:00Z",
+    "last_seen": "2026-08-29T03:55:48Z"
+  },
+  {
+    "id": "dom_0042",
+    "type": "domain",
+    "value": "road-fine-32.example",
+    "first_seen": "2026-07-31T04:48:00Z",
+    "last_seen": "2026-08-27T21:49:46Z"
+  },
+  {
+    "id": "dom_0043",
+    "type": "domain",
+    "value": "speed-notice-33.example",
+    "first_seen": "2026-07-31T19:12:00Z",
+    "last_seen": "2026-08-28T22:06:21Z"
+  },
+  {
+    "id": "dom_0044",
+    "type": "domain",
+    "value": "signal-dues-34.example",
+    "first_seen": "2026-08-01T09:36:00Z",
+    "last_seen": "2026-08-28T00:55:50Z"
+  },
+  {
+    "id": "dom_0045",
+    "type": "domain",
+    "value": "highway-toll-35.example",
+    "first_seen": "2026-08-02T00:00:00Z",
+    "last_seen": "2026-08-26T12:26:23Z"
+  },
+  {
+    "id": "dom_0046",
+    "type": "domain",
+    "value": "ticket-clear-36.example",
+    "first_seen": "2026-08-02T14:24:00Z",
+    "last_seen": "2026-08-26T10:42:19Z"
+  },
+  {
+    "id": "dom_0047",
+    "type": "domain",
+    "value": "vehicle-fine-37.example",
+    "first_seen": "2026-08-03T04:48:00Z",
+    "last_seen": "2026-08-27T01:53:37Z"
+  },
+  {
+    "id": "dom_0048",
+    "type": "domain",
+    "value": "lane-penalty-38.example",
+    "first_seen": "2026-08-03T19:12:00Z",
+    "last_seen": "2026-08-29T03:30:52Z"
+  },
+  {
+    "id": "dom_0049",
+    "type": "domain",
+    "value": "urban-challan-39.example",
+    "first_seen": "2026-08-04T09:36:00Z",
+    "last_seen": "2026-08-28T18:52:27Z"
+  },
+  {
+    "id": "dom_0050",
+    "type": "domain",
+    "value": "metro-fine-40.example",
+    "first_seen": "2026-08-05T00:00:00Z",
+    "last_seen": "2026-08-29T00:17:56Z"
+  },
+  {
+    "id": "dom_0051",
+    "type": "domain",
+    "value": "road-dues-31.example",
+    "first_seen": "2026-08-05T14:23:59Z",
+    "last_seen": "2026-08-29T03:30:34Z"
+  },
+  {
+    "id": "dom_0052",
+    "type": "domain",
+    "value": "transit-penalty-32.example",
+    "first_seen": "2026-08-06T04:48:00Z",
+    "last_seen": "2026-08-26T17:38:47Z"
+  },
+  {
+    "id": "ip_0009",
+    "type": "ip",
+    "value": "198.51.100.188",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "cert_0005",
+    "type": "cert_fingerprint",
+    "value": "sha256:7c7d1afcc4f14a3e3e04d42f8ac2acaf127972d33e5901a19bbd47d5552c7f47",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "kit_0003",
+    "type": "kit_id",
+    "value": "KIT-201",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T12:00:00Z"
+  },
+  {
+    "id": "trk_0004",
+    "type": "tracking_id",
+    "value": "TRK-2201",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "upi_0004",
+    "type": "upi",
+    "value": "parcelduty1@examplebank",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-29T00:00:00Z"
+  },
+  {
+    "id": "phn_0005",
+    "type": "phone",
+    "value": "+91-00000-70443",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-31T00:00:00Z"
+  },
+  {
+    "id": "eml_0004",
+    "type": "email",
+    "value": "ops-beta1@mail.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-26T00:00:00Z"
+  },
+  {
+    "id": "ip_0010",
+    "type": "ip",
+    "value": "203.0.113.173",
+    "first_seen": "2026-06-13T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "ip_0011",
+    "type": "ip",
+    "value": "198.51.100.75",
+    "first_seen": "2026-06-25T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "cert_0006",
+    "type": "cert_fingerprint",
+    "value": "sha256:e80e952eb9d8e96cf37cb990c801f97b7684319e1b429ad564b858f9a3e247cb",
+    "first_seen": "2026-06-19T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "kit_0004",
+    "type": "kit_id",
+    "value": "KIT-202",
+    "first_seen": "2026-06-21T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "trk_0005",
+    "type": "tracking_id",
+    "value": "TRK-2202",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "upi_0005",
+    "type": "upi",
+    "value": "dispatchfee@examplebank",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-27T00:00:00Z"
+  },
+  {
+    "id": "phn_0006",
+    "type": "phone",
+    "value": "+91-00000-21836",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-15T00:00:00Z"
+  },
+  {
+    "id": "phn_0007",
+    "type": "phone",
+    "value": "+91-00000-61717",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "eml_0005",
+    "type": "email",
+    "value": "node-beta2@mail.example",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-25T00:00:00Z"
+  },
+  {
+    "id": "ip_0012",
+    "type": "ip",
+    "value": "203.0.113.13",
+    "first_seen": "2026-07-06T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0013",
+    "type": "ip",
+    "value": "198.51.100.77",
+    "first_seen": "2026-07-21T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0007",
+    "type": "cert_fingerprint",
+    "value": "sha256:3eb8cb37f0a72e9d34119f3374cebd4d3fd81b6ee7b3bb1c863e2601a7462667",
+    "first_seen": "2026-07-11T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "upi_0006",
+    "type": "upi",
+    "value": "redeliver02@examplebank",
+    "first_seen": "2026-07-13T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "phn_0008",
+    "type": "phone",
+    "value": "+91-00000-53064",
+    "first_seen": "2026-07-19T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0006",
+    "type": "email",
+    "value": "desk-beta3@mail.example",
+    "first_seen": "2026-07-16T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "dom_0053",
+    "type": "domain",
+    "value": "parcel-track-01.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-06-28T04:40:43Z"
+  },
+  {
+    "id": "dom_0054",
+    "type": "domain",
+    "value": "dispatch-hub-02.example",
+    "first_seen": "2026-06-02T16:48:00Z",
+    "last_seen": "2026-06-29T00:13:10Z"
+  },
+  {
+    "id": "dom_0055",
+    "type": "domain",
+    "value": "express-drop-03.example",
+    "first_seen": "2026-06-03T09:36:00Z",
+    "last_seen": "2026-06-28T04:01:42Z"
+  },
+  {
+    "id": "dom_0056",
+    "type": "domain",
+    "value": "customs-fee-04.example",
+    "first_seen": "2026-06-04T02:23:59Z",
+    "last_seen": "2026-06-26T07:38:12Z"
+  },
+  {
+    "id": "dom_0057",
+    "type": "domain",
+    "value": "redelivery-desk-05.example",
+    "first_seen": "2026-06-04T19:12:00Z",
+    "last_seen": "2026-07-02T16:08:00Z"
+  },
+  {
+    "id": "dom_0058",
+    "type": "domain",
+    "value": "freight-alert-06.example",
+    "first_seen": "2026-06-05T12:00:00Z",
+    "last_seen": "2026-07-03T09:36:18Z"
+  },
+  {
+    "id": "dom_0059",
+    "type": "domain",
+    "value": "package-hold-07.example",
+    "first_seen": "2026-06-06T04:47:59Z",
+    "last_seen": "2026-06-30T12:31:16Z"
+  },
+  {
+    "id": "dom_0060",
+    "type": "domain",
+    "value": "post-notice-08.example",
+    "first_seen": "2026-06-06T21:35:59Z",
+    "last_seen": "2026-07-03T06:54:52Z"
+  },
+  {
+    "id": "dom_0061",
+    "type": "domain",
+    "value": "cargo-clear-09.example",
+    "first_seen": "2026-06-07T14:24:00Z",
+    "last_seen": "2026-06-28T11:30:21Z"
+  },
+  {
+    "id": "dom_0062",
+    "type": "domain",
+    "value": "transit-parcel-10.example",
+    "first_seen": "2026-06-08T07:12:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0063",
+    "type": "domain",
+    "value": "courier-release-01.example",
+    "first_seen": "2026-06-09T00:00:00Z",
+    "last_seen": "2026-06-30T01:18:22Z"
+  },
+  {
+    "id": "dom_0064",
+    "type": "domain",
+    "value": "drop-confirm-02.example",
+    "first_seen": "2026-06-09T16:47:59Z",
+    "last_seen": "2026-07-02T13:34:57Z"
+  },
+  {
+    "id": "dom_0065",
+    "type": "domain",
+    "value": "mail-dispatch-03.example",
+    "first_seen": "2026-06-10T09:35:59Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0066",
+    "type": "domain",
+    "value": "parcel-track-14.example",
+    "first_seen": "2026-06-11T02:24:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0067",
+    "type": "domain",
+    "value": "dispatch-hub-15.example",
+    "first_seen": "2026-06-11T19:11:59Z",
+    "last_seen": "2026-07-01T22:13:47Z"
+  },
+  {
+    "id": "dom_0068",
+    "type": "domain",
+    "value": "express-drop-16.example",
+    "first_seen": "2026-06-12T12:00:00Z",
+    "last_seen": "2026-07-04T14:57:02Z"
+  },
+  {
+    "id": "dom_0069",
+    "type": "domain",
+    "value": "customs-fee-17.example",
+    "first_seen": "2026-06-13T04:48:00Z",
+    "last_seen": "2026-07-04T05:08:15Z"
+  },
+  {
+    "id": "dom_0070",
+    "type": "domain",
+    "value": "redelivery-desk-18.example",
+    "first_seen": "2026-06-27T00:00:00Z",
+    "last_seen": "2026-07-23T18:55:38Z"
+  },
+  {
+    "id": "dom_0071",
+    "type": "domain",
+    "value": "freight-alert-19.example",
+    "first_seen": "2026-06-27T19:12:00Z",
+    "last_seen": "2026-07-21T19:44:53Z"
+  },
+  {
+    "id": "dom_0072",
+    "type": "domain",
+    "value": "package-hold-20.example",
+    "first_seen": "2026-06-28T14:24:00Z",
+    "last_seen": "2026-07-22T04:07:42Z"
+  },
+  {
+    "id": "dom_0073",
+    "type": "domain",
+    "value": "post-notice-11.example",
+    "first_seen": "2026-06-29T09:36:00Z",
+    "last_seen": "2026-07-26T10:25:38Z"
+  },
+  {
+    "id": "dom_0074",
+    "type": "domain",
+    "value": "cargo-clear-12.example",
+    "first_seen": "2026-06-30T04:48:00Z",
+    "last_seen": "2026-07-26T11:00:01Z"
+  },
+  {
+    "id": "dom_0075",
+    "type": "domain",
+    "value": "transit-parcel-13.example",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-07-29T08:13:54Z"
+  },
+  {
+    "id": "dom_0076",
+    "type": "domain",
+    "value": "courier-release-14.example",
+    "first_seen": "2026-07-01T19:12:00Z",
+    "last_seen": "2026-07-28T20:49:59Z"
+  },
+  {
+    "id": "dom_0077",
+    "type": "domain",
+    "value": "drop-confirm-15.example",
+    "first_seen": "2026-07-02T14:24:00Z",
+    "last_seen": "2026-07-27T14:15:17Z"
+  },
+  {
+    "id": "dom_0078",
+    "type": "domain",
+    "value": "mail-dispatch-16.example",
+    "first_seen": "2026-07-03T09:36:00Z",
+    "last_seen": "2026-07-31T22:27:47Z"
+  },
+  {
+    "id": "dom_0079",
+    "type": "domain",
+    "value": "parcel-track-27.example",
+    "first_seen": "2026-07-04T04:48:00Z",
+    "last_seen": "2026-08-02T17:53:04Z"
+  },
+  {
+    "id": "dom_0080",
+    "type": "domain",
+    "value": "dispatch-hub-28.example",
+    "first_seen": "2026-07-05T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0081",
+    "type": "domain",
+    "value": "express-drop-29.example",
+    "first_seen": "2026-07-05T19:11:59Z",
+    "last_seen": "2026-08-03T17:31:23Z"
+  },
+  {
+    "id": "dom_0082",
+    "type": "domain",
+    "value": "customs-fee-30.example",
+    "first_seen": "2026-07-06T14:24:00Z",
+    "last_seen": "2026-08-01T07:33:07Z"
+  },
+  {
+    "id": "dom_0083",
+    "type": "domain",
+    "value": "redelivery-desk-21.example",
+    "first_seen": "2026-07-07T09:36:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0084",
+    "type": "domain",
+    "value": "freight-alert-22.example",
+    "first_seen": "2026-07-08T04:48:00Z",
+    "last_seen": "2026-07-31T11:31:42Z"
+  },
+  {
+    "id": "dom_0085",
+    "type": "domain",
+    "value": "package-hold-23.example",
+    "first_seen": "2026-07-09T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0086",
+    "type": "domain",
+    "value": "post-notice-24.example",
+    "first_seen": "2026-07-09T19:11:59Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0087",
+    "type": "domain",
+    "value": "cargo-clear-25.example",
+    "first_seen": "2026-07-27T00:00:00Z",
+    "last_seen": "2026-08-27T11:48:25Z"
+  },
+  {
+    "id": "dom_0088",
+    "type": "domain",
+    "value": "transit-parcel-26.example",
+    "first_seen": "2026-07-27T14:24:00Z",
+    "last_seen": "2026-08-26T09:04:07Z"
+  },
+  {
+    "id": "dom_0089",
+    "type": "domain",
+    "value": "courier-release-27.example",
+    "first_seen": "2026-07-28T04:48:00Z",
+    "last_seen": "2026-08-28T11:50:30Z"
+  },
+  {
+    "id": "dom_0090",
+    "type": "domain",
+    "value": "drop-confirm-28.example",
+    "first_seen": "2026-07-28T19:12:00Z",
+    "last_seen": "2026-08-27T13:15:33Z"
+  },
+  {
+    "id": "dom_0091",
+    "type": "domain",
+    "value": "mail-dispatch-29.example",
+    "first_seen": "2026-07-29T09:36:00Z",
+    "last_seen": "2026-08-29T03:32:18Z"
+  },
+  {
+    "id": "dom_0092",
+    "type": "domain",
+    "value": "parcel-track-40.example",
+    "first_seen": "2026-07-30T00:00:00Z",
+    "last_seen": "2026-08-27T03:03:26Z"
+  },
+  {
+    "id": "dom_0093",
+    "type": "domain",
+    "value": "dispatch-hub-31.example",
+    "first_seen": "2026-07-30T14:24:00Z",
+    "last_seen": "2026-08-26T12:27:36Z"
+  },
+  {
+    "id": "dom_0094",
+    "type": "domain",
+    "value": "express-drop-32.example",
+    "first_seen": "2026-07-31T04:48:00Z",
+    "last_seen": "2026-08-26T10:36:00Z"
+  },
+  {
+    "id": "dom_0095",
+    "type": "domain",
+    "value": "customs-fee-33.example",
+    "first_seen": "2026-07-31T19:12:00Z",
+    "last_seen": "2026-08-28T04:26:33Z"
+  },
+  {
+    "id": "dom_0096",
+    "type": "domain",
+    "value": "redelivery-desk-34.example",
+    "first_seen": "2026-08-01T09:36:00Z",
+    "last_seen": "2026-08-28T01:10:14Z"
+  },
+  {
+    "id": "dom_0097",
+    "type": "domain",
+    "value": "freight-alert-35.example",
+    "first_seen": "2026-08-02T00:00:00Z",
+    "last_seen": "2026-08-28T11:49:15Z"
+  },
+  {
+    "id": "dom_0098",
+    "type": "domain",
+    "value": "package-hold-36.example",
+    "first_seen": "2026-08-02T14:24:00Z",
+    "last_seen": "2026-08-27T07:59:45Z"
+  },
+  {
+    "id": "dom_0099",
+    "type": "domain",
+    "value": "post-notice-37.example",
+    "first_seen": "2026-08-03T04:48:00Z",
+    "last_seen": "2026-08-28T02:10:51Z"
+  },
+  {
+    "id": "dom_0100",
+    "type": "domain",
+    "value": "cargo-clear-38.example",
+    "first_seen": "2026-08-03T19:12:00Z",
+    "last_seen": "2026-08-27T00:46:17Z"
+  },
+  {
+    "id": "dom_0101",
+    "type": "domain",
+    "value": "transit-parcel-39.example",
+    "first_seen": "2026-08-04T09:36:00Z",
+    "last_seen": "2026-08-27T18:27:58Z"
+  },
+  {
+    "id": "dom_0102",
+    "type": "domain",
+    "value": "courier-release-40.example",
+    "first_seen": "2026-08-05T00:00:00Z",
+    "last_seen": "2026-08-27T12:08:12Z"
+  },
+  {
+    "id": "dom_0103",
+    "type": "domain",
+    "value": "drop-confirm-31.example",
+    "first_seen": "2026-08-05T14:23:59Z",
+    "last_seen": "2026-08-28T18:37:12Z"
+  },
+  {
+    "id": "dom_0104",
+    "type": "domain",
+    "value": "mail-dispatch-32.example",
+    "first_seen": "2026-08-06T04:48:00Z",
+    "last_seen": "2026-08-26T09:36:38Z"
+  },
+  {
+    "id": "ip_0014",
+    "type": "ip",
+    "value": "203.0.113.170",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "cert_0008",
+    "type": "cert_fingerprint",
+    "value": "sha256:92545a102186d0f99f7c9e215edfe6a4aabc4b3a7e38e74319cd75aa65fef9f0",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "kit_0005",
+    "type": "kit_id",
+    "value": "KIT-301",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T12:00:00Z"
+  },
+  {
+    "id": "trk_0006",
+    "type": "tracking_id",
+    "value": "TRK-3301",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "upi_0007",
+    "type": "upi",
+    "value": "kycverify1@examplebank",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-29T00:00:00Z"
+  },
+  {
+    "id": "phn_0009",
+    "type": "phone",
+    "value": "+91-00000-21802",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-31T00:00:00Z"
+  },
+  {
+    "id": "eml_0007",
+    "type": "email",
+    "value": "ops-gamma1@mail.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-26T00:00:00Z"
+  },
+  {
+    "id": "ip_0015",
+    "type": "ip",
+    "value": "192.0.2.110",
+    "first_seen": "2026-06-13T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "ip_0016",
+    "type": "ip",
+    "value": "203.0.113.139",
+    "first_seen": "2026-06-25T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "cert_0009",
+    "type": "cert_fingerprint",
+    "value": "sha256:e76b119ff903d48bcb1c16b92ce8343cbab46c1114afe44aa5c9af9f0ba3d90f",
+    "first_seen": "2026-06-19T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "trk_0007",
+    "type": "tracking_id",
+    "value": "TRK-3302",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "upi_0008",
+    "type": "upi",
+    "value": "acctcheck@examplebank",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-27T00:00:00Z"
+  },
+  {
+    "id": "phn_0010",
+    "type": "phone",
+    "value": "+91-00000-44803",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-15T00:00:00Z"
+  },
+  {
+    "id": "phn_0011",
+    "type": "phone",
+    "value": "+91-00000-95929",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "eml_0008",
+    "type": "email",
+    "value": "portal-gamma2@mail.example",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-25T00:00:00Z"
+  },
+  {
+    "id": "ip_0017",
+    "type": "ip",
+    "value": "192.0.2.210",
+    "first_seen": "2026-07-06T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0018",
+    "type": "ip",
+    "value": "203.0.113.208",
+    "first_seen": "2026-07-21T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0010",
+    "type": "cert_fingerprint",
+    "value": "sha256:71f5c471360ead4d6df146afca5eab8f67897996fafb893ccb49192be8f66884",
+    "first_seen": "2026-07-11T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "upi_0009",
+    "type": "upi",
+    "value": "reverify04@examplebank",
+    "first_seen": "2026-07-13T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "phn_0012",
+    "type": "phone",
+    "value": "+91-00000-24316",
+    "first_seen": "2026-07-19T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0009",
+    "type": "email",
+    "value": "reg-gamma3@mail.example",
+    "first_seen": "2026-07-16T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "dom_0105",
+    "type": "domain",
+    "value": "kyc-verify-01.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-06-26T22:12:35Z"
+  },
+  {
+    "id": "dom_0106",
+    "type": "domain",
+    "value": "acct-recheck-02.example",
+    "first_seen": "2026-06-02T16:48:00Z",
+    "last_seen": "2026-06-27T09:28:17Z"
+  },
+  {
+    "id": "dom_0107",
+    "type": "domain",
+    "value": "id-update-03.example",
+    "first_seen": "2026-06-03T09:36:00Z",
+    "last_seen": "2026-06-25T08:09:06Z"
+  },
+  {
+    "id": "dom_0108",
+    "type": "domain",
+    "value": "wallet-sync-04.example",
+    "first_seen": "2026-06-04T02:23:59Z",
+    "last_seen": "2026-06-29T11:00:29Z"
+  },
+  {
+    "id": "dom_0109",
+    "type": "domain",
+    "value": "profile-renew-05.example",
+    "first_seen": "2026-06-04T19:12:00Z",
+    "last_seen": "2026-06-29T01:09:35Z"
+  },
+  {
+    "id": "dom_0110",
+    "type": "domain",
+    "value": "compliance-desk-06.example",
+    "first_seen": "2026-06-05T12:00:00Z",
+    "last_seen": "2026-06-30T14:29:07Z"
+  },
+  {
+    "id": "dom_0111",
+    "type": "domain",
+    "value": "ledger-check-07.example",
+    "first_seen": "2026-06-06T04:47:59Z",
+    "last_seen": "2026-06-26T14:52:41Z"
+  },
+  {
+    "id": "dom_0112",
+    "type": "domain",
+    "value": "vault-confirm-08.example",
+    "first_seen": "2026-06-06T21:35:59Z",
+    "last_seen": "2026-06-30T04:57:13Z"
+  },
+  {
+    "id": "dom_0113",
+    "type": "domain",
+    "value": "member-kyc-09.example",
+    "first_seen": "2026-06-07T14:24:00Z",
+    "last_seen": "2026-07-03T08:07:57Z"
+  },
+  {
+    "id": "dom_0114",
+    "type": "domain",
+    "value": "status-reverify-10.example",
+    "first_seen": "2026-06-08T07:12:00Z",
+    "last_seen": "2026-06-29T02:30:16Z"
+  },
+  {
+    "id": "dom_0115",
+    "type": "domain",
+    "value": "access-renew-01.example",
+    "first_seen": "2026-06-09T00:00:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0116",
+    "type": "domain",
+    "value": "record-confirm-02.example",
+    "first_seen": "2026-06-09T16:47:59Z",
+    "last_seen": "2026-06-29T17:47:41Z"
+  },
+  {
+    "id": "dom_0117",
+    "type": "domain",
+    "value": "client-kyc-03.example",
+    "first_seen": "2026-06-10T09:35:59Z",
+    "last_seen": "2026-07-04T19:16:03Z"
+  },
+  {
+    "id": "dom_0118",
+    "type": "domain",
+    "value": "kyc-verify-14.example",
+    "first_seen": "2026-06-11T02:24:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0119",
+    "type": "domain",
+    "value": "acct-recheck-15.example",
+    "first_seen": "2026-06-11T19:11:59Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0120",
+    "type": "domain",
+    "value": "id-update-16.example",
+    "first_seen": "2026-06-12T12:00:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0121",
+    "type": "domain",
+    "value": "wallet-sync-17.example",
+    "first_seen": "2026-06-13T04:48:00Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0122",
+    "type": "domain",
+    "value": "profile-renew-18.example",
+    "first_seen": "2026-06-27T00:00:00Z",
+    "last_seen": "2026-07-24T07:07:43Z"
+  },
+  {
+    "id": "dom_0123",
+    "type": "domain",
+    "value": "compliance-desk-19.example",
+    "first_seen": "2026-06-27T19:12:00Z",
+    "last_seen": "2026-07-22T14:16:56Z"
+  },
+  {
+    "id": "dom_0124",
+    "type": "domain",
+    "value": "ledger-check-20.example",
+    "first_seen": "2026-06-28T14:24:00Z",
+    "last_seen": "2026-07-30T06:36:19Z"
+  },
+  {
+    "id": "dom_0125",
+    "type": "domain",
+    "value": "vault-confirm-11.example",
+    "first_seen": "2026-06-29T09:36:00Z",
+    "last_seen": "2026-07-25T06:58:20Z"
+  },
+  {
+    "id": "dom_0126",
+    "type": "domain",
+    "value": "member-kyc-12.example",
+    "first_seen": "2026-06-30T04:48:00Z",
+    "last_seen": "2026-07-29T00:18:50Z"
+  },
+  {
+    "id": "dom_0127",
+    "type": "domain",
+    "value": "status-reverify-13.example",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-08-01T04:06:51Z"
+  },
+  {
+    "id": "dom_0128",
+    "type": "domain",
+    "value": "access-renew-14.example",
+    "first_seen": "2026-07-01T19:12:00Z",
+    "last_seen": "2026-07-25T14:31:24Z"
+  },
+  {
+    "id": "dom_0129",
+    "type": "domain",
+    "value": "record-confirm-15.example",
+    "first_seen": "2026-07-02T14:24:00Z",
+    "last_seen": "2026-07-30T18:24:46Z"
+  },
+  {
+    "id": "dom_0130",
+    "type": "domain",
+    "value": "client-kyc-16.example",
+    "first_seen": "2026-07-03T09:36:00Z",
+    "last_seen": "2026-07-31T05:11:34Z"
+  },
+  {
+    "id": "dom_0131",
+    "type": "domain",
+    "value": "kyc-verify-27.example",
+    "first_seen": "2026-07-04T04:48:00Z",
+    "last_seen": "2026-08-02T16:59:36Z"
+  },
+  {
+    "id": "dom_0132",
+    "type": "domain",
+    "value": "acct-recheck-28.example",
+    "first_seen": "2026-07-05T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0133",
+    "type": "domain",
+    "value": "id-update-29.example",
+    "first_seen": "2026-07-05T19:11:59Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0134",
+    "type": "domain",
+    "value": "wallet-sync-30.example",
+    "first_seen": "2026-07-06T14:24:00Z",
+    "last_seen": "2026-07-31T04:12:50Z"
+  },
+  {
+    "id": "dom_0135",
+    "type": "domain",
+    "value": "profile-renew-21.example",
+    "first_seen": "2026-07-07T09:36:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0136",
+    "type": "domain",
+    "value": "compliance-desk-22.example",
+    "first_seen": "2026-07-08T04:48:00Z",
+    "last_seen": "2026-08-01T18:46:13Z"
+  },
+  {
+    "id": "dom_0137",
+    "type": "domain",
+    "value": "ledger-check-23.example",
+    "first_seen": "2026-07-09T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0138",
+    "type": "domain",
+    "value": "vault-confirm-24.example",
+    "first_seen": "2026-07-09T19:11:59Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0139",
+    "type": "domain",
+    "value": "member-kyc-25.example",
+    "first_seen": "2026-07-27T00:00:00Z",
+    "last_seen": "2026-08-27T09:20:51Z"
+  },
+  {
+    "id": "dom_0140",
+    "type": "domain",
+    "value": "status-reverify-26.example",
+    "first_seen": "2026-07-27T14:24:00Z",
+    "last_seen": "2026-08-27T17:36:44Z"
+  },
+  {
+    "id": "dom_0141",
+    "type": "domain",
+    "value": "access-renew-27.example",
+    "first_seen": "2026-07-28T04:48:00Z",
+    "last_seen": "2026-08-29T06:40:30Z"
+  },
+  {
+    "id": "dom_0142",
+    "type": "domain",
+    "value": "record-confirm-28.example",
+    "first_seen": "2026-07-28T19:12:00Z",
+    "last_seen": "2026-08-29T08:49:08Z"
+  },
+  {
+    "id": "dom_0143",
+    "type": "domain",
+    "value": "client-kyc-29.example",
+    "first_seen": "2026-07-29T09:36:00Z",
+    "last_seen": "2026-08-29T05:47:14Z"
+  },
+  {
+    "id": "dom_0144",
+    "type": "domain",
+    "value": "kyc-verify-40.example",
+    "first_seen": "2026-07-30T00:00:00Z",
+    "last_seen": "2026-08-29T01:38:47Z"
+  },
+  {
+    "id": "dom_0145",
+    "type": "domain",
+    "value": "acct-recheck-31.example",
+    "first_seen": "2026-07-30T14:24:00Z",
+    "last_seen": "2026-08-26T00:46:42Z"
+  },
+  {
+    "id": "dom_0146",
+    "type": "domain",
+    "value": "id-update-32.example",
+    "first_seen": "2026-07-31T04:48:00Z",
+    "last_seen": "2026-08-27T23:42:31Z"
+  },
+  {
+    "id": "dom_0147",
+    "type": "domain",
+    "value": "wallet-sync-33.example",
+    "first_seen": "2026-07-31T19:12:00Z",
+    "last_seen": "2026-08-26T09:00:47Z"
+  },
+  {
+    "id": "dom_0148",
+    "type": "domain",
+    "value": "profile-renew-34.example",
+    "first_seen": "2026-08-01T09:36:00Z",
+    "last_seen": "2026-08-29T10:34:17Z"
+  },
+  {
+    "id": "dom_0149",
+    "type": "domain",
+    "value": "compliance-desk-35.example",
+    "first_seen": "2026-08-02T00:00:00Z",
+    "last_seen": "2026-08-26T23:54:11Z"
+  },
+  {
+    "id": "dom_0150",
+    "type": "domain",
+    "value": "ledger-check-36.example",
+    "first_seen": "2026-08-02T14:24:00Z",
+    "last_seen": "2026-08-29T11:05:03Z"
+  },
+  {
+    "id": "dom_0151",
+    "type": "domain",
+    "value": "vault-confirm-37.example",
+    "first_seen": "2026-08-03T04:48:00Z",
+    "last_seen": "2026-08-27T21:38:14Z"
+  },
+  {
+    "id": "dom_0152",
+    "type": "domain",
+    "value": "member-kyc-38.example",
+    "first_seen": "2026-08-03T19:12:00Z",
+    "last_seen": "2026-08-27T17:29:19Z"
+  },
+  {
+    "id": "dom_0153",
+    "type": "domain",
+    "value": "status-reverify-39.example",
+    "first_seen": "2026-08-04T09:36:00Z",
+    "last_seen": "2026-08-29T06:50:20Z"
+  },
+  {
+    "id": "dom_0154",
+    "type": "domain",
+    "value": "access-renew-40.example",
+    "first_seen": "2026-08-05T00:00:00Z",
+    "last_seen": "2026-08-28T23:29:20Z"
+  },
+  {
+    "id": "dom_0155",
+    "type": "domain",
+    "value": "record-confirm-31.example",
+    "first_seen": "2026-08-05T14:23:59Z",
+    "last_seen": "2026-08-27T15:18:49Z"
+  },
+  {
+    "id": "dom_0156",
+    "type": "domain",
+    "value": "client-kyc-32.example",
+    "first_seen": "2026-08-06T04:48:00Z",
+    "last_seen": "2026-08-26T16:11:46Z"
+  },
+  {
+    "id": "ip_0019",
+    "type": "ip",
+    "value": "192.0.2.99",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "cert_0011",
+    "type": "cert_fingerprint",
+    "value": "sha256:9ae6fbf3eea29130a35755ade7c55dc06edc0668235ba6e38facc3bbe5924a37",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "kit_0006",
+    "type": "kit_id",
+    "value": "KIT-401",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T12:00:00Z"
+  },
+  {
+    "id": "trk_0008",
+    "type": "tracking_id",
+    "value": "TRK-4401",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "upi_0010",
+    "type": "upi",
+    "value": "taskdeposit1@examplebank",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-29T00:00:00Z"
+  },
+  {
+    "id": "phn_0013",
+    "type": "phone",
+    "value": "+91-00000-50026",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-31T00:00:00Z"
+  },
+  {
+    "id": "eml_0010",
+    "type": "email",
+    "value": "ops-delta1@mail.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-07-26T00:00:00Z"
+  },
+  {
+    "id": "ip_0020",
+    "type": "ip",
+    "value": "203.0.113.39",
+    "first_seen": "2026-06-13T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "ip_0021",
+    "type": "ip",
+    "value": "192.0.2.56",
+    "first_seen": "2026-06-25T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "cert_0012",
+    "type": "cert_fingerprint",
+    "value": "sha256:b4cd4cd5f55f945ae1b0f46cfdfdef5207918795ef338b1e6d3791e8b2e376bd",
+    "first_seen": "2026-06-19T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "kit_0007",
+    "type": "kit_id",
+    "value": "KIT-402",
+    "first_seen": "2026-06-21T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "trk_0009",
+    "type": "tracking_id",
+    "value": "TRK-4402",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "upi_0011",
+    "type": "upi",
+    "value": "gigregfee@examplebank",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-27T00:00:00Z"
+  },
+  {
+    "id": "phn_0014",
+    "type": "phone",
+    "value": "+91-00000-31755",
+    "first_seen": "2026-06-16T00:00:00Z",
+    "last_seen": "2026-08-15T00:00:00Z"
+  },
+  {
+    "id": "phn_0015",
+    "type": "phone",
+    "value": "+91-00000-90760",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-08-29T00:00:00Z"
+  },
+  {
+    "id": "eml_0011",
+    "type": "email",
+    "value": "hr-delta2@mail.example",
+    "first_seen": "2026-06-23T00:00:00Z",
+    "last_seen": "2026-08-25T00:00:00Z"
+  },
+  {
+    "id": "ip_0022",
+    "type": "ip",
+    "value": "203.0.113.45",
+    "first_seen": "2026-07-06T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0023",
+    "type": "ip",
+    "value": "192.0.2.62",
+    "first_seen": "2026-07-21T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0013",
+    "type": "cert_fingerprint",
+    "value": "sha256:61b85a99834d184474a7cf48dce22c8befa02eb2c6d6f8a9a4fa113e035ee0d6",
+    "first_seen": "2026-07-11T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "upi_0012",
+    "type": "upi",
+    "value": "bonusunlock@examplebank",
+    "first_seen": "2026-07-13T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "phn_0016",
+    "type": "phone",
+    "value": "+91-00000-27290",
+    "first_seen": "2026-07-19T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0012",
+    "type": "email",
+    "value": "payout-delta3@mail.example",
+    "first_seen": "2026-07-16T00:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "dom_0157",
+    "type": "domain",
+    "value": "daily-tasks-01.example",
+    "first_seen": "2026-06-02T00:00:00Z",
+    "last_seen": "2026-06-29T01:22:20Z"
+  },
+  {
+    "id": "dom_0158",
+    "type": "domain",
+    "value": "remote-gig-02.example",
+    "first_seen": "2026-06-02T16:48:00Z",
+    "last_seen": "2026-06-25T02:45:29Z"
+  },
+  {
+    "id": "dom_0159",
+    "type": "domain",
+    "value": "micro-earn-03.example",
+    "first_seen": "2026-06-03T09:36:00Z",
+    "last_seen": "2026-06-30T09:29:21Z"
+  },
+  {
+    "id": "dom_0160",
+    "type": "domain",
+    "value": "work-bonus-04.example",
+    "first_seen": "2026-06-04T02:23:59Z",
+    "last_seen": "2026-07-01T02:42:22Z"
+  },
+  {
+    "id": "dom_0161",
+    "type": "domain",
+    "value": "task-payout-05.example",
+    "first_seen": "2026-06-04T19:12:00Z",
+    "last_seen": "2026-06-25T13:07:16Z"
+  },
+  {
+    "id": "dom_0162",
+    "type": "domain",
+    "value": "shift-portal-06.example",
+    "first_seen": "2026-06-05T12:00:00Z",
+    "last_seen": "2026-06-28T09:12:12Z"
+  },
+  {
+    "id": "dom_0163",
+    "type": "domain",
+    "value": "job-register-07.example",
+    "first_seen": "2026-06-06T04:47:59Z",
+    "last_seen": "2026-06-26T20:37:29Z"
+  },
+  {
+    "id": "dom_0164",
+    "type": "domain",
+    "value": "eval-work-08.example",
+    "first_seen": "2026-06-06T21:35:59Z",
+    "last_seen": "2026-07-02T05:11:08Z"
+  },
+  {
+    "id": "dom_0165",
+    "type": "domain",
+    "value": "flex-tasks-09.example",
+    "first_seen": "2026-06-07T14:24:00Z",
+    "last_seen": "2026-07-02T18:59:27Z"
+  },
+  {
+    "id": "dom_0166",
+    "type": "domain",
+    "value": "payout-desk-10.example",
+    "first_seen": "2026-06-08T07:12:00Z",
+    "last_seen": "2026-06-28T17:08:35Z"
+  },
+  {
+    "id": "dom_0167",
+    "type": "domain",
+    "value": "quota-bonus-01.example",
+    "first_seen": "2026-06-09T00:00:00Z",
+    "last_seen": "2026-07-04T00:06:57Z"
+  },
+  {
+    "id": "dom_0168",
+    "type": "domain",
+    "value": "online-shifts-02.example",
+    "first_seen": "2026-06-09T16:47:59Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0169",
+    "type": "domain",
+    "value": "task-assign-03.example",
+    "first_seen": "2026-06-10T09:35:59Z",
+    "last_seen": "2026-07-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0170",
+    "type": "domain",
+    "value": "daily-tasks-14.example",
+    "first_seen": "2026-06-11T02:24:00Z",
+    "last_seen": "2026-07-04T12:48:44Z"
+  },
+  {
+    "id": "dom_0171",
+    "type": "domain",
+    "value": "remote-gig-15.example",
+    "first_seen": "2026-06-11T19:11:59Z",
+    "last_seen": "2026-07-02T12:42:36Z"
+  },
+  {
+    "id": "dom_0172",
+    "type": "domain",
+    "value": "micro-earn-16.example",
+    "first_seen": "2026-06-12T12:00:00Z",
+    "last_seen": "2026-07-03T06:16:30Z"
+  },
+  {
+    "id": "dom_0173",
+    "type": "domain",
+    "value": "work-bonus-17.example",
+    "first_seen": "2026-06-13T04:48:00Z",
+    "last_seen": "2026-07-04T21:46:36Z"
+  },
+  {
+    "id": "dom_0174",
+    "type": "domain",
+    "value": "task-payout-18.example",
+    "first_seen": "2026-06-27T00:00:00Z",
+    "last_seen": "2026-07-20T16:50:05Z"
+  },
+  {
+    "id": "dom_0175",
+    "type": "domain",
+    "value": "shift-portal-19.example",
+    "first_seen": "2026-06-27T19:12:00Z",
+    "last_seen": "2026-07-26T03:26:05Z"
+  },
+  {
+    "id": "dom_0176",
+    "type": "domain",
+    "value": "job-register-20.example",
+    "first_seen": "2026-06-28T14:24:00Z",
+    "last_seen": "2026-07-26T06:35:59Z"
+  },
+  {
+    "id": "dom_0177",
+    "type": "domain",
+    "value": "eval-work-11.example",
+    "first_seen": "2026-06-29T09:36:00Z",
+    "last_seen": "2026-07-26T09:44:04Z"
+  },
+  {
+    "id": "dom_0178",
+    "type": "domain",
+    "value": "flex-tasks-12.example",
+    "first_seen": "2026-06-30T04:48:00Z",
+    "last_seen": "2026-07-23T06:32:29Z"
+  },
+  {
+    "id": "dom_0179",
+    "type": "domain",
+    "value": "payout-desk-13.example",
+    "first_seen": "2026-07-01T00:00:00Z",
+    "last_seen": "2026-07-27T02:12:43Z"
+  },
+  {
+    "id": "dom_0180",
+    "type": "domain",
+    "value": "quota-bonus-14.example",
+    "first_seen": "2026-07-01T19:12:00Z",
+    "last_seen": "2026-07-25T21:14:53Z"
+  },
+  {
+    "id": "dom_0181",
+    "type": "domain",
+    "value": "online-shifts-15.example",
+    "first_seen": "2026-07-02T14:24:00Z",
+    "last_seen": "2026-08-02T08:14:00Z"
+  },
+  {
+    "id": "dom_0182",
+    "type": "domain",
+    "value": "task-assign-16.example",
+    "first_seen": "2026-07-03T09:36:00Z",
+    "last_seen": "2026-08-01T15:30:38Z"
+  },
+  {
+    "id": "dom_0183",
+    "type": "domain",
+    "value": "daily-tasks-27.example",
+    "first_seen": "2026-07-04T04:48:00Z",
+    "last_seen": "2026-07-31T11:58:59Z"
+  },
+  {
+    "id": "dom_0184",
+    "type": "domain",
+    "value": "remote-gig-28.example",
+    "first_seen": "2026-07-05T00:00:00Z",
+    "last_seen": "2026-07-30T01:27:09Z"
+  },
+  {
+    "id": "dom_0185",
+    "type": "domain",
+    "value": "micro-earn-29.example",
+    "first_seen": "2026-07-05T19:11:59Z",
+    "last_seen": "2026-07-29T14:29:43Z"
+  },
+  {
+    "id": "dom_0186",
+    "type": "domain",
+    "value": "work-bonus-30.example",
+    "first_seen": "2026-07-06T14:24:00Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0187",
+    "type": "domain",
+    "value": "task-payout-21.example",
+    "first_seen": "2026-07-07T09:36:00Z",
+    "last_seen": "2026-07-31T07:53:29Z"
+  },
+  {
+    "id": "dom_0188",
+    "type": "domain",
+    "value": "shift-portal-22.example",
+    "first_seen": "2026-07-08T04:48:00Z",
+    "last_seen": "2026-08-03T12:11:35Z"
+  },
+  {
+    "id": "dom_0189",
+    "type": "domain",
+    "value": "job-register-23.example",
+    "first_seen": "2026-07-09T00:00:00Z",
+    "last_seen": "2026-08-03T16:38:20Z"
+  },
+  {
+    "id": "dom_0190",
+    "type": "domain",
+    "value": "eval-work-24.example",
+    "first_seen": "2026-07-09T19:11:59Z",
+    "last_seen": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "dom_0191",
+    "type": "domain",
+    "value": "flex-tasks-25.example",
+    "first_seen": "2026-07-27T00:00:00Z",
+    "last_seen": "2026-08-28T20:19:22Z"
+  },
+  {
+    "id": "dom_0192",
+    "type": "domain",
+    "value": "payout-desk-26.example",
+    "first_seen": "2026-07-27T14:24:00Z",
+    "last_seen": "2026-08-29T01:27:27Z"
+  },
+  {
+    "id": "dom_0193",
+    "type": "domain",
+    "value": "quota-bonus-27.example",
+    "first_seen": "2026-07-28T04:48:00Z",
+    "last_seen": "2026-08-28T05:53:32Z"
+  },
+  {
+    "id": "dom_0194",
+    "type": "domain",
+    "value": "online-shifts-28.example",
+    "first_seen": "2026-07-28T19:12:00Z",
+    "last_seen": "2026-08-28T08:52:46Z"
+  },
+  {
+    "id": "dom_0195",
+    "type": "domain",
+    "value": "task-assign-29.example",
+    "first_seen": "2026-07-29T09:36:00Z",
+    "last_seen": "2026-08-26T05:44:47Z"
+  },
+  {
+    "id": "dom_0196",
+    "type": "domain",
+    "value": "daily-tasks-40.example",
+    "first_seen": "2026-07-30T00:00:00Z",
+    "last_seen": "2026-08-27T23:18:59Z"
+  },
+  {
+    "id": "dom_0197",
+    "type": "domain",
+    "value": "remote-gig-31.example",
+    "first_seen": "2026-07-30T14:24:00Z",
+    "last_seen": "2026-08-28T03:16:00Z"
+  },
+  {
+    "id": "dom_0198",
+    "type": "domain",
+    "value": "micro-earn-32.example",
+    "first_seen": "2026-07-31T04:48:00Z",
+    "last_seen": "2026-08-26T13:47:08Z"
+  },
+  {
+    "id": "dom_0199",
+    "type": "domain",
+    "value": "work-bonus-33.example",
+    "first_seen": "2026-07-31T19:12:00Z",
+    "last_seen": "2026-08-27T05:29:59Z"
+  },
+  {
+    "id": "dom_0200",
+    "type": "domain",
+    "value": "task-payout-34.example",
+    "first_seen": "2026-08-01T09:36:00Z",
+    "last_seen": "2026-08-26T17:53:47Z"
+  },
+  {
+    "id": "dom_0201",
+    "type": "domain",
+    "value": "shift-portal-35.example",
+    "first_seen": "2026-08-02T00:00:00Z",
+    "last_seen": "2026-08-28T14:51:16Z"
+  },
+  {
+    "id": "dom_0202",
+    "type": "domain",
+    "value": "job-register-36.example",
+    "first_seen": "2026-08-02T14:24:00Z",
+    "last_seen": "2026-08-29T05:16:15Z"
+  },
+  {
+    "id": "dom_0203",
+    "type": "domain",
+    "value": "eval-work-37.example",
+    "first_seen": "2026-08-03T04:48:00Z",
+    "last_seen": "2026-08-28T03:45:01Z"
+  },
+  {
+    "id": "dom_0204",
+    "type": "domain",
+    "value": "flex-tasks-38.example",
+    "first_seen": "2026-08-03T19:12:00Z",
+    "last_seen": "2026-08-27T13:09:36Z"
+  },
+  {
+    "id": "dom_0205",
+    "type": "domain",
+    "value": "payout-desk-39.example",
+    "first_seen": "2026-08-04T09:36:00Z",
+    "last_seen": "2026-08-26T18:14:54Z"
+  },
+  {
+    "id": "dom_0206",
+    "type": "domain",
+    "value": "quota-bonus-40.example",
+    "first_seen": "2026-08-05T00:00:00Z",
+    "last_seen": "2026-08-29T03:18:49Z"
+  },
+  {
+    "id": "dom_0207",
+    "type": "domain",
+    "value": "online-shifts-31.example",
+    "first_seen": "2026-08-05T14:23:59Z",
+    "last_seen": "2026-08-26T11:45:39Z"
+  },
+  {
+    "id": "dom_0208",
+    "type": "domain",
+    "value": "task-assign-32.example",
+    "first_seen": "2026-08-06T04:48:00Z",
+    "last_seen": "2026-08-26T10:20:42Z"
+  },
+  {
+    "id": "ip_0024",
+    "type": "ip",
+    "value": "192.0.2.177",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0025",
+    "type": "ip",
+    "value": "198.51.100.134",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0026",
+    "type": "ip",
+    "value": "203.0.113.156",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0027",
+    "type": "ip",
+    "value": "192.0.2.165",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0028",
+    "type": "ip",
+    "value": "198.51.100.131",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "ip_0029",
+    "type": "ip",
+    "value": "203.0.113.19",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0013",
+    "type": "email",
+    "value": "webmaster-01@mail.example",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0014",
+    "type": "email",
+    "value": "admin-studio@mail.example",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0015",
+    "type": "email",
+    "value": "ops-agency@mail.example",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0016",
+    "type": "email",
+    "value": "hostmaster-04@mail.example",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0017",
+    "type": "email",
+    "value": "domains-civic@mail.example",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "eml_0018",
+    "type": "email",
+    "value": "support-local@mail.example",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0014",
+    "type": "cert_fingerprint",
+    "value": "sha256:58c4c1ca71f8b0a998f3749ea8d26e6dfb1529c40566171e1b68bec307bfe5fb",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0015",
+    "type": "cert_fingerprint",
+    "value": "sha256:b58290c1567768d00f4507898dcbe86e9c30b993f2a8a8896471ca40f98dcc16",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0016",
+    "type": "cert_fingerprint",
+    "value": "sha256:a7fb95593f485a27b79dab89e3f12f63c9d1446ade4a52fa5a10e8655f24ddcd",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "cert_0017",
+    "type": "cert_fingerprint",
+    "value": "sha256:fc016b0a60077b943c952199ead4afb65c07746053b1c8113013dec38f4609d3",
+    "first_seen": "2026-06-01T12:00:00Z",
+    "last_seen": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": "dom_0209",
+    "type": "domain",
+    "value": "green-bakery-100.example",
+    "first_seen": "2026-06-17T17:32:23Z",
+    "last_seen": "2026-08-11T14:44:47Z"
+  },
+  {
+    "id": "dom_0210",
+    "type": "domain",
+    "value": "cedar-books-101.example",
+    "first_seen": "2026-06-16T15:12:23Z",
+    "last_seen": "2026-08-11T22:13:53Z"
+  },
+  {
+    "id": "dom_0211",
+    "type": "domain",
+    "value": "north-clinic-102.example",
+    "first_seen": "2026-06-21T20:55:16Z",
+    "last_seen": "2026-08-28T20:11:39Z"
+  },
+  {
+    "id": "dom_0212",
+    "type": "domain",
+    "value": "lakeview-crafts-103.example",
+    "first_seen": "2026-06-23T19:17:22Z",
+    "last_seen": "2026-08-21T20:39:50Z"
+  },
+  {
+    "id": "dom_0213",
+    "type": "domain",
+    "value": "civic-museum-104.example",
+    "first_seen": "2026-06-21T23:06:59Z",
+    "last_seen": "2026-08-21T09:23:05Z"
+  },
+  {
+    "id": "dom_0214",
+    "type": "domain",
+    "value": "pine-hardware-105.example",
+    "first_seen": "2026-06-23T16:00:36Z",
+    "last_seen": "2026-08-20T18:52:12Z"
+  },
+  {
+    "id": "dom_0215",
+    "type": "domain",
+    "value": "valley-optics-106.example",
+    "first_seen": "2026-06-05T18:43:28Z",
+    "last_seen": "2026-08-05T23:11:36Z"
+  },
+  {
+    "id": "dom_0216",
+    "type": "domain",
+    "value": "harbor-tea-107.example",
+    "first_seen": "2026-06-03T19:51:32Z",
+    "last_seen": "2026-08-23T13:49:26Z"
+  },
+  {
+    "id": "dom_0217",
+    "type": "domain",
+    "value": "meadow-florist-108.example",
+    "first_seen": "2026-06-23T09:58:56Z",
+    "last_seen": "2026-08-28T09:35:32Z"
+  },
+  {
+    "id": "dom_0218",
+    "type": "domain",
+    "value": "stone-pottery-109.example",
+    "first_seen": "2026-06-04T06:55:59Z",
+    "last_seen": "2026-08-14T19:20:49Z"
+  },
+  {
+    "id": "dom_0219",
+    "type": "domain",
+    "value": "river-cycles-110.example",
+    "first_seen": "2026-06-11T19:58:58Z",
+    "last_seen": "2026-08-26T17:02:27Z"
+  },
+  {
+    "id": "dom_0220",
+    "type": "domain",
+    "value": "hilltop-dairy-111.example",
+    "first_seen": "2026-06-11T16:37:27Z",
+    "last_seen": "2026-08-19T11:21:40Z"
+  },
+  {
+    "id": "dom_0221",
+    "type": "domain",
+    "value": "amber-tailors-112.example",
+    "first_seen": "2026-06-10T06:51:22Z",
+    "last_seen": "2026-08-05T16:56:38Z"
+  },
+  {
+    "id": "dom_0222",
+    "type": "domain",
+    "value": "maple-stationery-113.example",
+    "first_seen": "2026-06-23T05:54:18Z",
+    "last_seen": "2026-08-15T19:07:28Z"
+  },
+  {
+    "id": "dom_0223",
+    "type": "domain",
+    "value": "oak-furniture-114.example",
+    "first_seen": "2026-06-20T07:18:24Z",
+    "last_seen": "2026-08-19T03:04:10Z"
+  },
+  {
+    "id": "dom_0224",
+    "type": "domain",
+    "value": "sunny-nursery-115.example",
+    "first_seen": "2026-06-18T15:56:28Z",
+    "last_seen": "2026-08-07T08:00:08Z"
+  },
+  {
+    "id": "dom_0225",
+    "type": "domain",
+    "value": "clear-dental-116.example",
+    "first_seen": "2026-06-10T22:18:26Z",
+    "last_seen": "2026-08-25T13:21:05Z"
+  },
+  {
+    "id": "dom_0226",
+    "type": "domain",
+    "value": "bright-tutoring-117.example",
+    "first_seen": "2026-06-22T07:07:16Z",
+    "last_seen": "2026-08-25T20:54:00Z"
+  },
+  {
+    "id": "dom_0227",
+    "type": "domain",
+    "value": "metro-print-118.example",
+    "first_seen": "2026-06-25T06:26:43Z",
+    "last_seen": "2026-08-06T05:36:22Z"
+  },
+  {
+    "id": "dom_0228",
+    "type": "domain",
+    "value": "local-grocer-119.example",
+    "first_seen": "2026-06-12T09:10:59Z",
+    "last_seen": "2026-08-19T00:56:40Z"
+  },
+  {
+    "id": "dom_0229",
+    "type": "domain",
+    "value": "craft-leather-120.example",
+    "first_seen": "2026-06-01T22:26:53Z",
+    "last_seen": "2026-08-14T21:13:21Z"
+  },
+  {
+    "id": "dom_0230",
+    "type": "domain",
+    "value": "silver-frames-121.example",
+    "first_seen": "2026-06-17T02:52:20Z",
+    "last_seen": "2026-08-26T19:23:06Z"
+  },
+  {
+    "id": "dom_0231",
+    "type": "domain",
+    "value": "garden-seeds-122.example",
+    "first_seen": "2026-06-02T19:54:49Z",
+    "last_seen": "2026-08-10T11:04:33Z"
+  },
+  {
+    "id": "dom_0232",
+    "type": "domain",
+    "value": "corner-cafe-123.example",
+    "first_seen": "2026-06-17T14:24:51Z",
+    "last_seen": "2026-08-22T12:57:25Z"
+  },
+  {
+    "id": "dom_0233",
+    "type": "domain",
+    "value": "green-bakery-124.example",
+    "first_seen": "2026-06-17T00:35:33Z",
+    "last_seen": "2026-08-24T14:20:55Z"
+  },
+  {
+    "id": "dom_0234",
+    "type": "domain",
+    "value": "cedar-books-125.example",
+    "first_seen": "2026-06-04T22:35:02Z",
+    "last_seen": "2026-08-22T13:30:41Z"
+  },
+  {
+    "id": "dom_0235",
+    "type": "domain",
+    "value": "north-clinic-126.example",
+    "first_seen": "2026-06-24T06:58:01Z",
+    "last_seen": "2026-08-14T15:01:23Z"
+  },
+  {
+    "id": "dom_0236",
+    "type": "domain",
+    "value": "lakeview-crafts-127.example",
+    "first_seen": "2026-06-11T15:42:30Z",
+    "last_seen": "2026-08-27T16:51:23Z"
+  },
+  {
+    "id": "dom_0237",
+    "type": "domain",
+    "value": "civic-museum-128.example",
+    "first_seen": "2026-06-15T22:31:04Z",
+    "last_seen": "2026-08-17T08:28:05Z"
+  },
+  {
+    "id": "dom_0238",
+    "type": "domain",
+    "value": "pine-hardware-129.example",
+    "first_seen": "2026-06-22T01:13:25Z",
+    "last_seen": "2026-08-16T19:57:50Z"
+  },
+  {
+    "id": "dom_0239",
+    "type": "domain",
+    "value": "valley-optics-130.example",
+    "first_seen": "2026-06-04T15:29:18Z",
+    "last_seen": "2026-08-14T11:47:40Z"
+  },
+  {
+    "id": "dom_0240",
+    "type": "domain",
+    "value": "harbor-tea-131.example",
+    "first_seen": "2026-06-20T04:16:34Z",
+    "last_seen": "2026-08-11T16:52:27Z"
+  },
+  {
+    "id": "dom_0241",
+    "type": "domain",
+    "value": "meadow-florist-132.example",
+    "first_seen": "2026-06-16T06:17:03Z",
+    "last_seen": "2026-08-26T17:13:29Z"
+  },
+  {
+    "id": "dom_0242",
+    "type": "domain",
+    "value": "stone-pottery-133.example",
+    "first_seen": "2026-06-19T13:14:57Z",
+    "last_seen": "2026-08-18T13:30:21Z"
+  },
+  {
+    "id": "dom_0243",
+    "type": "domain",
+    "value": "river-cycles-134.example",
+    "first_seen": "2026-06-04T18:00:39Z",
+    "last_seen": "2026-08-22T09:42:47Z"
+  },
+  {
+    "id": "dom_0244",
+    "type": "domain",
+    "value": "hilltop-dairy-135.example",
+    "first_seen": "2026-06-18T21:41:14Z",
+    "last_seen": "2026-08-23T15:20:08Z"
+  },
+  {
+    "id": "dom_0245",
+    "type": "domain",
+    "value": "amber-tailors-136.example",
+    "first_seen": "2026-06-19T19:44:48Z",
+    "last_seen": "2026-08-25T14:44:12Z"
+  },
+  {
+    "id": "dom_0246",
+    "type": "domain",
+    "value": "maple-stationery-137.example",
+    "first_seen": "2026-06-02T02:51:36Z",
+    "last_seen": "2026-08-08T13:27:07Z"
+  },
+  {
+    "id": "dom_0247",
+    "type": "domain",
+    "value": "oak-furniture-138.example",
+    "first_seen": "2026-06-18T05:50:00Z",
+    "last_seen": "2026-08-08T14:05:59Z"
+  },
+  {
+    "id": "dom_0248",
+    "type": "domain",
+    "value": "sunny-nursery-139.example",
+    "first_seen": "2026-06-21T10:38:50Z",
+    "last_seen": "2026-08-07T12:15:29Z"
+  },
+  {
+    "id": "dom_0249",
+    "type": "domain",
+    "value": "clear-dental-140.example",
+    "first_seen": "2026-06-15T06:01:37Z",
+    "last_seen": "2026-08-10T19:42:22Z"
+  },
+  {
+    "id": "dom_0250",
+    "type": "domain",
+    "value": "bright-tutoring-141.example",
+    "first_seen": "2026-06-24T04:46:23Z",
+    "last_seen": "2026-08-14T11:52:55Z"
+  },
+  {
+    "id": "dom_0251",
+    "type": "domain",
+    "value": "metro-print-142.example",
+    "first_seen": "2026-06-07T15:47:18Z",
+    "last_seen": "2026-08-20T04:53:24Z"
+  },
+  {
+    "id": "dom_0252",
+    "type": "domain",
+    "value": "local-grocer-143.example",
+    "first_seen": "2026-06-18T21:12:45Z",
+    "last_seen": "2026-08-14T00:13:54Z"
+  },
+  {
+    "id": "dom_0253",
+    "type": "domain",
+    "value": "craft-leather-144.example",
+    "first_seen": "2026-06-08T16:58:35Z",
+    "last_seen": "2026-08-09T08:19:35Z"
+  },
+  {
+    "id": "dom_0254",
+    "type": "domain",
+    "value": "silver-frames-145.example",
+    "first_seen": "2026-06-02T11:53:34Z",
+    "last_seen": "2026-08-11T20:07:04Z"
+  },
+  {
+    "id": "dom_0255",
+    "type": "domain",
+    "value": "garden-seeds-146.example",
+    "first_seen": "2026-06-12T22:12:10Z",
+    "last_seen": "2026-08-27T23:14:48Z"
+  },
+  {
+    "id": "dom_0256",
+    "type": "domain",
+    "value": "corner-cafe-147.example",
+    "first_seen": "2026-06-17T17:11:29Z",
+    "last_seen": "2026-08-17T00:26:38Z"
+  },
+  {
+    "id": "dom_0257",
+    "type": "domain",
+    "value": "green-bakery-148.example",
+    "first_seen": "2026-06-06T21:20:15Z",
+    "last_seen": "2026-08-09T12:06:54Z"
+  },
+  {
+    "id": "dom_0258",
+    "type": "domain",
+    "value": "cedar-books-149.example",
+    "first_seen": "2026-06-10T01:26:56Z",
+    "last_seen": "2026-08-26T15:26:14Z"
+  },
+  {
+    "id": "dom_0259",
+    "type": "domain",
+    "value": "north-clinic-150.example",
+    "first_seen": "2026-06-14T11:56:00Z",
+    "last_seen": "2026-08-29T10:01:08Z"
+  },
+  {
+    "id": "dom_0260",
+    "type": "domain",
+    "value": "lakeview-crafts-151.example",
+    "first_seen": "2026-06-07T09:19:28Z",
+    "last_seen": "2026-08-20T17:39:05Z"
+  },
+  {
+    "id": "dom_0261",
+    "type": "domain",
+    "value": "civic-museum-152.example",
+    "first_seen": "2026-06-24T15:39:09Z",
+    "last_seen": "2026-08-14T10:53:42Z"
+  },
+  {
+    "id": "dom_0262",
+    "type": "domain",
+    "value": "pine-hardware-153.example",
+    "first_seen": "2026-06-14T02:24:49Z",
+    "last_seen": "2026-08-17T11:08:11Z"
+  },
+  {
+    "id": "dom_0263",
+    "type": "domain",
+    "value": "valley-optics-154.example",
+    "first_seen": "2026-06-24T17:32:54Z",
+    "last_seen": "2026-08-09T02:25:41Z"
+  },
+  {
+    "id": "dom_0264",
+    "type": "domain",
+    "value": "harbor-tea-155.example",
+    "first_seen": "2026-06-17T22:09:25Z",
+    "last_seen": "2026-08-23T22:51:58Z"
+  },
+  {
+    "id": "dom_0265",
+    "type": "domain",
+    "value": "meadow-florist-156.example",
+    "first_seen": "2026-06-18T17:12:46Z",
+    "last_seen": "2026-08-28T22:01:10Z"
+  },
+  {
+    "id": "dom_0266",
+    "type": "domain",
+    "value": "stone-pottery-157.example",
+    "first_seen": "2026-06-02T01:58:00Z",
+    "last_seen": "2026-08-22T13:31:06Z"
+  },
+  {
+    "id": "dom_0267",
+    "type": "domain",
+    "value": "river-cycles-158.example",
+    "first_seen": "2026-06-15T14:04:40Z",
+    "last_seen": "2026-08-10T13:51:20Z"
+  },
+  {
+    "id": "dom_0268",
+    "type": "domain",
+    "value": "hilltop-dairy-159.example",
+    "first_seen": "2026-06-01T21:55:54Z",
+    "last_seen": "2026-08-21T11:53:58Z"
+  },
+  {
+    "id": "dom_0269",
+    "type": "domain",
+    "value": "amber-tailors-160.example",
+    "first_seen": "2026-06-15T20:20:15Z",
+    "last_seen": "2026-08-22T04:07:07Z"
+  },
+  {
+    "id": "dom_0270",
+    "type": "domain",
+    "value": "maple-stationery-161.example",
+    "first_seen": "2026-06-03T14:51:54Z",
+    "last_seen": "2026-08-23T17:58:52Z"
+  },
+  {
+    "id": "dom_0271",
+    "type": "domain",
+    "value": "oak-furniture-162.example",
+    "first_seen": "2026-06-14T13:40:44Z",
+    "last_seen": "2026-08-08T08:11:32Z"
+  },
+  {
+    "id": "dom_0272",
+    "type": "domain",
+    "value": "sunny-nursery-163.example",
+    "first_seen": "2026-06-08T19:15:26Z",
+    "last_seen": "2026-08-26T17:32:35Z"
+  },
+  {
+    "id": "dom_0273",
+    "type": "domain",
+    "value": "clear-dental-164.example",
+    "first_seen": "2026-06-22T22:21:46Z",
+    "last_seen": "2026-08-08T11:07:40Z"
+  },
+  {
+    "id": "dom_0274",
+    "type": "domain",
+    "value": "bright-tutoring-165.example",
+    "first_seen": "2026-06-06T15:30:39Z",
+    "last_seen": "2026-08-23T03:57:40Z"
+  },
+  {
+    "id": "dom_0275",
+    "type": "domain",
+    "value": "metro-print-166.example",
+    "first_seen": "2026-06-05T10:38:28Z",
+    "last_seen": "2026-08-10T09:49:23Z"
+  },
+  {
+    "id": "dom_0276",
+    "type": "domain",
+    "value": "local-grocer-167.example",
+    "first_seen": "2026-06-22T09:07:25Z",
+    "last_seen": "2026-08-25T20:36:57Z"
+  },
+  {
+    "id": "dom_0277",
+    "type": "domain",
+    "value": "craft-leather-168.example",
+    "first_seen": "2026-06-17T22:57:03Z",
+    "last_seen": "2026-08-11T03:24:15Z"
+  },
+  {
+    "id": "dom_0278",
+    "type": "domain",
+    "value": "silver-frames-169.example",
+    "first_seen": "2026-06-07T05:54:19Z",
+    "last_seen": "2026-08-11T23:39:38Z"
+  },
+  {
+    "id": "dom_0279",
+    "type": "domain",
+    "value": "garden-seeds-170.example",
+    "first_seen": "2026-06-08T23:44:13Z",
+    "last_seen": "2026-08-19T07:29:30Z"
+  },
+  {
+    "id": "dom_0280",
+    "type": "domain",
+    "value": "corner-cafe-171.example",
+    "first_seen": "2026-06-09T04:10:13Z",
+    "last_seen": "2026-08-24T05:58:05Z"
+  },
+  {
+    "id": "dom_0281",
+    "type": "domain",
+    "value": "green-bakery-172.example",
+    "first_seen": "2026-06-18T03:35:35Z",
+    "last_seen": "2026-08-13T02:57:32Z"
+  },
+  {
+    "id": "dom_0282",
+    "type": "domain",
+    "value": "cedar-books-173.example",
+    "first_seen": "2026-06-04T03:59:36Z",
+    "last_seen": "2026-08-20T19:35:03Z"
+  },
+  {
+    "id": "dom_0283",
+    "type": "domain",
+    "value": "north-clinic-174.example",
+    "first_seen": "2026-06-19T11:19:27Z",
+    "last_seen": "2026-08-20T08:27:06Z"
+  },
+  {
+    "id": "dom_0284",
+    "type": "domain",
+    "value": "lakeview-crafts-175.example",
+    "first_seen": "2026-06-15T18:09:05Z",
+    "last_seen": "2026-08-14T22:13:08Z"
+  },
+  {
+    "id": "dom_0285",
+    "type": "domain",
+    "value": "civic-museum-176.example",
+    "first_seen": "2026-06-17T12:29:52Z",
+    "last_seen": "2026-08-08T15:23:46Z"
+  },
+  {
+    "id": "dom_0286",
+    "type": "domain",
+    "value": "pine-hardware-177.example",
+    "first_seen": "2026-06-12T21:14:39Z",
+    "last_seen": "2026-08-17T12:07:20Z"
+  },
+  {
+    "id": "dom_0287",
+    "type": "domain",
+    "value": "valley-optics-178.example",
+    "first_seen": "2026-06-25T13:19:46Z",
+    "last_seen": "2026-08-21T18:17:13Z"
+  },
+  {
+    "id": "dom_0288",
+    "type": "domain",
+    "value": "harbor-tea-179.example",
+    "first_seen": "2026-06-17T15:44:06Z",
+    "last_seen": "2026-08-28T17:01:42Z"
+  },
+  {
+    "id": "dom_0289",
+    "type": "domain",
+    "value": "meadow-florist-180.example",
+    "first_seen": "2026-06-07T04:16:08Z",
+    "last_seen": "2026-08-11T11:26:31Z"
+  },
+  {
+    "id": "dom_0290",
+    "type": "domain",
+    "value": "stone-pottery-181.example",
+    "first_seen": "2026-06-23T23:43:34Z",
+    "last_seen": "2026-08-26T14:21:09Z"
+  },
+  {
+    "id": "dom_0291",
+    "type": "domain",
+    "value": "river-cycles-182.example",
+    "first_seen": "2026-06-08T04:48:54Z",
+    "last_seen": "2026-08-23T04:14:34Z"
+  },
+  {
+    "id": "dom_0292",
+    "type": "domain",
+    "value": "hilltop-dairy-183.example",
+    "first_seen": "2026-06-15T21:33:18Z",
+    "last_seen": "2026-08-27T00:09:26Z"
+  },
+  {
+    "id": "dom_0293",
+    "type": "domain",
+    "value": "amber-tailors-184.example",
+    "first_seen": "2026-06-22T18:13:08Z",
+    "last_seen": "2026-08-16T22:16:28Z"
+  },
+  {
+    "id": "dom_0294",
+    "type": "domain",
+    "value": "maple-stationery-185.example",
+    "first_seen": "2026-06-07T03:14:04Z",
+    "last_seen": "2026-08-17T14:33:00Z"
+  },
+  {
+    "id": "dom_0295",
+    "type": "domain",
+    "value": "oak-furniture-186.example",
+    "first_seen": "2026-06-21T12:22:10Z",
+    "last_seen": "2026-08-21T04:43:56Z"
+  },
+  {
+    "id": "dom_0296",
+    "type": "domain",
+    "value": "sunny-nursery-187.example",
+    "first_seen": "2026-06-13T05:39:51Z",
+    "last_seen": "2026-08-19T11:23:06Z"
+  },
+  {
+    "id": "dom_0297",
+    "type": "domain",
+    "value": "clear-dental-188.example",
+    "first_seen": "2026-06-16T00:18:01Z",
+    "last_seen": "2026-08-08T07:13:03Z"
+  },
+  {
+    "id": "dom_0298",
+    "type": "domain",
+    "value": "bright-tutoring-189.example",
+    "first_seen": "2026-06-14T03:47:05Z",
+    "last_seen": "2026-08-14T22:24:29Z"
+  },
+  {
+    "id": "dom_0299",
+    "type": "domain",
+    "value": "metro-print-190.example",
+    "first_seen": "2026-06-21T14:55:34Z",
+    "last_seen": "2026-08-28T04:59:06Z"
+  },
+  {
+    "id": "dom_0300",
+    "type": "domain",
+    "value": "local-grocer-191.example",
+    "first_seen": "2026-06-11T13:31:51Z",
+    "last_seen": "2026-08-08T11:54:53Z"
+  },
+  {
+    "id": "dom_0301",
+    "type": "domain",
+    "value": "craft-leather-192.example",
+    "first_seen": "2026-06-05T14:37:13Z",
+    "last_seen": "2026-08-21T19:07:39Z"
+  },
+  {
+    "id": "dom_0302",
+    "type": "domain",
+    "value": "silver-frames-193.example",
+    "first_seen": "2026-06-04T17:44:28Z",
+    "last_seen": "2026-08-05T09:44:19Z"
+  },
+  {
+    "id": "dom_0303",
+    "type": "domain",
+    "value": "garden-seeds-194.example",
+    "first_seen": "2026-06-03T20:37:24Z",
+    "last_seen": "2026-08-16T15:48:39Z"
+  },
+  {
+    "id": "dom_0304",
+    "type": "domain",
+    "value": "corner-cafe-195.example",
+    "first_seen": "2026-06-04T09:05:58Z",
+    "last_seen": "2026-08-16T19:33:27Z"
+  },
+  {
+    "id": "dom_0305",
+    "type": "domain",
+    "value": "green-bakery-196.example",
+    "first_seen": "2026-06-12T01:43:12Z",
+    "last_seen": "2026-08-15T07:21:43Z"
+  },
+  {
+    "id": "dom_0306",
+    "type": "domain",
+    "value": "cedar-books-197.example",
+    "first_seen": "2026-06-20T20:15:31Z",
+    "last_seen": "2026-08-14T08:10:01Z"
+  },
+  {
+    "id": "dom_0307",
+    "type": "domain",
+    "value": "north-clinic-198.example",
+    "first_seen": "2026-06-11T22:11:15Z",
+    "last_seen": "2026-08-11T05:39:23Z"
+  },
+  {
+    "id": "dom_0308",
+    "type": "domain",
+    "value": "lakeview-crafts-199.example",
+    "first_seen": "2026-06-11T12:17:03Z",
+    "last_seen": "2026-08-09T15:08:39Z"
+  },
+  {
+    "id": "dom_0309",
+    "type": "domain",
+    "value": "civic-museum-200.example",
+    "first_seen": "2026-06-01T16:13:48Z",
+    "last_seen": "2026-08-21T00:52:23Z"
+  },
+  {
+    "id": "dom_0310",
+    "type": "domain",
+    "value": "pine-hardware-201.example",
+    "first_seen": "2026-06-17T11:07:35Z",
+    "last_seen": "2026-08-11T05:08:09Z"
+  },
+  {
+    "id": "dom_0311",
+    "type": "domain",
+    "value": "valley-optics-202.example",
+    "first_seen": "2026-06-11T05:42:10Z",
+    "last_seen": "2026-08-09T23:46:18Z"
+  },
+  {
+    "id": "dom_0312",
+    "type": "domain",
+    "value": "harbor-tea-203.example",
+    "first_seen": "2026-06-13T08:27:03Z",
+    "last_seen": "2026-08-29T05:14:34Z"
+  },
+  {
+    "id": "dom_0313",
+    "type": "domain",
+    "value": "meadow-florist-204.example",
+    "first_seen": "2026-06-22T15:55:56Z",
+    "last_seen": "2026-08-07T22:01:20Z"
+  },
+  {
+    "id": "dom_0314",
+    "type": "domain",
+    "value": "stone-pottery-205.example",
+    "first_seen": "2026-06-20T18:12:56Z",
+    "last_seen": "2026-08-24T14:54:07Z"
+  },
+  {
+    "id": "dom_0315",
+    "type": "domain",
+    "value": "river-cycles-206.example",
+    "first_seen": "2026-06-01T15:06:39Z",
+    "last_seen": "2026-08-07T05:33:36Z"
+  },
+  {
+    "id": "dom_0316",
+    "type": "domain",
+    "value": "hilltop-dairy-207.example",
+    "first_seen": "2026-06-03T11:03:48Z",
+    "last_seen": "2026-08-05T22:12:00Z"
+  },
+  {
+    "id": "dom_0317",
+    "type": "domain",
+    "value": "amber-tailors-208.example",
+    "first_seen": "2026-06-25T02:33:19Z",
+    "last_seen": "2026-08-06T09:47:17Z"
+  },
+  {
+    "id": "dom_0318",
+    "type": "domain",
+    "value": "maple-stationery-209.example",
+    "first_seen": "2026-06-22T08:08:01Z",
+    "last_seen": "2026-08-27T19:17:09Z"
+  },
+  {
+    "id": "dom_0319",
+    "type": "domain",
+    "value": "oak-furniture-210.example",
+    "first_seen": "2026-06-18T14:41:18Z",
+    "last_seen": "2026-08-20T01:43:54Z"
+  },
+  {
+    "id": "dom_0320",
+    "type": "domain",
+    "value": "sunny-nursery-211.example",
+    "first_seen": "2026-06-25T22:07:42Z",
+    "last_seen": "2026-08-24T02:26:51Z"
+  },
+  {
+    "id": "dom_0321",
+    "type": "domain",
+    "value": "clear-dental-212.example",
+    "first_seen": "2026-06-19T13:18:43Z",
+    "last_seen": "2026-08-06T16:20:48Z"
+  },
+  {
+    "id": "dom_0322",
+    "type": "domain",
+    "value": "bright-tutoring-213.example",
+    "first_seen": "2026-06-25T02:24:47Z",
+    "last_seen": "2026-08-11T18:35:11Z"
+  },
+  {
+    "id": "dom_0323",
+    "type": "domain",
+    "value": "metro-print-214.example",
+    "first_seen": "2026-06-05T18:55:13Z",
+    "last_seen": "2026-08-17T09:40:04Z"
+  },
+  {
+    "id": "dom_0324",
+    "type": "domain",
+    "value": "local-grocer-215.example",
+    "first_seen": "2026-06-24T22:32:42Z",
+    "last_seen": "2026-08-26T11:09:16Z"
+  },
+  {
+    "id": "dom_0325",
+    "type": "domain",
+    "value": "craft-leather-216.example",
+    "first_seen": "2026-06-13T08:22:27Z",
+    "last_seen": "2026-08-10T23:02:40Z"
+  },
+  {
+    "id": "dom_0326",
+    "type": "domain",
+    "value": "silver-frames-217.example",
+    "first_seen": "2026-06-02T04:04:55Z",
+    "last_seen": "2026-08-07T20:21:56Z"
+  },
+  {
+    "id": "dom_0327",
+    "type": "domain",
+    "value": "garden-seeds-218.example",
+    "first_seen": "2026-06-09T05:38:58Z",
+    "last_seen": "2026-08-28T09:48:07Z"
+  },
+  {
+    "id": "dom_0328",
+    "type": "domain",
+    "value": "corner-cafe-219.example",
+    "first_seen": "2026-06-03T18:41:22Z",
+    "last_seen": "2026-08-21T12:08:03Z"
+  },
+  {
+    "id": "dom_0329",
+    "type": "domain",
+    "value": "cloud-static-01.example",
+    "first_seen": "2026-06-06T03:39:58Z",
+    "last_seen": "2026-08-21T04:29:51Z"
+  },
+  {
+    "id": "dom_0330",
+    "type": "domain",
+    "value": "cloud-static-02.example",
+    "first_seen": "2026-06-06T11:05:48Z",
+    "last_seen": "2026-08-14T17:16:56Z"
+  },
+  {
+    "id": "dom_0331",
+    "type": "domain",
+    "value": "cloud-static-03.example",
+    "first_seen": "2026-06-04T23:08:02Z",
+    "last_seen": "2026-08-12T01:55:50Z"
+  },
+  {
+    "id": "dom_0332",
+    "type": "domain",
+    "value": "cloud-static-04.example",
+    "first_seen": "2026-06-18T06:49:57Z",
+    "last_seen": "2026-08-28T16:20:26Z"
+  },
+  {
+    "id": "dom_0333",
+    "type": "domain",
+    "value": "cloud-static-05.example",
+    "first_seen": "2026-06-07T05:16:41Z",
+    "last_seen": "2026-08-13T13:35:02Z"
+  },
+  {
+    "id": "dom_0334",
+    "type": "domain",
+    "value": "cloud-static-06.example",
+    "first_seen": "2026-06-03T00:41:29Z",
+    "last_seen": "2026-08-25T14:03:29Z"
+  },
+  {
+    "id": "dom_0335",
+    "type": "domain",
+    "value": "cloud-static-07.example",
+    "first_seen": "2026-06-05T07:42:32Z",
+    "last_seen": "2026-08-29T01:00:19Z"
+  },
+  {
+    "id": "dom_0336",
+    "type": "domain",
+    "value": "cloud-static-08.example",
+    "first_seen": "2026-06-06T00:06:11Z",
+    "last_seen": "2026-08-21T07:54:42Z"
+  },
+  {
+    "id": "dom_0337",
+    "type": "domain",
+    "value": "cloud-static-09.example",
+    "first_seen": "2026-06-06T12:08:07Z",
+    "last_seen": "2026-08-19T04:35:22Z"
+  },
+  {
+    "id": "dom_0338",
+    "type": "domain",
+    "value": "cloud-static-10.example",
+    "first_seen": "2026-06-15T07:31:29Z",
+    "last_seen": "2026-08-17T06:14:27Z"
+  },
+  {
+    "id": "dom_0339",
+    "type": "domain",
+    "value": "cloud-static-11.example",
+    "first_seen": "2026-06-15T00:49:17Z",
+    "last_seen": "2026-08-25T21:02:28Z"
+  },
+  {
+    "id": "dom_0340",
+    "type": "domain",
+    "value": "cloud-static-12.example",
+    "first_seen": "2026-06-05T17:24:17Z",
+    "last_seen": "2026-08-25T14:25:03Z"
+  },
+  {
+    "id": "dom_0341",
+    "type": "domain",
+    "value": "cloud-static-13.example",
+    "first_seen": "2026-06-04T13:19:08Z",
+    "last_seen": "2026-08-27T10:03:01Z"
+  },
+  {
+    "id": "dom_0342",
+    "type": "domain",
+    "value": "cloud-static-14.example",
+    "first_seen": "2026-06-06T18:26:38Z",
+    "last_seen": "2026-08-26T17:46:44Z"
+  },
+  {
+    "id": "dom_0343",
+    "type": "domain",
+    "value": "agency-client-01.example",
+    "first_seen": "2026-06-08T16:07:02Z",
+    "last_seen": "2026-08-23T00:32:31Z"
+  },
+  {
+    "id": "dom_0344",
+    "type": "domain",
+    "value": "agency-client-02.example",
+    "first_seen": "2026-06-06T19:37:52Z",
+    "last_seen": "2026-08-19T04:56:22Z"
+  },
+  {
+    "id": "dom_0345",
+    "type": "domain",
+    "value": "agency-client-03.example",
+    "first_seen": "2026-06-09T12:54:54Z",
+    "last_seen": "2026-08-29T03:20:12Z"
+  },
+  {
+    "id": "dom_0346",
+    "type": "domain",
+    "value": "agency-client-04.example",
+    "first_seen": "2026-06-07T08:02:23Z",
+    "last_seen": "2026-08-17T00:20:23Z"
+  },
+  {
+    "id": "dom_0347",
+    "type": "domain",
+    "value": "agency-client-05.example",
+    "first_seen": "2026-06-10T00:04:12Z",
+    "last_seen": "2026-08-26T20:32:17Z"
+  },
+  {
+    "id": "dom_0348",
+    "type": "domain",
+    "value": "agency-client-06.example",
+    "first_seen": "2026-06-10T11:24:33Z",
+    "last_seen": "2026-08-18T22:05:28Z"
+  },
+  {
+    "id": "dom_0349",
+    "type": "domain",
+    "value": "agency-client-07.example",
+    "first_seen": "2026-06-04T08:13:07Z",
+    "last_seen": "2026-08-26T22:46:08Z"
+  },
+  {
+    "id": "dom_0350",
+    "type": "domain",
+    "value": "agency-client-08.example",
+    "first_seen": "2026-06-07T13:24:26Z",
+    "last_seen": "2026-08-13T16:07:57Z"
+  },
+  {
+    "id": "dom_0351",
+    "type": "domain",
+    "value": "agency-client-09.example",
+    "first_seen": "2026-06-03T10:55:11Z",
+    "last_seen": "2026-08-22T19:36:10Z"
+  },
+  {
+    "id": "dom_0352",
+    "type": "domain",
+    "value": "agency-client-10.example",
+    "first_seen": "2026-06-08T04:54:06Z",
+    "last_seen": "2026-08-14T05:05:34Z"
+  },
+  {
+    "id": "dom_0353",
+    "type": "domain",
+    "value": "agency-client-11.example",
+    "first_seen": "2026-06-08T12:58:37Z",
+    "last_seen": "2026-08-27T05:46:38Z"
+  },
+  {
+    "id": "dom_0354",
+    "type": "domain",
+    "value": "agency-client-12.example",
+    "first_seen": "2026-06-10T20:01:55Z",
+    "last_seen": "2026-08-23T03:03:26Z"
+  },
+  {
+    "id": "dom_0355",
+    "type": "domain",
+    "value": "agency-client-13.example",
+    "first_seen": "2026-06-05T04:18:54Z",
+    "last_seen": "2026-08-13T13:36:45Z"
+  },
+  {
+    "id": "dom_0356",
+    "type": "domain",
+    "value": "agency-client-14.example",
+    "first_seen": "2026-06-12T14:47:11Z",
+    "last_seen": "2026-08-14T09:14:46Z"
+  },
+  {
+    "id": "dom_0357",
+    "type": "domain",
+    "value": "agency-client-15.example",
+    "first_seen": "2026-06-12T17:19:55Z",
+    "last_seen": "2026-08-25T23:08:42Z"
+  },
+  {
+    "id": "dom_0358",
+    "type": "domain",
+    "value": "agency-client-16.example",
+    "first_seen": "2026-06-07T12:38:12Z",
+    "last_seen": "2026-08-14T20:34:23Z"
+  },
+  {
+    "id": "dom_0359",
+    "type": "domain",
+    "value": "agency-client-17.example",
+    "first_seen": "2026-06-05T08:29:33Z",
+    "last_seen": "2026-08-25T09:06:21Z"
+  },
+  {
+    "id": "dom_0360",
+    "type": "domain",
+    "value": "agency-client-18.example",
+    "first_seen": "2026-06-05T18:19:27Z",
+    "last_seen": "2026-08-15T06:57:36Z"
+  },
+  {
+    "id": "dom_0361",
+    "type": "domain",
+    "value": "traffic-fines-info.example",
+    "first_seen": "2026-06-07T14:30:53Z",
+    "last_seen": "2026-08-20T03:49:47Z"
+  },
+  {
+    "id": "dom_0362",
+    "type": "domain",
+    "value": "road-penalty-faq.example",
+    "first_seen": "2026-06-02T19:28:57Z",
+    "last_seen": "2026-08-18T04:03:50Z"
+  },
+  {
+    "id": "dom_0363",
+    "type": "domain",
+    "value": "echallan-guide-portal.example",
+    "first_seen": "2026-06-08T18:07:22Z",
+    "last_seen": "2026-08-19T16:19:12Z"
+  },
+  {
+    "id": "dom_0364",
+    "type": "domain",
+    "value": "parcel-delivery-faq.example",
+    "first_seen": "2026-06-03T02:20:37Z",
+    "last_seen": "2026-08-26T20:00:29Z"
+  },
+  {
+    "id": "dom_0365",
+    "type": "domain",
+    "value": "customs-rules-info.example",
+    "first_seen": "2026-06-06T06:07:49Z",
+    "last_seen": "2026-08-25T20:04:41Z"
+  },
+  {
+    "id": "dom_0366",
+    "type": "domain",
+    "value": "express-rates-guide.example",
+    "first_seen": "2026-06-04T16:32:37Z",
+    "last_seen": "2026-08-22T03:28:39Z"
+  },
+  {
+    "id": "dom_0367",
+    "type": "domain",
+    "value": "kyc-guidelines-info.example",
+    "first_seen": "2026-06-05T13:29:40Z",
+    "last_seen": "2026-08-20T19:05:33Z"
+  },
+  {
+    "id": "dom_0368",
+    "type": "domain",
+    "value": "account-verify-faq.example",
+    "first_seen": "2026-06-06T11:58:57Z",
+    "last_seen": "2026-08-25T21:19:14Z"
+  },
+  {
+    "id": "dom_0369",
+    "type": "domain",
+    "value": "remote-work-guide.example",
+    "first_seen": "2026-06-06T09:22:26Z",
+    "last_seen": "2026-08-21T15:25:12Z"
+  },
+  {
+    "id": "dom_0370",
+    "type": "domain",
+    "value": "task-careers-info.example",
+    "first_seen": "2026-06-03T05:06:07Z",
+    "last_seen": "2026-08-28T08:01:51Z"
+  }
+]
