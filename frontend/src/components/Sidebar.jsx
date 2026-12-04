@@ -1,11 +1,16 @@
 const COMING_SOON_ITEMS = [
   { id: "evidence", label: "Evidence" },
-  { id: "campaigns", label: "Campaigns" },
   { id: "timeline", label: "Timeline" },
   { id: "assistant", label: "Assistant" },
 ];
 
-export default function Sidebar({ onCaseFilesClick, hasResult }) {
+export default function Sidebar({
+  onCaseFilesClick,
+  onInvestigateClick,
+  onCampaignsClick,
+  activeView,
+  hasResult,
+}) {
   return (
     <aside className="w-56 shrink-0 border-r border-slate-800 bg-slate-900/90 flex flex-col">
       <div className="px-4 py-3.5 border-b border-slate-800">
@@ -23,12 +28,26 @@ export default function Sidebar({ onCaseFilesClick, hasResult }) {
       <nav className="flex-1 px-2.5 py-3 space-y-1" aria-label="Primary Navigation">
         <button
           type="button"
-          className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 font-semibold text-sm text-left"
+          onClick={onInvestigateClick}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border text-sm text-left ${
+            activeView === "graph"
+              ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-200 font-semibold"
+              : "text-slate-300 border-slate-800 hover:bg-slate-800/80"
+          }`}
         >
           <span>Investigate</span>
-          <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200">
-            Active
-          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onCampaignsClick}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border text-sm text-left ${
+            activeView === "campaigns"
+              ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-200 font-semibold"
+              : "text-slate-300 border-slate-800 hover:bg-slate-800/80"
+          }`}
+        >
+          <span>Campaigns</span>
         </button>
 
         <button

@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import InspectorPanel from "./components/InspectorPanel";
 import SeedBar from "./components/SeedBar";
 import Sidebar from "./components/Sidebar";
+import CampaignsPage from "./components/CampaignsPage";
 
 export default function App() {
   const [stats, setStats] = useState(null);
@@ -19,6 +20,7 @@ export default function App() {
   const [downloadingFormat, setDownloadingFormat] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
   const [highlightCaseButtons, setHighlightCaseButtons] = useState(false);
+  const [view, setView] = useState("graph");
 
   const [replayState, setReplayState] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(() =>
@@ -149,6 +151,12 @@ export default function App() {
     }
   };
 
+  const handleViewCampaignInGraph = (memberDomainId) => {
+    setView("graph");
+    setSeedInput(memberDomainId);
+    handleInvestigate(memberDomainId);
+  };
+
   const bandCounts = (result?.indicators || []).reduce(
     (acc, item) => {
       acc[item.confidence_band] = (acc[item.confidence_band] || 0) + 1;
@@ -161,6 +169,9 @@ export default function App() {
     <div className="h-screen w-screen flex bg-slate-950 text-slate-100 overflow-hidden">
       <Sidebar
         onCaseFilesClick={handleCaseFilesSidebarClick}
+        onInvestigateClick={() => setView("graph")}
+        onCampaignsClick={() => setView("campaigns")}
+        activeView={view}
         hasResult={Boolean(result)}
       />
 
@@ -237,7 +248,9 @@ export default function App() {
         )}
 
         <main className="flex-1 flex min-h-0 overflow-hidden">
-          {(loading || replayLoading) && !result ? (
+          {view === "campaigns" ? (
+            <CampaignsPage onViewInGraph={handleViewCampaignInGraph} />
+          ) : (loading || replayLoading) && !result ? (
             <div className="flex-1 flex items-center justify-center text-slate-300 text-sm">
               Running graph pivot investigation...
             </div>

@@ -16,6 +16,12 @@ export async function fetchStats() {
   return res.json();
 }
 
+export async function fetchCampaigns() {
+  const res = await fetch("/api/campaigns");
+  if (!res.ok) throw new Error(await parseError(res));
+  return res.json();
+}
+
 export async function searchIndicators(query, limit = 8) {
   const params = new URLSearchParams({ q: query, limit: String(limit) });
   const res = await fetch(`/api/search?${params.toString()}`);
