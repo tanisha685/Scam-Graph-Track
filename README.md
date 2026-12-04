@@ -18,13 +18,22 @@
 
 ## 🎬 Demo
 
-> Video walkthrough (2 min): **PASTE VIDEO LINK HERE**
+> Video walkthrough (2 min):[ **VIDEO LINK HERE**](https://drive.google.com/file/d/1DjSXZYOU8za2HVWTKKslp36pflvVFuS-/view?usp=sharing)
+
+
 
 | Graph explorer | Replay mode |
-|:---:|:---:|
-| ![Graph explorer](docs/images/graph.png) | ![Replay](docs/images/replay.png) |
+<img width="959" height="475" alt="Screenshot 2026-12-04 162505" src="https://github.com/user-attachments/assets/f5d55f9f-1e10-47d0-9d41-13f830f804e8" />
+
+|:---:|:---:|<img width="506" height="305" alt="Screenshot 2026-12-04 162534" src="https://github.com/user-attachments/assets/3a0178d2-d8c7-4aae-8c7e-ec5d5090bbda" />
+<img width="959" height="488" alt="Screenshot 2026-12-04 162525" src="https://github.com/user-attachments/assets/b1c261ab-dce2-458a-91e3-9d97a6ce583d" />
+
+
 | **Campaigns** | **Case file (page 1)** |
-| ![Campaigns](docs/images/campaigns.png) | ![Case file](docs/images/casefile.png) |
+<img width="725" height="444" alt="Screenshot 2026-12-04 162545" src="https://github.com/user-attachments/assets/cd1f815b-e2bb-4aeb-821a-5ab67b6c8b30" />
+<img width="958" height="482" alt="Screenshot 2026-12-04 162556" src="https://github.com/user-attachments/assets/48164324-42ca-4336-97d8-5345721032c9" />
+
+
 
 <details>
 <summary><b>More screenshots</b> (click to expand)</summary>
