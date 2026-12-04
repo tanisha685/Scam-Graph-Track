@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Unit tests for the ScamScope pivot engine (does not read evaluation/answer_key.json)."""
+
+from __future__ import annotations
+
+import sys
+import time
+import unittest
+from pathlib import Path
+
+import networkx as nx
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from backend.engine.pivot_engine import PivotEngine  # noqa: E402
+
+
+class TestPivotEngine(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.engine = PivotEngine(ROOT / "world")
+        cls.world = cls.engine.world
+
+    def _non_suppressed_graph(self, exclude_fp: str | None = None) -> nx.Graph:
+        """Build an undirected graph of only non-suppressed domain-fingerprint edges."""
+        g = nx.Graph()
+        for (dom_id, fp_id), edge in self.engine.scorer.domain_fp_scores.items():
+            if fp_id == exclude_fp or edge.suppressed:
+                continue
+            g.add_edge(dom_id, fp_id)
+        return g
+
+    def test_weak_ip_hub_does_not_leak_unrelated_tenants(self) -> None:
+        ip_nodes = [
+            (len(self.world.fingerprint_domains.get(iid, set())), iid)
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "ip"
+        ]
+        max_fanout, hub_ip = max(ip_nodes)
+        self.assertGreaterEqual(max_fanout, 25)
+
+        tenants = sorted(self.world.fingerprint_domains[hub_ip])
+        clean_graph = self._non_suppressed_graph(exclude_fp=hub_ip)
+
+        seed_dom = tenants[0]
+        unrelated_tenants = [
+            d
+            for d in tenants
+            if d != seed_dom
+            and (
+                seed_dom not in clean_graph
+                or d not in clean_graph
+                or not nx.has_path(clean_graph, seed_dom, d)
+            )
+        ]
+        self.assertGreater(len(unrelated_tenants), 35)
+
+        res = self.engine.pivot(seed_dom)
+        returned_ids = {item["id"] for item in res["indicators"]}
+        self.assertNotIn(hub_ip, returned_ids)
+        for peer in unrelated_tenants:
+            self.assertNotIn(peer, returned_ids)
+
+        suppressed_targets = {(s["source"], s["target"]) for s in res["suppressed_links"]}
+        self.assertIn((seed_dom, hub_ip), suppressed_targets)
+
+    def test_wildcard_cert_does_not_pull_unrelated_domains(self) -> None:
+        cert_nodes = [
+            (len(self.world.fingerprint_domains.get(iid, set())), iid)
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "cert_fingerprint"
+        ]
+        max_fanout, wildcard_cert = max(cert_nodes)
+        self.assertGreaterEqual(max_fanout, 40)
+
+        cert_domains = sorted(self.world.fingerprint_domains[wildcard_cert])
+        clean_graph = self._non_suppressed_graph(exclude_fp=wildcard_cert)
+
+        seed_dom = cert_domains[0]
+        unrelated_peers = [
+            d
+            for d in cert_domains
+            if d != seed_dom
+            and (
+                seed_dom not in clean_graph
+                or d not in clean_graph
+                or not nx.has_path(clean_graph, seed_dom, d)
+            )
+        ]
+        self.assertGreater(len(unrelated_peers), 35)
+
+        res = self.engine.pivot(seed_dom)
+        returned_ids = {item["id"] for item in res["indicators"]}
+        self.assertNotIn(wildcard_cert, returned_ids)
+        for peer in unrelated_peers:
+            self.assertNotIn(peer, returned_ids)
+
+    def test_generic_tracking_id_does_not_bridge_isolated_domains(self) -> None:
+        trk_nodes = [
+            (len(self.world.fingerprint_domains.get(iid, set())), iid)
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "tracking_id"
+        ]
+        max_fanout, hub_trk = max(trk_nodes)
+        self.assertGreaterEqual(max_fanout, 15)
+
+        stats = self.engine.scorer.fp_stats[hub_trk]
+        self.assertGreater(len(stats.isolated_domains), 0)
+
+        isolated_dom = sorted(stats.isolated_domains)[0]
+        clean_graph = self._non_suppressed_graph(exclude_fp=hub_trk)
+        other_trk_domains = [
+            d
+            for d in self.world.fingerprint_domains[hub_trk]
+            if d != isolated_dom
+            and (
+                isolated_dom not in clean_graph
+                or d not in clean_graph
+                or not nx.has_path(clean_graph, isolated_dom, d)
+            )
+        ]
+        self.assertGreater(len(other_trk_domains), 10)
+
+        res = self.engine.pivot(isolated_dom)
+        returned_ids = {item["id"] for item in res["indicators"]}
+        self.assertNotIn(hub_trk, returned_ids)
+        for other in other_trk_domains:
+            self.assertNotIn(other, returned_ids)
+
+    def test_links_evidence_confidence_bounds_and_no_duplicates(self) -> None:
+        sample_seeds = []
+        for target_type in ("domain", "upi", "phone"):
+            for ind in self.world.indicators_by_id.values():
+                if ind["type"] == target_type:
+                    sample_seeds.append(ind["value"])
+                    break
+
+        for seed in sample_seeds:
+            res = self.engine.pivot(seed, depth=4, min_conf=0.35)
+            ids = [item["id"] for item in res["indicators"]]
+            self.assertEqual(len(ids), len(set(ids)), f"Duplicate indicators for {seed}")
+
+            for item in res["indicators"]:
+                self.assertGreaterEqual(item["path_confidence"], 0.35)
+                self.assertLessEqual(item["path_confidence"], 1.0)
+                self.assertGreaterEqual(item["hop"], 1)
+                self.assertLessEqual(item["hop"], 4)
+
+            for lnk in res["links"]:
+                self.assertGreaterEqual(len(lnk["evidence_ids"]), 1)
+                for ev_id in lnk["evidence_ids"]:
+                    self.assertIn(ev_id, self.world.evidence_by_id)
+                self.assertGreaterEqual(lnk["confidence"], 0.0)
+                self.assertLessEqual(lnk["confidence"], 1.0)
+                self.assertTrue(isinstance(lnk["reason"], str) and len(lnk["reason"]) > 0)
+
+    def test_unknown_seed_raises_clear_value_error(self) -> None:
+        with self.assertRaises(ValueError) as ctx:
+            self.engine.pivot("nonexistent-seed-xyz.example")
+        self.assertIn("Unknown seed", str(ctx.exception))
+
+    def test_runtime_under_10_seconds_for_five_seeds(self) -> None:
+        seeds: list[str] = []
+        for ind_type in ("domain", "upi", "phone", "kit_id", "email"):
+            for ind in self.world.indicators_by_id.values():
+                if ind["type"] == ind_type:
+                    seeds.append(ind["value"])
+                    break
+        self.assertEqual(len(seeds), 5)
+
+        for seed in seeds:
+            t0 = time.perf_counter()
+            res = self.engine.pivot(seed)
+            elapsed = time.perf_counter() - t0
+            self.assertLess(elapsed, 10.0, f"Seed {seed} took {elapsed:.2f}s")
+            self.assertLess(res["runtime_ms"], 10000.0)
+
+    def test_backend_never_mentions_evaluation_or_answer_key(self) -> None:
+        backend_dir = ROOT / "backend"
+        forbidden = ("answer_key", "evaluation")
+        hits: list[str] = []
+        for path in backend_dir.rglob("*"):
+            if path.is_file() and path.suffix in {".py", ".json", ".txt", ".md"}:
+                text = path.read_text(encoding="utf-8", errors="ignore").lower()
+                for token in forbidden:
+                    if token in text:
+                        hits.append(f"{path.relative_to(ROOT)}:{token}")
+        self.assertEqual(hits, [], f"Forbidden references found under backend/: {hits}")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
