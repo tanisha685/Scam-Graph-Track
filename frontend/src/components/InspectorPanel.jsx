@@ -82,8 +82,8 @@ export default function InspectorPanel({ selectedItem, investigationData }) {
   }
 
   return (
-    <aside className="w-96 shrink-0 border-l border-slate-800 bg-slate-900/80 flex flex-col overflow-hidden">
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+    <aside className="w-88 xl:w-96 shrink-0 border-l border-slate-800 bg-slate-900/80 flex flex-col min-h-0 overflow-hidden">
+      <div className="shrink-0 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-slate-100">Inspector</h2>
         {selectedItem && (
           <span className="text-xs text-slate-400 uppercase tracking-wider">
@@ -92,7 +92,7 @@ export default function InspectorPanel({ selectedItem, investigationData }) {
         )}
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
+      <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 text-sm">
         {!selectedItem && (
           <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4 text-slate-400 text-xs leading-relaxed">
             Click any node or edge in the graph to inspect confidence bands, synthetic observation timestamps, relationships, and clickable evidence records.

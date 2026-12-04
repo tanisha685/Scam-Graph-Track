@@ -2,6 +2,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import cytoscape from "cytoscape";
 import { BAND_META, INDICATOR_TYPES, TYPE_META } from "../constants/graphMeta";
 
+const FINGERPRINT_LABEL_TYPES = new Set([
+  "upi",
+  "phone",
+  "kit_id",
+  "tracking_id",
+  "cert_fingerprint",
+  "email",
+]);
+const ZOOM_LABEL_THRESHOLD = 1.15;
+
 function inferTypeFromId(id) {
   if (id.startsWith("dom_")) return "domain";
   if (id.startsWith("ip_")) return "ip";
@@ -16,8 +26,26 @@ function inferTypeFromId(id) {
 
 function shortLabel(node) {
   const val = String(node.value || node.id);
-  const clipped = val.length > 24 ? `${val.slice(0, 21)}...` : val;
+  const clipped = val.length > 26 ? `${val.slice(0, 23)}...` : val;
   return node.is_seed ? `[SEED] ${clipped}` : clipped;
+}
+
+function buildCoseLayout(randomize = false) {
+  return {
+    name: "cose",
+    animate: false,
+    randomize,
+    idealEdgeLength: 150,
+    nodeRepulsion: (node) => (node.data("type") === "domain" ? 14000 : 28000),
+    edgeElasticity: 80,
+    gravity: 0.25,
+    numIter: 1500,
+    initialTemp: 400,
+    coolingFactor: 0.98,
+    nodeOverlap: 24,
+    componentSpacing: 120,
+    padding: 40,
+  };
 }
 
 export default function GraphCanvas({
@@ -28,6 +56,7 @@ export default function GraphCanvas({
 }) {
   const containerRef = useRef(null);
   const cyRef = useRef(null);
+  const filtersRef = useRef(null);
 
   const [enabledTypes, setEnabledTypes] = useState(() => new Set(INDICATOR_TYPES));
   const [bandFilter, setBandFilter] = useState("All");
@@ -35,7 +64,25 @@ export default function GraphCanvas({
   const [showSuppressed, setShowSuppressed] = useState(false);
   const [graphSearch, setGraphSearch] = useState("");
   const [focusNodeId, setFocusNodeId] = useState(null);
-  const [showLegend, setShowLegend] = useState(true);
+  const [showLegend, setShowLegend] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [edgeTooltip, setEdgeTooltip] = useState(null);
+
+  const activeFilterCount =
+    (bandFilter !== "All" ? 1 : 0) +
+    (hideWeakEdges ? 1 : 0) +
+    (showSuppressed ? 1 : 0) +
+    (enabledTypes.size < INDICATOR_TYPES.length ? 1 : 0);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (filtersRef.current && !filtersRef.current.contains(e.target)) {
+        setFiltersOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   const indicatorPathMap = useMemo(() => {
     const map = new Map();
@@ -50,17 +97,23 @@ export default function GraphCanvas({
   const indicatorLookup = useMemo(() => {
     const map = new Map();
     if (!data) return map;
-    map.set(data.seed.id, { ...data.seed, hop: 0, is_seed: true, display_confidence: 0.95, confidence_band: "High" });
+    map.set(data.seed.id, {
+      ...data.seed,
+      hop: 0,
+      is_seed: true,
+      display_confidence: 0.95,
+      confidence_band: "High",
+    });
     for (const ind of data.indicators || []) {
       map.set(ind.id, ind);
     }
     return map;
   }, [data]);
 
-  // Reset focus whenever new investigation data arrives
   useEffect(() => {
     setFocusNodeId(null);
     setGraphSearch("");
+    setEdgeTooltip(null);
   }, [data]);
 
   // Build Cytoscape instance & elements when investigation graph or showSuppressed changes
@@ -83,6 +136,7 @@ export default function GraphCanvas({
       const tMeta = TYPE_META[n.type] || TYPE_META.domain;
       const conf = Number(n.display_confidence ?? 0.5);
       const size = n.is_seed ? 58 : Math.round(28 + conf * 24);
+      const showLabelByDefault = Boolean(n.is_seed || FINGERPRINT_LABEL_TYPES.has(n.type));
       elements.push({
         data: {
           ...n,
@@ -90,6 +144,7 @@ export default function GraphCanvas({
           shape: tMeta.shape,
           color: tMeta.color,
           size,
+          showLabelByDefault,
           isSuppressedHub: false,
         },
       });
@@ -131,6 +186,7 @@ export default function GraphCanvas({
                 shape: tMeta.shape,
                 color: "#64748b",
                 size: 26,
+                showLabelByDefault: false,
                 isSuppressedHub: true,
               },
             });
@@ -163,17 +219,24 @@ export default function GraphCanvas({
             "background-color": "data(color)",
             width: "data(size)",
             height: "data(size)",
-            label: "data(label)",
+            label: "",
             color: "#e2e8f0",
             "font-size": 10,
             "font-weight": 500,
             "text-valign": "bottom",
             "text-margin-y": 5,
             "text-background-color": "#020617",
-            "text-background-opacity": 0.78,
+            "text-background-opacity": 0.82,
             "text-background-padding": "2px",
             "border-width": 1.5,
             "border-color": "#0f172a",
+          },
+        },
+        {
+          selector:
+            "node[?showLabelByDefault], node.hovered, node:selected, node.zoom-label, node.search-match, node.path-highlight",
+          style: {
+            label: "data(label)",
           },
         },
         {
@@ -186,6 +249,7 @@ export default function GraphCanvas({
             "font-weight": 700,
             "font-size": 11,
             color: "#ffffff",
+            "z-index": 30,
           },
         },
         {
@@ -205,7 +269,7 @@ export default function GraphCanvas({
             "line-style": "data(lineStyle)",
             "target-arrow-shape": "none",
             "curve-style": "bezier",
-            opacity: 0.8,
+            opacity: 0.78,
             label: "",
             "font-size": 8,
             color: "#cbd5e1",
@@ -281,25 +345,56 @@ export default function GraphCanvas({
           },
         },
       ],
-      layout: {
-        name: "cose",
-        animate: false,
-        randomize: false,
-        idealEdgeLength: 95,
-        nodeRepulsion: 5500,
-        padding: 36,
-      },
+      layout: buildCoseLayout(false),
       wheelSensitivity: 0.25,
     });
 
-    cy.on("tap", "node", (evt) => {
-      const nodeData = evt.target.data();
-      onSelectNode(nodeData);
+    let zoomedInState = cy.zoom() >= ZOOM_LABEL_THRESHOLD;
+    if (zoomedInState) {
+      cy.nodes().addClass("zoom-label");
+    }
+
+    cy.on("zoom", () => {
+      const nextZoomed = cy.zoom() >= ZOOM_LABEL_THRESHOLD;
+      if (nextZoomed !== zoomedInState) {
+        zoomedInState = nextZoomed;
+        if (nextZoomed) {
+          cy.nodes().addClass("zoom-label");
+        } else {
+          cy.nodes().removeClass("zoom-label");
+        }
+      }
     });
 
+    cy.on("mouseover", "node", (evt) => {
+      evt.target.addClass("hovered");
+    });
+    cy.on("mouseout", "node", (evt) => {
+      evt.target.removeClass("hovered");
+    });
+
+    const updateTooltipFromEvent = (evt) => {
+      const d = evt.target.data();
+      const pos = evt.renderedPosition || { x: 20, y: 20 };
+      setEdgeTooltip({
+        x: pos.x + 14,
+        y: pos.y + 14,
+        relationship: d.relationship,
+        band: d.confidence_band,
+        strength: d.strength,
+        isSuppressed: Boolean(d.isSuppressed),
+      });
+    };
+
+    cy.on("mouseover", "edge", updateTooltipFromEvent);
+    cy.on("mousemove", "edge", updateTooltipFromEvent);
+    cy.on("mouseout", "edge", () => setEdgeTooltip(null));
+
+    cy.on("tap", "node", (evt) => {
+      onSelectNode(evt.target.data());
+    });
     cy.on("tap", "edge", (evt) => {
-      const edgeData = evt.target.data();
-      onSelectEdge(edgeData);
+      onSelectEdge(evt.target.data());
     });
 
     cyRef.current = cy;
@@ -317,7 +412,6 @@ export default function GraphCanvas({
     cy.batch(() => {
       cy.elements().removeClass("filtered-out dimmed path-highlight search-match");
 
-      // 1. Node type and confidence-band filters (never hide the seed node)
       cy.nodes().forEach((node) => {
         const d = node.data();
         if (d.is_seed) return;
@@ -329,7 +423,6 @@ export default function GraphCanvas({
         }
       });
 
-      // 2. Edge filters (weak edges toggle + hide edges attached to filtered-out nodes)
       cy.edges().forEach((edge) => {
         const d = edge.data();
         if (edge.source().hasClass("filtered-out") || edge.target().hasClass("filtered-out")) {
@@ -341,7 +434,6 @@ export default function GraphCanvas({
         }
       });
 
-      // 3. Focus neighbourhood mode
       if (focusNodeId) {
         const targetNode = cy.getElementById(focusNodeId);
         if (targetNode && targetNode.length > 0) {
@@ -350,7 +442,6 @@ export default function GraphCanvas({
         }
       }
 
-      // 4. Graph search highlight
       const q = graphSearch.trim().toLowerCase();
       if (q) {
         const matchingNodes = cy.nodes().filter((n) => {
@@ -367,7 +458,6 @@ export default function GraphCanvas({
         }
       }
 
-      // 5. Seed-to-node path highlight when a node is selected
       if (selectedItem?.kind === "node") {
         const pathArr = indicatorPathMap.get(selectedItem.data.id) || [];
         if (pathArr.length > 0) {
@@ -410,141 +500,180 @@ export default function GraphCanvas({
     });
   };
 
+  const resetFilters = () => {
+    setEnabledTypes(new Set(INDICATOR_TYPES));
+    setBandFilter("All");
+    setHideWeakEdges(false);
+    setShowSuppressed(false);
+  };
+
   const handleFit = () => {
-    cyRef.current?.fit(undefined, 36);
+    cyRef.current?.fit(undefined, 40);
   };
 
   const handleRelayout = () => {
-    cyRef.current
-      ?.layout({
-        name: "cose",
-        animate: false,
-        randomize: true,
-        idealEdgeLength: 95,
-        nodeRepulsion: 5500,
-        padding: 36,
-      })
-      .run();
+    cyRef.current?.layout(buildCoseLayout(true)).run();
   };
 
   const selectedNodeId = selectedItem?.kind === "node" ? selectedItem.data.id : null;
   const selectedPath = selectedNodeId ? indicatorPathMap.get(selectedNodeId) || [] : [];
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 bg-slate-950">
-      {/* Toolbar & Filters */}
-      <div className="border-b border-slate-800 bg-slate-900/50 px-4 py-2.5 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+    <div className="flex-1 flex flex-col min-w-0 min-h-[60vh] bg-slate-950 overflow-hidden">
+      {/* Compact single-row toolbar */}
+      <div className="shrink-0 border-b border-slate-800 bg-slate-900/50 px-4 py-2 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={handleFit}
+            className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer whitespace-nowrap"
+          >
+            Fit
+          </button>
+          <button
+            type="button"
+            onClick={handleRelayout}
+            className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer whitespace-nowrap"
+          >
+            Re-run layout
+          </button>
+          <button
+            type="button"
+            disabled={!selectedNodeId}
+            onClick={() => selectedNodeId && setFocusNodeId(selectedNodeId)}
+            className="px-2.5 py-1 rounded bg-cyan-950 hover:bg-cyan-900 disabled:opacity-40 border border-cyan-700 text-xs font-medium text-cyan-200 cursor-pointer whitespace-nowrap"
+          >
+            Focus
+          </button>
+          {focusNodeId && (
             <button
               type="button"
-              onClick={handleFit}
-              className="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer"
+              onClick={() => setFocusNodeId(null)}
+              className="px-2.5 py-1 rounded bg-amber-950 hover:bg-amber-900 border border-amber-600 text-xs font-medium text-amber-200 cursor-pointer whitespace-nowrap"
             >
-              Fit to screen
+              Reset focus
             </button>
-            <button
-              type="button"
-              onClick={handleRelayout}
-              className="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer"
-            >
-              Re-run layout
-            </button>
-            <button
-              type="button"
-              disabled={!selectedNodeId}
-              onClick={() => selectedNodeId && setFocusNodeId(selectedNodeId)}
-              className="px-2.5 py-1.5 rounded bg-cyan-950 hover:bg-cyan-900 disabled:opacity-40 border border-cyan-700 text-xs font-medium text-cyan-200 cursor-pointer"
-            >
-              Focus neighbourhood
-            </button>
-            {focusNodeId && (
-              <button
-                type="button"
-                onClick={() => setFocusNodeId(null)}
-                className="px-2.5 py-1.5 rounded bg-amber-950 hover:bg-amber-900 border border-amber-600 text-xs font-medium text-amber-200 cursor-pointer"
-              >
-                Reset focus
-              </button>
+          )}
+          <input
+            type="text"
+            value={graphSearch}
+            onChange={(e) => setGraphSearch(e.target.value)}
+            placeholder="Highlight nodes..."
+            aria-label="Highlight matching nodes"
+            className="w-44 rounded bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+
+        {/* Filters Popover */}
+        <div className="relative shrink-0" ref={filtersRef}>
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            className={`px-3 py-1 rounded border text-xs font-medium flex items-center gap-1.5 cursor-pointer ${
+              activeFilterCount > 0
+                ? "bg-cyan-950 border-cyan-500 text-cyan-200"
+                : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200"
+            }`}
+          >
+            <span>Filters</span>
+            {activeFilterCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-cyan-500 text-slate-950 font-bold text-[11px]">
+                {activeFilterCount}
+              </span>
             )}
-            <button
-              type="button"
-              onClick={() => setShowLegend((v) => !v)}
-              className="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-300 cursor-pointer"
-            >
-              {showLegend ? "Hide legend" : "Show legend"}
-            </button>
-          </div>
+          </button>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <input
-              type="text"
-              value={graphSearch}
-              onChange={(e) => setGraphSearch(e.target.value)}
-              placeholder="Highlight nodes..."
-              className="w-44 rounded bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
-            />
-            <select
-              aria-label="Filter by confidence band"
-              value={bandFilter}
-              onChange={(e) => setBandFilter(e.target.value)}
-              className="rounded bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
-            >
-              <option value="All">Confidence: All</option>
-              <option value="High">High only</option>
-              <option value="Medium">Medium only</option>
-              <option value="Low">Low only</option>
-            </select>
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={hideWeakEdges}
-                onChange={(e) => setHideWeakEdges(e.target.checked)}
-                className="accent-cyan-400"
-              />
-              Hide weak relationships
-            </label>
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={showSuppressed}
-                onChange={(e) => setShowSuppressed(e.target.checked)}
-                className="accent-amber-400"
-              />
-              Show suppressed edges ({data?.graph?.suppressed_edges?.length || 0})
-            </label>
-          </div>
+          {filtersOpen && (
+            <div className="absolute right-0 mt-1.5 w-80 z-40 rounded-lg border border-slate-700 bg-slate-900 shadow-2xl p-3.5 text-xs space-y-3">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                <span className="font-semibold text-slate-100">Graph Filters</span>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-cyan-300 hover:text-cyan-200 underline cursor-pointer"
+                >
+                  Reset all
+                </button>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="band-filter" className="block text-slate-300 font-medium">
+                  Confidence band
+                </label>
+                <select
+                  id="band-filter"
+                  value={bandFilter}
+                  onChange={(e) => setBandFilter(e.target.value)}
+                  className="w-full rounded bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+                >
+                  <option value="All">All confidence bands</option>
+                  <option value="High">High only</option>
+                  <option value="Medium">Medium only</option>
+                  <option value="Low">Low only</option>
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="flex items-center gap-2 text-slate-200 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={hideWeakEdges}
+                    onChange={(e) => setHideWeakEdges(e.target.checked)}
+                    className="accent-cyan-400"
+                  />
+                  Hide weak relationships
+                </label>
+                <label className="flex items-center gap-2 text-slate-200 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showSuppressed}
+                    onChange={(e) => setShowSuppressed(e.target.checked)}
+                    className="accent-amber-400"
+                  />
+                  Show suppressed edges ({data?.graph?.suppressed_edges?.length || 0})
+                </label>
+              </div>
+
+              <div className="space-y-1.5 border-t border-slate-800 pt-2">
+                <div className="text-slate-300 font-medium">Indicator types</div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {INDICATOR_TYPES.map((t) => {
+                    const meta = TYPE_META[t];
+                    return (
+                      <label
+                        key={t}
+                        className="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-950/70 border border-slate-800 text-slate-200 cursor-pointer select-none"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={enabledTypes.has(t)}
+                          onChange={() => toggleType(t)}
+                          className="accent-cyan-400"
+                        />
+                        <span
+                          className="h-2.5 w-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: meta.color }}
+                        />
+                        <span className="truncate">{meta.label}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
+      </div>
 
-        {/* Indicator type filter checkboxes */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-slate-400 font-medium">Types:</span>
-          {INDICATOR_TYPES.map((t) => {
-            const meta = TYPE_META[t];
-            return (
-              <label
-                key={t}
-                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-200 cursor-pointer select-none"
-              >
-                <input
-                  type="checkbox"
-                  checked={enabledTypes.has(t)}
-                  onChange={() => toggleType(t)}
-                  className="accent-cyan-400"
-                />
-                <span
-                  className="h-2.5 w-2.5 rounded-full inline-block"
-                  style={{ backgroundColor: meta.color }}
-                />
-                <span>{meta.label}</span>
-              </label>
-            );
-          })}
-        </div>
+      {/* Graph Canvas & Floating Overlays */}
+      <div className="relative flex-1 min-h-0">
+        <div ref={containerRef} className="w-full h-full" />
 
+        {/* Seed-to-node path floating overlay */}
         {selectedPath.length > 1 && (
-          <div className="text-xs text-amber-200 bg-amber-950/40 border border-amber-700/50 rounded px-2.5 py-1 flex flex-wrap items-center gap-1.5">
-            <span className="font-semibold">Seed-to-node path highlighted:</span>
+          <div className="absolute top-2.5 left-2.5 z-10 max-w-[calc(100%-1.5rem)] rounded-md border border-amber-600/60 bg-slate-900/90 backdrop-blur px-3 py-1.5 text-xs text-amber-200 shadow-lg flex flex-wrap items-center gap-1">
+            <span className="font-semibold text-amber-300 mr-1">Path:</span>
             {selectedPath.map((pid, idx) => (
               <span key={`${pid}-${idx}`} className="font-mono">
                 {indicatorLookup.get(pid)?.value || pid}
@@ -553,44 +682,89 @@ export default function GraphCanvas({
             ))}
           </div>
         )}
-      </div>
 
-      {/* Canvas & Legend overlay */}
-      <div className="relative flex-1 min-h-[460px]">
-        <div ref={containerRef} className="w-full h-full" />
-
-        {showLegend && (
-          <div className="absolute bottom-3 left-3 z-10 rounded-lg border border-slate-700 bg-slate-900/92 backdrop-blur px-3.5 py-2.5 text-xs space-y-2 max-w-md shadow-xl">
-            <div className="font-semibold text-slate-200">Legend (Shape, Colour &amp; Line Style)</div>
-            <div className="grid grid-cols-4 gap-x-3 gap-y-1 text-slate-300">
-              {INDICATOR_TYPES.map((t) => {
-                const m = TYPE_META[t];
-                return (
-                  <div key={t} className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ backgroundColor: m.color }} />
-                    <span className="truncate" title={`${m.label} (${m.shape})`}>
-                      {m.label}
-                    </span>
-                  </div>
-                );
-              })}
+        {/* Edge hover tooltip */}
+        {edgeTooltip && (
+          <div
+            className="pointer-events-none absolute z-20 rounded-md border border-slate-600 bg-slate-900/95 px-2.5 py-1.5 text-xs shadow-xl space-y-0.5"
+            style={{ left: edgeTooltip.x, top: edgeTooltip.y }}
+          >
+            <div className="font-mono text-cyan-300 font-semibold">
+              {edgeTooltip.relationship}
             </div>
-            <div className="border-t border-slate-800 pt-1.5 flex flex-wrap items-center gap-3 text-slate-300">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-6 border-t-[3.5px] border-emerald-400 inline-block" /> High (solid thick)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-6 border-t-[1.8px] border-amber-400 inline-block" /> Medium (solid thin)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-6 border-t-[2px] border-dotted border-slate-400 inline-block" /> Low (dotted)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-6 border-t-[2px] border-dashed border-slate-500 inline-block" /> Suppressed (dashed)
-              </span>
+            <div className="text-slate-200">
+              {edgeTooltip.isSuppressed ? (
+                <span>Ignored as weak evidence</span>
+              ) : (
+                <span>
+                  Confidence:{" "}
+                  <strong>{edgeTooltip.band}</strong>{" "}
+                  <span className="text-slate-400">
+                    ({Number(edgeTooltip.strength).toFixed(2)})
+                  </span>
+                </span>
+              )}
             </div>
           </div>
         )}
+
+        {/* Collapsible Legend card (collapsed by default) */}
+        <div className="absolute bottom-2.5 left-2.5 z-10">
+          {!showLegend ? (
+            <button
+              type="button"
+              onClick={() => setShowLegend(true)}
+              className="px-2.5 py-1 rounded-md border border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-xs font-medium text-slate-200 shadow-lg cursor-pointer"
+            >
+              Legend
+            </button>
+          ) : (
+            <div className="rounded-lg border border-slate-700 bg-slate-900/95 backdrop-blur px-3 py-2.5 text-xs space-y-2 max-w-sm shadow-2xl">
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-semibold text-slate-200">
+                  Legend (Shape, Colour &amp; Line Style)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowLegend(false)}
+                  className="text-slate-400 hover:text-slate-200 text-xs cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="grid grid-cols-4 gap-x-2.5 gap-y-1 text-slate-300">
+                {INDICATOR_TYPES.map((t) => {
+                  const m = TYPE_META[t];
+                  return (
+                    <div key={t} className="flex items-center gap-1.5">
+                      <span
+                        className="h-2.5 w-2.5 rounded-sm shrink-0"
+                        style={{ backgroundColor: m.color }}
+                      />
+                      <span className="truncate" title={`${m.label} (${m.shape})`}>
+                        {m.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="border-t border-slate-800 pt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-5 border-t-[3.5px] border-emerald-400 inline-block" /> High (solid thick)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-5 border-t-[1.8px] border-amber-400 inline-block" /> Medium (solid thin)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-5 border-t-[2px] border-dotted border-slate-400 inline-block" /> Low (dotted)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-5 border-t-[2px] border-dashed border-slate-500 inline-block" /> Suppressed (dashed)
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

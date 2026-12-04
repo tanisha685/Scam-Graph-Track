@@ -14,6 +14,8 @@ export default function SeedBar({
   loading,
   downloadingFormat,
   hasResult,
+  highlightCaseButtons,
+  caseButtonsRef,
 }) {
   const [suggestions, setSuggestions] = useState([]);
   const [open, setOpen] = useState(false);
@@ -61,14 +63,12 @@ export default function SeedBar({
   };
 
   return (
-    <section className="border-b border-slate-800 bg-slate-900/40 px-6 py-4 space-y-3">
-      <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-3">
-        <div className="relative flex-1 min-w-[280px]" ref={containerRef}>
-          <label htmlFor="seed-input" className="block text-xs font-medium text-slate-300 mb-1">
-            Seed Indicator (domain, UPI, phone, IP, cert, kit, tracking ID, email, or ID)
-          </label>
+    <section className="shrink-0 border-b border-slate-800 bg-slate-900/40 px-5 py-2.5 space-y-2">
+      <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2.5">
+        <div className="relative flex-1 min-w-[240px]" ref={containerRef}>
           <input
             id="seed-input"
+            aria-label="Seed Indicator"
             type="text"
             value={seedInput}
             onFocus={() => setOpen(true)}
@@ -76,17 +76,20 @@ export default function SeedBar({
               onSeedInputChange(e.target.value);
               setOpen(true);
             }}
-            placeholder="e.g. trafficdues@examplebank or traffic-check-01.example"
-            className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            placeholder="Enter domain, UPI, phone, cert, kit, tracking ID, or email..."
+            className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
           />
 
           {open && suggestions.length > 0 && (
             <ul
               role="listbox"
-              className="absolute z-30 mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 shadow-2xl max-h-64 overflow-y-auto divide-y divide-slate-800"
+              className="absolute z-40 mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 shadow-2xl max-h-60 overflow-y-auto divide-y divide-slate-800"
             >
               {suggestions.map((item) => {
-                const meta = TYPE_META[item.type] || { label: item.type, badgeClass: "bg-slate-800 text-slate-200 border-slate-600" };
+                const meta = TYPE_META[item.type] || {
+                  label: item.type,
+                  badgeClass: "bg-slate-800 text-slate-200 border-slate-600",
+                };
                 return (
                   <li key={item.id}>
                     <button
@@ -96,10 +99,10 @@ export default function SeedBar({
                         setOpen(false);
                         onInvestigate(item.value);
                       }}
-                      className="w-full px-3.5 py-2 text-left hover:bg-slate-800 flex items-center justify-between gap-2 text-sm"
+                      className="w-full px-3 py-1.5 text-left hover:bg-slate-800 flex items-center justify-between gap-2 text-xs"
                     >
                       <span className="truncate font-mono text-slate-100">{item.value}</span>
-                      <span className={`shrink-0 text-xs px-2 py-0.5 rounded border ${meta.badgeClass}`}>
+                      <span className={`shrink-0 px-1.5 py-0.5 rounded border ${meta.badgeClass}`}>
                         {meta.label} · {item.id}
                       </span>
                     </button>
@@ -110,10 +113,8 @@ export default function SeedBar({
           )}
         </div>
 
-        <div className="w-24">
-          <label htmlFor="depth-input" className="block text-xs font-medium text-slate-300 mb-1">
-            Depth
-          </label>
+        <label className="flex items-center gap-1.5 text-xs text-slate-300">
+          <span>Depth</span>
           <input
             id="depth-input"
             type="number"
@@ -121,14 +122,12 @@ export default function SeedBar({
             max={8}
             value={depth}
             onChange={(e) => onDepthChange(Number(e.target.value) || 4)}
-            className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-400"
+            className="w-14 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-400"
           />
-        </div>
+        </label>
 
-        <div className="w-28">
-          <label htmlFor="conf-input" className="block text-xs font-medium text-slate-300 mb-1">
-            Min Conf
-          </label>
+        <label className="flex items-center gap-1.5 text-xs text-slate-300">
+          <span>Min</span>
           <input
             id="conf-input"
             type="number"
@@ -137,40 +136,47 @@ export default function SeedBar({
             step={0.05}
             value={minConf}
             onChange={(e) => onMinConfChange(Number(e.target.value))}
-            className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-400"
+            className="w-16 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-400"
           />
-        </div>
+        </label>
 
         <button
           type="submit"
           disabled={loading || !seedInput.trim()}
-          className="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+          className="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
         >
           {loading ? "Investigating..." : "Investigate"}
         </button>
 
-        <div className="flex items-center gap-2">
+        <div
+          ref={caseButtonsRef}
+          className={`flex items-center gap-1.5 rounded-lg transition-all ${
+            highlightCaseButtons
+              ? "ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-900"
+              : ""
+          }`}
+        >
           <button
             type="button"
             disabled={!hasResult || Boolean(downloadingFormat)}
             onClick={() => onDownloadCasefile("pdf")}
-            className="px-3.5 py-2.5 rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 text-sm font-medium cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 text-xs font-medium cursor-pointer"
           >
-            {downloadingFormat === "pdf" ? "Exporting PDF..." : "Download case file (PDF)"}
+            {downloadingFormat === "pdf" ? "Exporting..." : "Download case file (PDF)"}
           </button>
           <button
             type="button"
             disabled={!hasResult || Boolean(downloadingFormat)}
             onClick={() => onDownloadCasefile("json")}
-            className="px-3.5 py-2.5 rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 text-sm font-medium cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 text-xs font-medium cursor-pointer"
           >
-            {downloadingFormat === "json" ? "Exporting..." : "(JSON)"}
+            {downloadingFormat === "json" ? "..." : "(JSON)"}
           </button>
         </div>
       </form>
 
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-slate-400 font-medium">Example seeds:</span>
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <span className="text-slate-400 font-medium mr-1">Examples:</span>
         {EXAMPLE_SEEDS.map((ex) => (
           <button
             key={ex.seed}
@@ -180,7 +186,7 @@ export default function SeedBar({
               setOpen(false);
               onInvestigate(ex.seed);
             }}
-            className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition-colors cursor-pointer"
+            className="px-2 py-0.5 rounded bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition-colors cursor-pointer"
           >
             <span className="text-cyan-300 font-semibold">{ex.hint}:</span>{" "}
             <span className="font-mono">{ex.seed}</span>

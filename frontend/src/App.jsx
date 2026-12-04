@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { downloadCasefile, fetchStats, investigateSeed } from "./api/client";
 import GraphCanvas from "./components/GraphCanvas";
 import Header from "./components/Header";
@@ -17,12 +17,15 @@ export default function App() {
   const [error, setError] = useState("");
   const [downloadingFormat, setDownloadingFormat] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
+  const [highlightCaseButtons, setHighlightCaseButtons] = useState(false);
+
+  const caseButtonsRef = useRef(null);
 
   useEffect(() => {
     fetchStats()
       .then(setStats)
       .catch(() => {
-        // Non-fatal; stats banner simply stays hidden if unavailable
+        // Non-fatal; stats banner stays hidden if unavailable
       });
   }, []);
 
@@ -64,6 +67,15 @@ export default function App() {
     }
   };
 
+  const handleCaseFilesSidebarClick = () => {
+    caseButtonsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setHighlightCaseButtons(true);
+    setTimeout(() => setHighlightCaseButtons(false), 1800);
+    if (!result) {
+      setError("Run an investigation first to export PDF or JSON case files.");
+    }
+  };
+
   const bandCounts = (result?.indicators || []).reduce(
     (acc, item) => {
       acc[item.confidence_band] = (acc[item.confidence_band] || 0) + 1;
@@ -74,9 +86,12 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen flex bg-slate-950 text-slate-100 overflow-hidden">
-      <Sidebar />
+      <Sidebar
+        onCaseFilesClick={handleCaseFilesSidebarClick}
+        hasResult={Boolean(result)}
+      />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         <Header stats={stats} />
 
         <SeedBar
@@ -91,18 +106,20 @@ export default function App() {
           loading={loading}
           downloadingFormat={downloadingFormat}
           hasResult={Boolean(result)}
+          highlightCaseButtons={highlightCaseButtons}
+          caseButtonsRef={caseButtonsRef}
         />
 
         {error && (
           <div
             role="alert"
-            className="mx-6 mt-3 rounded-lg border border-rose-700 bg-rose-950/70 px-4 py-2.5 text-sm text-rose-200 flex items-center justify-between"
+            className="shrink-0 mx-5 mt-2 rounded-lg border border-rose-700 bg-rose-950/70 px-3.5 py-1.5 text-xs text-rose-200 flex items-center justify-between"
           >
             <span>{error}</span>
             <button
               type="button"
               onClick={() => setError("")}
-              className="text-xs underline text-rose-300 hover:text-white cursor-pointer"
+              className="underline text-rose-300 hover:text-white cursor-pointer"
             >
               Dismiss
             </button>
@@ -110,27 +127,27 @@ export default function App() {
         )}
 
         {result && (
-          <div className="border-b border-slate-800 bg-slate-900/60 px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex flex-wrap items-center gap-5">
+          <div className="shrink-0 border-b border-slate-800 bg-slate-900/60 px-5 py-1.5 flex items-center justify-between gap-3 text-xs overflow-x-auto">
+            <div className="flex items-center gap-4 whitespace-nowrap">
               <span>
                 Seed: <strong className="font-mono text-cyan-300">{result.seed.value}</strong>
               </span>
               <span>
-                Indicators found: <strong className="text-slate-100">{result.indicators.length}</strong>
+                Indicators: <strong className="text-slate-100">{result.indicators.length}</strong>
               </span>
               <span>
-                Graph edges: <strong className="text-slate-100">{result.graph.edges.length}</strong>{" "}
-                <span className="text-slate-400">({result.links.length} corroborated links)</span>
+                Edges: <strong className="text-slate-100">{result.graph.edges.length}</strong>{" "}
+                <span className="text-slate-400">({result.links.length} links)</span>
               </span>
               <span>
-                Suppressed links: <strong className="text-slate-100">{result.suppressed_links.length}</strong>
+                Suppressed: <strong className="text-slate-100">{result.suppressed_links.length}</strong>
               </span>
               <span>
                 Runtime: <strong className="text-emerald-300">{result.runtime_ms} ms</strong>
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 shrink-0">
               <span className="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-600 text-emerald-200 font-semibold">
                 High: {bandCounts.High}
               </span>
@@ -144,14 +161,14 @@ export default function App() {
           </div>
         )}
 
-        <main className="flex-1 flex min-h-0">
+        <main className="flex-1 flex min-h-0 overflow-hidden">
           {loading && !result ? (
             <div className="flex-1 flex items-center justify-center text-slate-300 text-sm">
               Running graph pivot investigation...
             </div>
           ) : !result ? (
-            <div className="flex-1 flex items-center justify-center p-8">
-              <div className="max-w-lg text-center space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-8">
+            <div className="flex-1 flex items-center justify-center p-6">
+              <div className="max-w-lg text-center space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-7">
                 <h2 className="text-lg font-semibold text-slate-100">
                   Start an Infrastructure Investigation
                 </h2>
