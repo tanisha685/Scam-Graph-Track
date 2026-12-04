@@ -7,15 +7,70 @@ from collections import Counter
 from backend.reports.case_builder import ACTION_ROUTING
 
 
-_SEED_EVIDENCE_HINTS: dict[str, str] = {
-    "domain": "DNS resolution, TLS certificates, page kits, tracking codes, payment handles, and contact details",
-    "upi": "checkout payment links from suspected domains and shared operational infrastructure",
-    "phone": "displayed support numbers across suspected domains and linked payment handles",
-    "ip": "passive DNS host records and co-hosted domain infrastructure",
-    "cert_fingerprint": "TLS handshake certificates presented across related domains",
-    "kit_id": "page-source kit signatures embedded across related deployments",
-    "tracking_id": "HTML telemetry identifiers embedded across related pages",
-    "email": "domain registration records and shared contact handles",
+_ORDINAL_ROUNDS: dict[int, str] = {
+    1: "first",
+    2: "second",
+    3: "third",
+    4: "fourth",
+    5: "fifth",
+    6: "sixth",
+}
+
+_TYPE_NOUNS: dict[str, tuple[str, str]] = {
+    "domain": ("suspected domain", "suspected domains"),
+    "upi": ("payment handle", "payment handles"),
+    "phone": ("phone number", "phone numbers"),
+    "cert_fingerprint": ("TLS certificate", "TLS certificates"),
+    "kit_id": ("phishing kit", "phishing kits"),
+    "tracking_id": ("tracking code", "tracking codes"),
+    "email": ("registration email", "registration emails"),
+    "ip": ("IP address", "IP addresses"),
+}
+
+_SEED_NOUNS: dict[str, str] = {
+    "domain": "domain",
+    "upi": "UPI handle",
+    "phone": "phone number",
+    "cert_fingerprint": "TLS certificate",
+    "kit_id": "phishing kit",
+    "tracking_id": "tracking code",
+    "email": "registration email",
+    "ip": "IP address",
+}
+
+_SEED_EXPLANATIONS: dict[str, str] = {
+    "upi": (
+        "A payment handle is usually reused across many fake sites, so we look for "
+        "other sites that collect money into it, and for phone numbers or kits they share."
+    ),
+    "domain": (
+        "A suspected domain often shares certificates, phishing kits, tracking codes, "
+        "payment handles, or phone numbers with related sites."
+    ),
+    "phone": (
+        "A phone number displayed on suspected pages often links domains and "
+        "payment handles run by the same operation."
+    ),
+    "cert_fingerprint": (
+        "A dedicated TLS certificate can link related sites unless it is a wildcard "
+        "certificate shared across unrelated sites."
+    ),
+    "kit_id": (
+        "A phishing kit signature often connects sites built from the same template, "
+        "though shared kits must still be checked against separate payment handles."
+    ),
+    "tracking_id": (
+        "A tracking code embedded in page markup can connect related sites when not "
+        "shared by a third-party agency."
+    ),
+    "email": (
+        "A registration email often links waves of suspected domains registered "
+        "by the same operator."
+    ),
+    "ip": (
+        "An IP address can point to related sites only when it is not a shared "
+        "hosting server used by unrelated sites."
+    ),
 }
 
 _FINGERPRINT_PHRASES: dict[str, str] = {
@@ -35,6 +90,39 @@ _FINGERPRINT_PHRASES: dict[str, str] = {
     "resolves_to": "shared IP",
 }
 
+_RECIPIENT_SUMMARY_GROUPS: dict[str, tuple[str, str]] = {
+    "domain": ("Registrar and hosting providers", "review"),
+    "upi": ("Bank risk desks", "review"),
+    "phone": ("Telecom operators", "review"),
+    "cert_fingerprint": ("Hosting providers and certificate authorities", "review"),
+    "kit_id": ("Investigators", "track"),
+    "tracking_id": ("Investigators", "track"),
+}
+
+
+def pluralize(count: int, singular: str, plural: str | None = None) -> str:
+    """Format an integer count with the singular or plural noun."""
+    word = singular if count == 1 else (plural or f"{singular}s")
+    return f"{count} {word}"
+
+
+def indefinite_article(phrase: str) -> str:
+    """Return 'a' or 'an' for a phrase based on spoken initial sound."""
+    clean = phrase.strip()
+    if not clean:
+        return "a"
+    upper = clean.upper()
+    if upper.startswith(("UPI", "URL", "USER", "UNI")):
+        return "a"
+    if upper.startswith(("IP", "HTML", "HTTP")):
+        return "an"
+    return "an" if clean[0].lower() in {"a", "e", "i", "o", "u"} else "a"
+
+
+def with_indefinite(phrase: str) -> str:
+    """Prefix a phrase with 'a' or 'an'."""
+    return f"{indefinite_article(phrase)} {phrase}"
+
 
 def _cap_words(text: str, max_words: int = 60) -> str:
     words = text.split()
@@ -50,6 +138,13 @@ def _band_split_text(items: list[dict[str, object]]) -> str:
         if counts.get(band, 0) > 0:
             parts.append(f"{counts[band]} {band}")
     return ", ".join(parts) if parts else "0"
+
+
+def _round_label(hop: int) -> tuple[str, str]:
+    word = _ORDINAL_ROUNDS.get(hop)
+    if word:
+        return f"{word.capitalize()} round of connections", f"In the {word} round"
+    return f"Round {hop} of connections", f"In round {hop}"
 
 
 def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
@@ -74,14 +169,17 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
     revealed_edges: set[str] = set()
 
     # Step 1: Seed identified
-    seed_hint = _SEED_EVIDENCE_HINTS.get(seed_type, "observed infrastructure links")
+    seed_noun = _SEED_NOUNS.get(seed_type, "indicator")
+    seed_explain = _SEED_EXPLANATIONS.get(
+        seed_type,
+        f"{with_indefinite(seed_noun).capitalize()} helps connect likely related infrastructure.",
+    )
     seed_incident_evs: list[str] = []
     for e in graph_edges:
         if e["source"] == seed_id or e["target"] == seed_id:
             seed_incident_evs.extend(str(eid) for eid in e.get("evidence_ids", []))
     seed_narrative = _cap_words(
-        f"Starting from {seed_type} seed {seed_val}. Investigations on a {seed_type} typically attach "
-        f"{seed_hint} to locate likely related infrastructure."
+        f"Starting from the {seed_noun} {seed_val}. {seed_explain}"
     )
     steps.append(
         {
@@ -95,7 +193,7 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
         }
     )
 
-    # Step 2..N: One step per hop level present among discovered nodes
+    # Steps 2..N: One step per hop round
     nodes_by_hop: dict[int, list[dict[str, object]]] = {}
     for n in graph_nodes:
         nid = str(n["id"])
@@ -123,7 +221,6 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
                 rel_edges_for_hop.append(e)
                 hop_evs.extend(str(ev) for ev in e.get("evidence_ids", []))
 
-        # Group discovered hop indicators by the connecting fingerprint phrase
         group_counts: Counter[str] = Counter()
         for n in hop_nodes:
             nid = str(n["id"])
@@ -132,7 +229,7 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
             path = [str(p) for p in ind_obj.get("path", [])]
 
             if ntype != "domain":
-                phrase = _FINGERPRINT_PHRASES.get(ntype, ntype)
+                phrase = _FINGERPRINT_PHRASES.get(ntype, "shared signal")
             elif len(path) >= 2:
                 pivot_id = path[-2]
                 pivot_type = str(node_by_id.get(pivot_id, {}).get("type", ""))
@@ -142,26 +239,32 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
                 if not phrase:
                     for re_item in rel_edges_for_hop:
                         if re_item["source"] == nid or re_item["target"] == nid:
-                            phrase = _FINGERPRINT_PHRASES.get(str(re_item["relationship"]), "shared signal")
+                            phrase = _FINGERPRINT_PHRASES.get(
+                                str(re_item["relationship"]), "shared signal"
+                            )
                             break
                 if not phrase:
-                    phrase = "shared fingerprint"
+                    phrase = "shared signal"
             else:
-                phrase = "shared fingerprint"
+                phrase = "shared signal"
             group_counts[phrase] += 1
 
-        group_bits = [f"{cnt} via {phrase}" for phrase, cnt in group_counts.most_common(4)]
+        group_bits = [
+            f"{cnt} via {with_indefinite(phrase) if not phrase.startswith('same ') else 'the ' + phrase}"
+            for phrase, cnt in group_counts.most_common(4)
+        ]
         groups_text = ", ".join(group_bits)
         split_text = _band_split_text(hop_nodes)
+        round_title, round_lead = _round_label(hop)
+        found_phrase = pluralize(len(hop_nodes), "likely related indicator")
 
         hop_narrative = _cap_words(
-            f"At hop {hop}, discovered {len(hop_nodes)} likely related indicator(s) ({split_text}): "
-            f"{groups_text}."
+            f"{round_lead}, we found {found_phrase} ({split_text}): {groups_text}."
         )
         steps.append(
             {
                 "step": len(steps) + 1,
-                "title": f"Hop {hop} expansion",
+                "title": round_title,
                 "narrative": hop_narrative,
                 "node_ids": hop_node_ids,
                 "edge_ids": hop_edge_ids,
@@ -195,29 +298,31 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
             weak_other_count += 1
 
     if not suppressed_edges:
-        clues_narrative = "No weak or shared-infrastructure clues required suppression in this graph."
+        clues_narrative = "No weak or shared-infrastructure clues were set aside in this case."
     else:
         reason_parts: list[str] = []
         if ip_edge_count:
             ip_preview = ", ".join(sorted(ip_targets)[:3])
             reason_parts.append(
-                f"{ip_edge_count} shared-hosting IP links ({ip_preview})"
+                f"{pluralize(ip_edge_count, 'shared-hosting IP link')} ({ip_preview})"
             )
         if cert_edge_count:
             reason_parts.append(
-                f"{cert_edge_count} wildcard certificate links shared by many unrelated sites"
+                f"{pluralize(cert_edge_count, 'wildcard certificate link')} shared by unrelated sites"
             )
         if bridge_edge_count:
             reason_parts.append(
-                f"{bridge_edge_count} bridge-flagged fingerprint links between unconnected groups"
+                f"{pluralize(bridge_edge_count, 'bridge fingerprint link')} across unconnected groups"
             )
         if weak_other_count:
-            reason_parts.append(f"{weak_other_count} weak domain-name or registrar links")
+            reason_parts.append(
+                f"{pluralize(weak_other_count, 'weak name or registrar link')}"
+            )
 
         clues_narrative = _cap_words(
-            f"Ignored as weak evidence ({len(suppressed_edges)} edges): "
+            f"Ignored as weak evidence ({pluralize(len(suppressed_edges), 'clue')}): "
             + "; ".join(reason_parts)
-            + ". Excluded so unrelated sites are not treated as proof."
+            + ". None were treated as proof."
         )
 
     steps.append(
@@ -232,24 +337,30 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
         }
     )
 
-    # Step d: Summary (counts by type, strongest link, three next steps in case-file wording)
-    type_counts = Counter(str(ind["type"]) for ind in indicators)
-    short_type_labels = {
-        "cert_fingerprint": "cert",
-        "tracking_id": "tracking",
-        "kit_id": "kit",
-        "upi": "UPI",
+    # Step d: Summary (counts by type, strongest link, next steps grouped by recipient type with counts)
+    compact_nouns: dict[str, tuple[str, str]] = {
+        "domain": ("domain", "domains"),
+        "upi": ("UPI", "UPIs"),
+        "phone": ("phone", "phones"),
+        "cert_fingerprint": ("cert", "certs"),
+        "kit_id": ("kit", "kits"),
+        "tracking_id": ("tracking code", "tracking codes"),
+        "email": ("email", "emails"),
+        "ip": ("IP", "IPs"),
     }
-    counts_phrase = ", ".join(
-        f"{cnt} {short_type_labels.get(t, t)}" for t, cnt in sorted(type_counts.items())
-    ) or "0 indicators"
+    type_counts = Counter(str(ind["type"]) for ind in indicators)
+    count_parts = [
+        pluralize(cnt, *compact_nouns.get(t, (t, f"{t}s")))
+        for t, cnt in sorted(type_counts.items())
+    ]
+    counts_phrase = ", ".join(count_parts) or "0 indicators"
 
     sorted_links = sorted(
         links,
         key=lambda x: (-float(x["display_confidence"]), str(x["source"]), str(x["target"])),
     )
     summary_evs: list[str] = []
-    strongest_text = "No active links met threshold."
+    strongest_text = "No active links met the threshold."
     if sorted_links:
         best = sorted_links[0]
         summary_evs.extend(str(ev) for ev in best.get("evidence_ids", []))
@@ -257,51 +368,56 @@ def build_replay(result: dict[str, object]) -> list[dict[str, object]]:
         tgt_val = node_by_id.get(str(best["target"]), {}).get("value", best["target"])
         rel_phrase = _FINGERPRINT_PHRASES.get(str(best["relationship"]), str(best["relationship"]))
         strongest_text = (
-            f"Top link: {src_val} & {tgt_val} ({rel_phrase}, {best['confidence_band']})."
+            f"Strongest link: {src_val} and {tgt_val} via {with_indefinite(rel_phrase)} "
+            f"({best['confidence_band']})."
         )
 
-    # Top 3 next steps using case-file recipient & action wording (High-confidence, non-IP)
-    short_actions: dict[str, str] = {
-        "domain": "Registrar/hosting: review",
-        "upi": "Payment/bank desk: review",
-        "phone": "Telecom: review",
-        "cert_fingerprint": "Hosting/CA: review",
-        "kit_id": "Investigators: track",
-        "tracking_id": "Investigators: track",
-    }
-    high_actionables = [
-        ind
-        for ind in indicators
-        if ind.get("confidence_band") == "High" and str(ind["type"]) in ACTION_ROUTING
-    ]
-    chosen_actions: list[dict[str, object]] = []
-    seen_types: set[str] = set()
-    for ind in high_actionables:
+    # Group High-confidence non-IP, non-bridge indicators by recipient type with counts
+    suppressed_targets = {str(se.get("target", "")) for se in suppressed_edges}
+    high_counts_by_type: Counter[str] = Counter()
+    for ind in indicators:
+        if ind.get("confidence_band") != "High":
+            continue
         itype = str(ind["type"])
-        if itype not in seen_types:
-            seen_types.add(itype)
-            chosen_actions.append(ind)
-            if len(chosen_actions) == 3:
-                break
-    if len(chosen_actions) < 3:
-        chosen_ids = {str(x["id"]) for x in chosen_actions}
-        for ind in high_actionables:
-            if str(ind["id"]) not in chosen_ids:
-                chosen_actions.append(ind)
-                chosen_ids.add(str(ind["id"]))
-                if len(chosen_actions) == 3:
-                    break
+        iid = str(ind["id"])
+        if itype == "ip" or itype not in ACTION_ROUTING:
+            continue
+        if iid in suppressed_targets:
+            continue
+        high_counts_by_type[itype] += 1
 
-    if chosen_actions:
-        actions_text = "Next: " + "; ".join(
-            f"({idx + 1}) {short_actions[str(ind['type'])]} {ind['value']}"
-            for idx, ind in enumerate(chosen_actions)
-        ) + "."
+    action_lines: list[str] = []
+    # Group kit_id and tracking_id together if both are under Investigators
+    ordered_types = ["domain", "upi", "phone", "cert_fingerprint", "kit_id", "tracking_id"]
+    investigator_total = high_counts_by_type.get("kit_id", 0) + high_counts_by_type.get("tracking_id", 0)
+    investigator_added = False
+
+    for itype in ordered_types:
+        cnt = high_counts_by_type.get(itype, 0)
+        if cnt == 0:
+            continue
+        recipient, verb = _RECIPIENT_SUMMARY_GROUPS[itype]
+        if itype in {"kit_id", "tracking_id"}:
+            if investigator_added:
+                continue
+            investigator_added = True
+            noun_text = pluralize(investigator_total, "search fingerprint")
+            action_lines.append(f"{recipient}: {verb} {noun_text}")
+        else:
+            sing, plur = _TYPE_NOUNS[itype]
+            action_lines.append(f"{recipient}: {verb} {pluralize(cnt, sing, plur)}")
+        if len(action_lines) == 3:
+            break
+
+    if action_lines:
+        actions_text = "Next: " + " ".join(
+            f"({idx + 1}) {line}." for idx, line in enumerate(action_lines)
+        )
     else:
-        actions_text = "Next: review Medium indicators before acting."
+        actions_text = "Next: review probable items before acting."
 
     summary_narrative = _cap_words(
-        f"Found {len(indicators)} likely related ({counts_phrase}). "
+        f"Found {pluralize(len(indicators), 'indicator')}: {counts_phrase}. "
         f"{strongest_text} {actions_text}"
     )
 
