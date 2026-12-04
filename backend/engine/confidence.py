@@ -47,6 +47,7 @@ class FingerprintStats:
     is_bridge: bool
     bridge_component_sizes: tuple[int, ...]
     isolated_domains: frozenset[str]
+    bridge_domain_components: dict[str, int]
     flags: tuple[str, ...]
 
 
@@ -198,6 +199,25 @@ class ConfidenceScorer:
             flagged_bridges.update(newly_flagged.keys())
             bridge_group_sizes.update(newly_flagged)
 
+        # Record final global attribution component IDs per domain for each flagged bridge
+        final_bridge_dom_comps: dict[str, dict[str, int]] = {}
+        for fp_id in flagged_bridges:
+            g = nx.Graph()
+            g.add_nodes_from(all_domain_ids)
+            for other_fp, dom_tuple in attr_fp_groups.items():
+                if other_fp == fp_id or other_fp in flagged_bridges:
+                    continue
+                anchor = dom_tuple[0]
+                for member in dom_tuple[1:]:
+                    g.add_edge(anchor, member)
+            node_to_cidx: dict[str, int] = {}
+            for idx, comp in enumerate(nx.connected_components(g)):
+                for d_id in comp:
+                    node_to_cidx[d_id] = idx
+            final_bridge_dom_comps[fp_id] = {
+                d_id: node_to_cidx[d_id] for d_id in self.world.fingerprint_domains[fp_id]
+            }
+
         for ind_id, ind in self.world.indicators_by_id.items():
             ind_type = ind["type"]
             if ind_type == "domain":
@@ -243,6 +263,7 @@ class ConfidenceScorer:
                 is_bridge=is_bridge,
                 bridge_component_sizes=comp_sizes,
                 isolated_domains=isolated,
+                bridge_domain_components=final_bridge_dom_comps.get(ind_id, {}),
                 flags=tuple(flags),
             )
 
@@ -373,7 +394,15 @@ class ConfidenceScorer:
 
             flags: list[str] = []
             for fp_id, e1, e2, _ in active_fps:
+                fp_stat = self.fp_stats[fp_id]
+                crosses_bridge = (
+                    fp_stat.is_bridge
+                    and fp_stat.bridge_domain_components.get(d1)
+                    != fp_stat.bridge_domain_components.get(d2)
+                )
                 for fl in e1.flags + e2.flags:
+                    if fl.startswith("bridge_fingerprint:") and not crosses_bridge:
+                        continue
                     if fl not in flags:
                         flags.append(fl)
 
@@ -443,7 +472,11 @@ class ConfidenceScorer:
                 reason += f" Corroborated by {len(active_fps)} independent signals."
             if capped:
                 reason += f" Single high-fanout link capped at {config.SINGLE_HIGH_FANOUT_CAP:.2f}."
-            elif primary_stats.is_bridge:
+            elif (
+                primary_stats.is_bridge
+                and primary_stats.bridge_domain_components.get(d1)
+                != primary_stats.bridge_domain_components.get(d2)
+            ):
                 reason += " Bridge fingerprint penalty applied."
             reason += f" {_signal_label(conf)}"
 
