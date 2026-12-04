@@ -189,6 +189,52 @@ class TestPivotEngine(unittest.TestCase):
                         hits.append(f"{path.relative_to(ROOT)}:{token}")
         self.assertEqual(hits, [], f"Forbidden references found under backend/: {hits}")
 
+    def test_tier_upi_seed_returns_more_than_20_indicators(self) -> None:
+        tier_upis = [
+            iid
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "upi" and 10 <= len(self.world.fingerprint_domains.get(iid, set())) <= 22
+        ]
+        self.assertGreater(len(tier_upis), 0)
+        for upi_id in tier_upis:
+            res = self.engine.pivot(upi_id)
+            self.assertGreater(
+                len(res["indicators"]),
+                20,
+                f"Expected >20 indicators when seeding tier UPI {upi_id}, got {len(res['indicators'])}",
+            )
+
+    def test_no_tier_upi_carries_bridge_fingerprint_flag(self) -> None:
+        tier_upis = [
+            iid
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "upi" and len(self.world.fingerprint_domains.get(iid, set())) >= 10
+        ]
+        self.assertGreater(len(tier_upis), 0)
+        for upi_id in tier_upis:
+            stats = self.engine.scorer.fp_stats[upi_id]
+            self.assertFalse(stats.is_bridge, f"UPI {upi_id} unexpectedly flagged as bridge")
+            self.assertFalse(any("bridge_fingerprint" in fl for fl in stats.flags))
+
+    def test_kit_901_and_trk_0001_carry_bridge_fingerprint_flag(self) -> None:
+        for val in ("KIT-901", "TRK-0001"):
+            fp_id = self.world.id_by_value[val]
+            stats = self.engine.scorer.fp_stats[fp_id]
+            self.assertTrue(stats.is_bridge, f"{val} ({fp_id}) should be flagged as bridge_fingerprint")
+            self.assertTrue(any("bridge_fingerprint" in fl for fl in stats.flags))
+
+    def test_fanout_5_phone_has_no_bridge_flag(self) -> None:
+        phones_f5 = [
+            iid
+            for iid, ind in self.world.indicators_by_id.items()
+            if ind["type"] == "phone" and len(self.world.fingerprint_domains.get(iid, set())) == 5
+        ]
+        self.assertGreater(len(phones_f5), 0)
+        for phn_id in phones_f5:
+            stats = self.engine.scorer.fp_stats[phn_id]
+            self.assertFalse(stats.is_bridge)
+            self.assertEqual(stats.flags, ())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

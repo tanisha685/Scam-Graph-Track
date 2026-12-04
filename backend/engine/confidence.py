@@ -113,7 +113,79 @@ class ConfidenceScorer:
         return config.INDICATOR_PRIMARY_REL[fp_type]
 
     def _compute_fingerprint_stats(self) -> None:
-        """Compute fanout decay and bridge test once at load time for every fingerprint."""
+        """Compute fanout decay and global-connectivity fixpoint bridge test at load time."""
+        attribution_types = {"upi", "phone", "kit_id", "tracking_id", "email"}
+        all_domain_ids = sorted(
+            iid for iid, ind in self.world.indicators_by_id.items() if ind["type"] == "domain"
+        )
+        attr_fp_groups: dict[str, tuple[str, ...]] = {
+            fp_id: tuple(sorted(doms))
+            for fp_id, doms in self.world.fingerprint_domains.items()
+            if self.world.indicators_by_id[fp_id]["type"] in attribution_types and len(doms) >= 2
+        }
+        candidates = [
+            fp_id
+            for fp_id, doms in sorted(self.world.fingerprint_domains.items())
+            if len(doms) >= config.BRIDGE_MIN_FANOUT
+        ]
+
+        # Fixpoint iteration: start with no bridges, flag bridges under global attribution
+        # connectivity excluding already-flagged bridges, and repeat until convergence.
+        flagged_bridges: set[str] = set()
+        bridge_group_sizes: dict[str, tuple[int, ...]] = {}
+        last_eval: dict[str, tuple[tuple[int, ...], frozenset[str]]] = {}
+
+        while True:
+            newly_flagged: dict[str, tuple[int, ...]] = {}
+            for fp_id in candidates:
+                if fp_id in flagged_bridges:
+                    continue
+
+                g = nx.Graph()
+                g.add_nodes_from(all_domain_ids)
+                for other_fp, dom_tuple in attr_fp_groups.items():
+                    if other_fp == fp_id or other_fp in flagged_bridges:
+                        continue
+                    anchor = dom_tuple[0]
+                    for member in dom_tuple[1:]:
+                        g.add_edge(anchor, member)
+
+                comps = list(nx.connected_components(g))
+                node_to_cidx: dict[str, int] = {}
+                for idx, comp in enumerate(comps):
+                    for d_id in comp:
+                        node_to_cidx[d_id] = idx
+
+                buckets: dict[int, list[str]] = {}
+                for d_id in self.world.fingerprint_domains[fp_id]:
+                    buckets.setdefault(node_to_cidx[d_id], []).append(d_id)
+
+                all_touched_sizes = tuple(
+                    sorted((len(comps[cidx]) for cidx in buckets), reverse=True)
+                )
+                substantial_sizes = tuple(
+                    sorted(
+                        (
+                            len(comps[cidx])
+                            for cidx in buckets
+                            if len(comps[cidx]) >= config.BRIDGE_SUBSTANTIAL_COMPONENT_SIZE
+                        ),
+                        reverse=True,
+                    )
+                )
+                singleton_doms = frozenset(
+                    doms[0] for doms in buckets.values() if len(doms) == 1
+                )
+                last_eval[fp_id] = (all_touched_sizes, singleton_doms)
+
+                if len(substantial_sizes) >= 2:
+                    newly_flagged[fp_id] = substantial_sizes
+
+            if not newly_flagged:
+                break
+            flagged_bridges.update(newly_flagged.keys())
+            bridge_group_sizes.update(newly_flagged)
+
         for ind_id, ind in self.world.indicators_by_id.items():
             ind_type = ind["type"]
             if ind_type == "domain":
@@ -126,48 +198,22 @@ class ConfidenceScorer:
             lam = config.FANOUT_LAMBDAS.get(ind_type, 0.01)
             base_strength = prior * math.exp(-lam * max(0, fanout - 1))
 
-            is_bridge = False
-            comp_sizes: tuple[int, ...] = ()
-            isolated: set[str] = set()
+            is_bridge = ind_id in flagged_bridges
+            comp_sizes, isolated = last_eval.get(ind_id, ((), frozenset()))
             flags: list[str] = []
             strength = base_strength
 
-            if fanout >= config.BRIDGE_MIN_FANOUT:
-                sub = nx.Graph()
-                sub.add_nodes_from(domains)
-                dom_list = sorted(domains)
-
-                # Group domains by OTHER strong fingerprints (prior >= 0.70, excluding ind_id)
-                other_fp_groups: dict[str, list[str]] = {}
-                for d_id in dom_list:
-                    for other_fp, rels in self.world.domain_fingerprints.get(d_id, {}).items():
-                        if other_fp == ind_id:
-                            continue
-                        if any(
-                            config.TYPE_PRIORS[str(r["type"])] >= config.BRIDGE_STRONG_PRIOR_THRESHOLD
-                            for r in rels
-                        ):
-                            other_fp_groups.setdefault(other_fp, []).append(d_id)
-
-                for group in other_fp_groups.values():
-                    if len(group) >= 2:
-                        anchor = group[0]
-                        for member in group[1:]:
-                            sub.add_edge(anchor, member)
-
-                components = [c for c in nx.connected_components(sub)]
-                comp_sizes = tuple(sorted((len(c) for c in components), reverse=True))
-                substantial = [
-                    c for c in components if len(c) >= config.BRIDGE_SUBSTANTIAL_COMPONENT_SIZE
-                ]
-                isolated = {next(iter(c)) for c in components if len(c) == 1}
-
-                if len(substantial) > 1:
-                    is_bridge = True
-                    strength = base_strength * config.BRIDGE_PENALTY_MULTIPLIER
-                    flags.append(
-                        f"bridge_fingerprint: joins {len(substantial)} otherwise unconnected domain groups"
-                    )
+            if is_bridge:
+                strength = base_strength * config.BRIDGE_PENALTY_MULTIPLIER
+                sizes = bridge_group_sizes[ind_id]
+                if len(sizes) == 2:
+                    groups_desc = f"{sizes[0]} and {sizes[1]}"
+                else:
+                    groups_desc = ", ".join(str(s) for s in sizes[:-1]) + f", and {sizes[-1]}"
+                flags.append(
+                    f"bridge_fingerprint: Only link between groups of {groups_desc} domains; "
+                    "no other independent evidence connects them."
+                )
 
             self.fp_stats[ind_id] = FingerprintStats(
                 fp_id=ind_id,
@@ -177,7 +223,7 @@ class ConfidenceScorer:
                 strength=strength,
                 is_bridge=is_bridge,
                 bridge_component_sizes=comp_sizes,
-                isolated_domains=frozenset(isolated),
+                isolated_domains=isolated,
                 flags=tuple(flags),
             )
 
@@ -193,12 +239,6 @@ class ConfidenceScorer:
 
                 flags = list(stats.flags)
                 edge_strength = stats.strength
-                if dom_id in stats.isolated_domains:
-                    edge_strength *= config.ISOLATED_DOMAIN_PENALTY_MULTIPLIER
-                    flags.append(
-                        "isolated_in_bridge_test: domain has no other strong link to peer domains on this fingerprint"
-                    )
-
                 suppressed = edge_strength < config.MIN_EDGE_STRENGTH
                 fp_val = self.world.indicators_by_id[fp_id]["value"]
                 phrase = _DIRECT_EDGE_PHRASE.get(rel_type, rel_type)
@@ -208,8 +248,6 @@ class ConfidenceScorer:
                 )
                 if stats.is_bridge:
                     reason += " Bridge fingerprint joins unconnected groups."
-                if dom_id in stats.isolated_domains:
-                    reason += " Domain is isolated from other strong links on this fingerprint."
                 if suppressed:
                     reason += f" Suppressed below {config.MIN_EDGE_STRENGTH:.2f} threshold."
                 else:
