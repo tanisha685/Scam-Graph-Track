@@ -18,9 +18,9 @@ TYPE_PRIORS: dict[str, float] = {
 
 # 2. Fanout decay rates (lambda): large for infrastructure, small for attribution
 FANOUT_LAMBDAS: dict[str, float] = {
-    "ip": 0.060,
+    "ip": 0.040,
     "cert_fingerprint": 0.030,
-    "email": 0.012,
+    "email": 0.018,
     "tracking_id": 0.008,
     "kit_id": 0.008,
     "phone": 0.006,
@@ -53,3 +53,8 @@ SINGLE_HIGH_FANOUT_CAP: float = 0.30
 MIN_EDGE_STRENGTH: float = 0.15
 DEFAULT_DEPTH: int = 4
 DEFAULT_MIN_CONF: float = 0.35
+
+# 6. Campaign recovery parameters
+CAMPAIGN_ATTR_MIN_STRENGTH: float = 0.50
+CAMPAIGN_MIN_DOMAIN_CLUSTER_SIZE: int = 3
+CAMPAIGN_ATTACH_MIN_STRENGTH: float = 0.15

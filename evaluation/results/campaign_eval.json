@@ -1,0 +1,59 @@
+{
+  "view_a_campaign_only": {
+    "indicator_count": 294,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "view_b_all_indicators": {
+    "indicator_count": 478,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "detected_cluster_count": 4,
+  "ground_truth_campaign_count": 4,
+  "per_campaign": [
+    {
+      "ground_truth_campaign": "alpha",
+      "ground_truth_name": "Traffic Fine Portal Cluster",
+      "matched_cluster": "C3",
+      "ground_truth_size": 73,
+      "recovered_count": 73,
+      "predicted_cluster_size": 73,
+      "missed_indicators": [],
+      "wrongly_pulled_indicators": []
+    },
+    {
+      "ground_truth_campaign": "beta",
+      "ground_truth_name": "Parcel Customs Fee Cluster",
+      "matched_cluster": "C1",
+      "ground_truth_size": 74,
+      "recovered_count": 74,
+      "predicted_cluster_size": 74,
+      "missed_indicators": [],
+      "wrongly_pulled_indicators": []
+    },
+    {
+      "ground_truth_campaign": "gamma",
+      "ground_truth_name": "Account Verification Portal Cluster",
+      "matched_cluster": "C4",
+      "ground_truth_size": 73,
+      "recovered_count": 73,
+      "predicted_cluster_size": 73,
+      "missed_indicators": [],
+      "wrongly_pulled_indicators": []
+    },
+    {
+      "ground_truth_campaign": "delta",
+      "ground_truth_name": "Remote Task Payout Cluster",
+      "matched_cluster": "C2",
+      "ground_truth_size": 74,
+      "recovered_count": 74,
+      "predicted_cluster_size": 74,
+      "missed_indicators": [],
+      "wrongly_pulled_indicators": []
+    }
+  ],
+  "spurious_clusters": []
+}

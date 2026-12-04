@@ -45,6 +45,16 @@ class TestScamScopeAPI(unittest.TestCase):
         self.assertIn("relationships_by_type", stats_data)
         self.assertGreater(stats_data["total_evidence"], 0)
 
+    def test_campaigns_endpoint_returns_detected_clusters_without_answer_key(self) -> None:
+        r = self.client.get("/api/campaigns")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertIn("campaigns", body)
+        self.assertGreaterEqual(body["total_campaigns"], 4)
+        txt_l = r.text.lower()
+        for forbidden in ("answer_key", "evaluation", "fraud", "criminal", "guilty"):
+            self.assertNotIn(forbidden, txt_l)
+
     def test_search_autocomplete(self) -> None:
         r = self.client.get("/api/search", params={"q": "traffic", "limit": 5})
         self.assertEqual(r.status_code, 200)

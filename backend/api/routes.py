@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from backend.ai.narrator import build_replay
 from backend.engine import config
+from backend.engine.campaign_detector import detect_campaigns
 from backend.engine.confidence import confidence_band, display_confidence
 from backend.engine.pivot_engine import PivotEngine
 from backend.reports.case_builder import build_case
@@ -246,6 +247,20 @@ def replay(request: Request, body: InvestigateRequest) -> dict[str, object]:
     return {
         "seed": result["seed"],
         "steps": steps,
+    }
+
+
+@router.get("/campaigns")
+def campaigns(request: Request) -> dict[str, object]:
+    eng = get_engine(request)
+    detected = getattr(request.app.state, "detected_campaigns", None)
+    if detected is None:
+        detected = detect_campaigns(eng)
+        request.app.state.detected_campaigns = detected
+    return {
+        "campaigns": detected["campaigns"],
+        "total_campaigns": len(detected["campaigns"]),
+        "unclustered_count": len(detected["unclustered_ids"]),
     }
 
 
